@@ -278,31 +278,75 @@ const EnrollmentStatusCard = ({ course }) => {
                   <Clock size={13} color="#f59e0b" />
                   <span>Interview: <strong>Pending Admin Schedule</strong></span>
                 </div>
-              ) : isFuture ? (
-                <Link
-                  to={`/assignment/${course.assignment_token}`}
-                  className="btn btn-secondary btn-block btn-sm"
-                  style={{
-                    textDecoration: 'none',
-                    borderColor: 'rgba(56, 189, 248, 0.5)',
-                    color: '#38bdf8',
-                  }}
-                >
-                  <Calendar size={13} color="#38bdf8" />
-                  <span>Scheduled: {formattedSchedule} ({course.duration_minutes || 60}m)</span>
-                </Link>
               ) : (
-                <Link
-                  to={`/assignment/${course.assignment_token}`}
-                  className="btn btn-primary btn-block btn-sm"
-                  style={{
-                    textDecoration: 'none',
-                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                  }}
-                >
-                  <Sparkles size={14} />
-                  <span>Start AI Technical Interview</span>
-                </Link>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                  {course.unique_code && (
+                    <div
+                      style={{
+                        padding: '0.4rem 0.6rem',
+                        background: 'rgba(30, 41, 59, 0.7)',
+                        border: '1px solid rgba(99, 102, 241, 0.35)',
+                        borderRadius: 'var(--radius-md)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        fontSize: '0.78rem',
+                      }}
+                    >
+                      <span style={{ color: '#94a3b8' }}>Exam Passcode:</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <code style={{ color: '#38bdf8', fontWeight: 800, fontSize: '0.85rem' }}>
+                          {course.unique_code}
+                        </code>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard.writeText(course.unique_code);
+                            alert(`Passcode copied: ${course.unique_code}`);
+                          }}
+                          style={{
+                            background: 'rgba(99, 102, 241, 0.25)',
+                            border: 'none',
+                            color: '#a5b4fc',
+                            cursor: 'pointer',
+                            fontSize: '0.7rem',
+                            padding: '2px 6px',
+                            borderRadius: '4px',
+                          }}
+                        >
+                          Copy
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {isFuture ? (
+                    <Link
+                      to={`/assignment/${course.assignment_token}`}
+                      className="btn btn-secondary btn-block btn-sm"
+                      style={{
+                        textDecoration: 'none',
+                        borderColor: 'rgba(56, 189, 248, 0.5)',
+                        color: '#38bdf8',
+                      }}
+                    >
+                      <Calendar size={13} color="#38bdf8" />
+                      <span>Scheduled: {formattedSchedule} ({course.duration_minutes || 60}m)</span>
+                    </Link>
+                  ) : (
+                    <Link
+                      to={`/assignment/${course.assignment_token}`}
+                      className="btn btn-primary btn-block btn-sm"
+                      style={{
+                        textDecoration: 'none',
+                        background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                      }}
+                    >
+                      <Sparkles size={14} />
+                      <span>Start AI Technical Interview</span>
+                    </Link>
+                  )}
+                </div>
               )}
 
               {/* Dedicated Windows App Download Links (Zip & Exe) */}

@@ -28,6 +28,9 @@ export const courseApi = {
 
     // Let apiClient and the browser set the multipart/form-data boundary automatically
     const res = await apiClient.post(API_ROUTES.USER_COURSE_ENROLL(courseId), formData, {
+      headers: {
+        'Content-Type': undefined,
+      },
       timeout: 180000,
     });
     return res.data;
