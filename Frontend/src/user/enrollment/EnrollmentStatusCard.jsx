@@ -305,26 +305,54 @@ const EnrollmentStatusCard = ({ course }) => {
                 </Link>
               )}
 
-              {/* Dedicated Windows App (.exe) Download Link */}
-              <a
-                href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}&format=exe`}
-                download="AIAssignmentSetup.exe"
-                className="btn btn-secondary btn-block btn-sm"
-                style={{
-                  textDecoration: 'none',
-                  borderColor: 'rgba(56, 189, 248, 0.4)',
-                  color: '#38bdf8',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                  background: 'rgba(56, 189, 248, 0.08)',
-                  fontWeight: 600,
-                }}
-              >
-                <Download size={13} color="#38bdf8" />
-                <span>Download Windows App (.exe)</span>
-              </a>
+              {/* Dedicated Windows App Download Links (Zip & Exe) */}
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginTop: '6px' }}>
+                <a
+                  href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}&format=zip`}
+                  download="AIAssignmentSetup.zip"
+                  className="btn btn-secondary btn-sm"
+                  style={{
+                    textDecoration: 'none',
+                    borderColor: 'rgba(52, 211, 153, 0.4)',
+                    color: '#34d399',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '5px',
+                    background: 'rgba(52, 211, 153, 0.08)',
+                    fontWeight: 600,
+                    fontSize: '0.78rem',
+                    padding: '7px 8px',
+                  }}
+                  title="Recommended: Fast download without Chrome security blocks"
+                >
+                  <Download size={13} color="#34d399" />
+                  <span>Download (.zip) ⭐</span>
+                </a>
+
+                <a
+                  href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}&format=exe`}
+                  download="AIAssignmentSetup.exe"
+                  className="btn btn-secondary btn-sm"
+                  style={{
+                    textDecoration: 'none',
+                    borderColor: 'rgba(56, 189, 248, 0.4)',
+                    color: '#38bdf8',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '5px',
+                    background: 'rgba(56, 189, 248, 0.08)',
+                    fontWeight: 600,
+                    fontSize: '0.78rem',
+                    padding: '7px 8px',
+                  }}
+                  title="Direct Windows installer executable"
+                >
+                  <Download size={13} color="#38bdf8" />
+                  <span>Direct (.exe)</span>
+                </a>
+              </div>
 
               <div
                 style={{
@@ -340,13 +368,16 @@ const EnrollmentStatusCard = ({ course }) => {
                 }}
               >
                 <div style={{ color: '#38bdf8', fontWeight: 600, marginBottom: '3px' }}>
-                  💡 Chrome & Windows Setup Guide:
+                  💡 Chrome & Windows Download Guide:
                 </div>
                 <div style={{ color: '#cbd5e1' }}>
-                  1. <strong>In Chrome:</strong> If prompted <em>"This file isn't commonly downloaded"</em>, click <strong style={{ color: '#34d399' }}>"Download suspicious file"</strong>.
+                  ✅ <strong>Recommended:</strong> Download <strong style={{ color: '#34d399' }}>.zip</strong> to bypass Chrome security blocking, then extract and run.
                 </div>
                 <div style={{ color: '#cbd5e1', marginTop: '3px' }}>
-                  2. <strong>In Windows:</strong> If prompted <em>"Windows protected your PC"</em>, click <strong style={{ color: '#38bdf8' }}>"More info"</strong> ➔ <strong style={{ color: '#34d399' }}>"Run anyway"</strong>.
+                  ⚠️ <strong>If Chrome blocks .exe:</strong> Press <strong style={{ color: '#f59e0b' }}>Ctrl + J</strong> (Chrome Downloads) ➔ click <strong style={{ color: '#38bdf8' }}>"Keep dangerous file"</strong> ➔ <strong style={{ color: '#34d399' }}>"Keep anyway"</strong>.
+                </div>
+                <div style={{ color: '#cbd5e1', marginTop: '3px' }}>
+                  🛡️ <strong>If Windows SmartScreen warns:</strong> Click <strong style={{ color: '#38bdf8' }}>"More info"</strong> ➔ <strong style={{ color: '#34d399' }}>"Run anyway"</strong>.
                 </div>
                 <div style={{ color: '#94a3b8', marginTop: '4px', paddingTop: '4px', borderTop: '1px solid rgba(255, 255, 255, 0.07)' }}>
                   ✨ <em>No download needed?</em> Click the green button above to take your test directly in your browser.
