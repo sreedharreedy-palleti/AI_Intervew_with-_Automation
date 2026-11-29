@@ -40,7 +40,12 @@ const ForgotPassword = () => {
 
     try {
       const res = await authApi.forgotPasswordSendOtp(email);
-      toast.success(res.message || 'Password reset OTP dispatched.');
+      if (res.otp) {
+        setOtp(res.otp);
+        toast.success(`Recovery Code: ${res.otp}`, { duration: 8000 });
+      } else {
+        toast.success(res.message || 'Password reset OTP dispatched.');
+      }
       setResendCountdown(30);
       setStep(2);
     } catch (err) {
@@ -59,7 +64,12 @@ const ForgotPassword = () => {
 
     try {
       const res = await authApi.forgotPasswordSendOtp(email);
-      toast.success(res.message || 'New reset OTP dispatched.');
+      if (res.otp) {
+        setOtp(res.otp);
+        toast.success(`New Recovery Code: ${res.otp}`, { duration: 8000 });
+      } else {
+        toast.success(res.message || 'New reset OTP dispatched.');
+      }
       setResendCountdown(30);
     } catch (err) {
       setError(err.message || 'Failed to send recovery OTP.');
@@ -213,7 +223,12 @@ const ForgotPassword = () => {
               color: '#a5b4fc',
             }}
           >
-            Reset code sent to <strong>{email}</strong>
+            <div>Reset code sent to <strong>{email}</strong></div>
+            {otp && (
+              <div style={{ marginTop: '6px', color: '#34d399', fontWeight: 600 }}>
+                🔑 Recovery Code: <span style={{ letterSpacing: '4px', fontSize: '1.05rem', color: '#6ee7b7' }}>{otp}</span>
+              </div>
+            )}
           </div>
 
           <Input

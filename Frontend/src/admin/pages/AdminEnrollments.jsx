@@ -767,27 +767,47 @@ const AdminEnrollments = () => {
                                 )}
                               </div>
                             ) : student.assignment_datetime ? (
-                              <div
-                                style={{
-                                  marginTop: '0.35rem',
-                                  fontSize: '0.73rem',
-                                  color: '#38bdf8',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  gap: '0.35rem',
-                                }}
-                              >
-                                <Calendar size={11} color="#38bdf8" />
-                                <span>{student.assignment_datetime.replace('T', ' ')} ({student.duration_minutes || 60}m)</span>
-                                {student.assignment_email_sent_at && (
-                                  <span
-                                    title="Gmail notification sent"
-                                    style={{ display: 'inline-flex', alignItems: 'center', color: '#34d399' }}
-                                  >
-                                    <Mail size={11} />
-                                  </span>
+                              <>
+                                <div
+                                  style={{
+                                    marginTop: '0.35rem',
+                                    fontSize: '0.73rem',
+                                    color: '#38bdf8',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '0.35rem',
+                                  }}
+                                >
+                                  <Calendar size={11} color="#38bdf8" />
+                                  <span>{student.assignment_datetime.replace('T', ' ')} ({student.duration_minutes || 60}m)</span>
+                                  {student.assignment_email_sent_at && (
+                                    <span
+                                      title="Gmail notification sent"
+                                      style={{ display: 'inline-flex', alignItems: 'center', color: '#34d399' }}
+                                    >
+                                      <Mail size={11} />
+                                    </span>
+                                  )}
+                                </div>
+                                {student.unique_code && (
+                                  <div style={{ fontSize: '0.72rem', color: '#a5b4fc', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                    <span>Passcode:</span>
+                                    <code style={{ color: '#38bdf8', background: 'rgba(56, 189, 248, 0.1)', padding: '1px 4px', borderRadius: '3px', fontWeight: 600 }}>{student.unique_code}</code>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        const link = `${window.location.origin}/assignment/${student.assignment_token}`;
+                                        navigator.clipboard.writeText(`Candidate: ${student.name}\nExam Link: ${link}\nExam Passcode: ${student.unique_code}\nRegistered Email: ${student.email}`);
+                                        toast.success(`Copied Exam Link & Passcode for ${student.name}!`);
+                                      }}
+                                      style={{ background: 'none', border: 'none', color: '#38bdf8', cursor: 'pointer', padding: '0 2px', fontSize: '0.72rem', fontWeight: 600 }}
+                                      title="Copy Exam Link & Passcode"
+                                    >
+                                      📋 Copy
+                                    </button>
+                                  </div>
                                 )}
-                              </div>
+                              </>
                             ) : (
                               <div
                                 style={{

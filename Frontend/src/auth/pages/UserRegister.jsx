@@ -44,7 +44,12 @@ const UserRegister = () => {
 
     try {
       const res = await authApi.sendRegistrationOtp(email);
-      toast.success(res.message || `OTP sent to ${email}`);
+      if (res.otp) {
+        setOtp(res.otp);
+        toast.success(`Verification Code: ${res.otp}`, { duration: 8000 });
+      } else {
+        toast.success(res.message || `OTP sent to ${email}`);
+      }
       setResendCountdown(30);
       setStep(2);
     } catch (err) {
@@ -63,7 +68,12 @@ const UserRegister = () => {
 
     try {
       const res = await authApi.sendRegistrationOtp(email);
-      toast.success(res.message || `Verification OTP sent to ${email}`);
+      if (res.otp) {
+        setOtp(res.otp);
+        toast.success(`New Verification Code: ${res.otp}`, { duration: 8000 });
+      } else {
+        toast.success(res.message || `Verification OTP sent to ${email}`);
+      }
       setResendCountdown(30);
     } catch (err) {
       setError(err.message || 'Failed to send verification code.');
@@ -215,7 +225,12 @@ const UserRegister = () => {
               color: '#a5b4fc',
             }}
           >
-            Verification code sent to <strong>{email}</strong>
+            <div>Verification code sent to <strong>{email}</strong></div>
+            {otp && (
+              <div style={{ marginTop: '6px', color: '#34d399', fontWeight: 600 }}>
+                🔑 Verification Code: <span style={{ letterSpacing: '4px', fontSize: '1.05rem', color: '#6ee7b7' }}>{otp}</span>
+              </div>
+            )}
           </div>
 
           <Input
