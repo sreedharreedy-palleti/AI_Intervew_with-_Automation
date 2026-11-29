@@ -8,6 +8,7 @@ import { API_BASE_URL } from '../../utils/constants';
 
 const EnrollmentStatusCard = ({ course }) => {
   const { user } = useAuth();
+  const [copiedCode, setCopiedCode] = React.useState(false);
   const isDemoUser =
     Boolean(course.is_demo_interview_access) ||
     user?.email?.trim().toLowerCase() === '23091a32j4@rgmcet.edu.in';
@@ -301,20 +302,25 @@ const EnrollmentStatusCard = ({ course }) => {
                         <button
                           type="button"
                           onClick={() => {
-                            navigator.clipboard.writeText(course.unique_code);
-                            alert(`Passcode copied: ${course.unique_code}`);
+                            if (course.unique_code) {
+                              navigator.clipboard.writeText(course.unique_code);
+                              setCopiedCode(true);
+                              setTimeout(() => setCopiedCode(false), 2000);
+                            }
                           }}
                           style={{
-                            background: 'rgba(99, 102, 241, 0.25)',
+                            background: copiedCode ? 'rgba(16, 185, 129, 0.3)' : 'rgba(99, 102, 241, 0.25)',
                             border: 'none',
-                            color: '#a5b4fc',
+                            color: copiedCode ? '#34d399' : '#a5b4fc',
                             cursor: 'pointer',
                             fontSize: '0.7rem',
-                            padding: '2px 6px',
+                            padding: '2px 8px',
                             borderRadius: '4px',
+                            fontWeight: 600,
+                            transition: 'all 0.2s',
                           }}
                         >
-                          Copy
+                          {copiedCode ? '✓ Copied' : 'Copy'}
                         </button>
                       </div>
                     </div>

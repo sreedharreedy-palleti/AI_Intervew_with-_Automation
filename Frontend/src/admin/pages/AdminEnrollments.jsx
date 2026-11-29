@@ -34,6 +34,7 @@ import {
   Download,
 } from 'lucide-react';
 import { formatDate, getResumeUrl } from '../../utils/formatters';
+import { API_BASE_URL } from '../../utils/constants';
 
 const AdminEnrollments = () => {
   const [searchParams] = useSearchParams();
@@ -327,6 +328,31 @@ const AdminEnrollments = () => {
     } finally {
       setScheduleLoading(false);
     }
+  };
+
+  const handleOpenGmailDraft = (student) => {
+    const origin = window.location.origin;
+    const token = student.assignment_token || '';
+    const examLink = `${origin}/assignment/${token}`;
+    const downloadLink = `${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(student.email || '')}&token=${encodeURIComponent(token)}&name=${encodeURIComponent(student.name || '')}&course=${encodeURIComponent(student.course_title || '')}&format=exe`;
+    const subject = encodeURIComponent(`Shortlisted & AI Coding Assessment Access: ${student.course_title || 'Technical Track'}`);
+    const body = encodeURIComponent(
+      `Dear ${student.name},\n\n` +
+      `Congratulations! You have been shortlisted for the ${student.course_title || 'Technical Track'} AI coding simulation assessment.\n\n` +
+      `Exam Schedule & Access Credentials:\n` +
+      `• Scheduled Date & Time: ${student.assignment_datetime || 'Active & Open Now'}\n` +
+      `• Duration: ${student.duration_minutes || 60} Minutes\n` +
+      `• Registered Email / Username: ${student.email}\n` +
+      `• Unique Exam Passcode: ${student.unique_code || 'EXAM-REQUIRED'}\n\n` +
+      `Direct Online Assessment Link:\n${examLink}\n\n` +
+      `Dedicated Windows Desktop Application (.exe):\n${downloadLink}\n\n` +
+      `Proctoring Guidelines:\n` +
+      `1. Complete the simulation exclusively in Google Chrome or the Desktop App.\n` +
+      `2. Ensure webcam, microphone, and full-screen mode are active.\n` +
+      `3. Tab switching and external code assistance are strictly prohibited.\n\n` +
+      `Best regards,\nAI Interview Platform Team`
+    );
+    window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(student.email || '')}&su=${subject}&body=${body}`, '_blank');
   };
 
   // Filter candidates
@@ -915,6 +941,31 @@ const AdminEnrollments = () => {
                             >
                               <Calendar size={13} />
                               <span>{student.assignment_datetime ? 'Reschedule' : 'Schedule'}</span>
+                            </button>
+                          )}
+
+                          {/* 1.5) Send / Open in Gmail */}
+                          {shortlisted && student.assignment_token && (
+                            <button
+                              type="button"
+                              onClick={() => handleOpenGmailDraft(student)}
+                              title="Open pre-filled official invitation in your Gmail to send with 1 click"
+                              className="btn btn-secondary btn-sm"
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: '0.35rem',
+                                padding: '0.28rem 0.55rem',
+                                fontSize: '0.78rem',
+                                color: '#10b981',
+                                borderColor: 'rgba(16, 185, 129, 0.4)',
+                                background: 'rgba(16, 185, 129, 0.08)',
+                                width: '100%',
+                              }}
+                            >
+                              <Send size={12} />
+                              <span>✉️ Gmail</span>
                             </button>
                           )}
 
