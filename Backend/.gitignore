@@ -1,16 +1,43 @@
-# Byte-compiled / optimized / DLL files
+
+# Python bytecode
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Uploads and resume files (stored directly in MongoDB)
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Uploads and resume files
 uploads/
 *.pdf
 *.docx
 *.doc
 
-# Virtual environment and local files
-venv/
-.venv/
+# Logs
+*.log
+logs/
 
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
 
+# IDE and editor files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build files
+build/
+dist/
+*.egg-info/

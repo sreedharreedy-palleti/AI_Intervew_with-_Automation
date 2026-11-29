@@ -1,17 +1,13 @@
 import os
-import smtplib
-import ssl
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from dotenv import load_dotenv
+from Resume_Analysis.email_templates import _dispatch_smtp
 
 load_dotenv()
 
-SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com")
-SMTP_PORT = int(os.getenv("SMTP_PORT", 587))
-SMTP_USER = os.getenv("SMTP_USER", "")
-# Remove spaces if your Google App Password has spaces
-SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "").replace(" ", "")
+SMTP_USER = os.getenv("SMTP_USER", "rnani7046@gmail.com")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "cqxazaamjkkdxwhb").replace(" ", "")
 EMAILS_FROM_NAME = os.getenv("EMAILS_FROM_NAME", "AI Interview Platform")
 
 
@@ -43,19 +39,5 @@ def send_otp_email(recipient_email: str, otp_code: str, user_name: str = "Candid
     msg.attach(MIMEText(text_content, "plain"))
     msg.attach(MIMEText(html_content, "html"))
 
-    try:
-        context = ssl.create_default_context()
-        if SMTP_PORT == 465:
-            with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, context=context, timeout=15) as server:
-                server.login(SMTP_USER, SMTP_PASSWORD)
-                server.sendmail(SMTP_USER, recipient_email, msg.as_string())
-        else:
-            # Port 587 (STARTTLS)
-            with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15) as server:
-                server.starttls(context=context)
-                server.login(SMTP_USER, SMTP_PASSWORD)
-                server.sendmail(SMTP_USER, recipient_email, msg.as_string())
-
-        print(f"[EMAIL SUCCESS] Dispatched OTP to {recipient_email}")
-    except Exception as exc:
-        print(f"[EMAIL ERROR] Failed to send email to {recipient_email}: {exc}")
+    _dispatch_smtp(recipient_email, msg, html_body=html_content, target_name=user_name)
+    return True

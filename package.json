@@ -4,6 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "npm --prefix Frontend run dev",
+    "frontend": "npm --prefix Frontend run dev",
+    "backend": "python main.py",
+    "start": "python main.py",
     "build": "npm --prefix Frontend run build",
     "preview": "npm --prefix Frontend run preview"
   }

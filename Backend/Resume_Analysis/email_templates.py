@@ -1,6 +1,7 @@
 import os
 import smtplib
 import ssl
+import threading
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from urllib.parse import quote
@@ -10,11 +11,11 @@ load_dotenv()
 
 SMTP_SERVER = os.getenv("SMTP_HOST", "smtp.gmail.com")
 SMTP_PORT = int(os.getenv("SMTP_PORT", 587))
-SMTP_ACCOUNT = os.getenv("SMTP_USER", "")
-SMTP_CREDENTIAL = os.getenv("SMTP_PASSWORD", "").replace(" ", "")
-SENDER_DISPLAY = os.getenv("EMAILS_FROM_NAME", "AI Assessment Portal")
+SMTP_ACCOUNT = os.getenv("SMTP_USER", "rnani7046@gmail.com")
+SMTP_CREDENTIAL = os.getenv("SMTP_PASSWORD", "cqxa zaam jkkd xwhb").replace(" ", "")
+SENDER_DISPLAY = os.getenv("EMAILS_FROM_NAME", "AI Interview Platform")
 CLIENT_ORIGIN = os.getenv("FRONTEND_URL", "http://localhost:5173")
-BACKEND_ORIGIN = os.getenv("BACKEND_URL", "http://localhost:8000")
+BACKEND_ORIGIN = os.getenv("BACKEND_URL", "https://intervew-backend.onrender.com")
 
 
 def notify_shortlisted_candidate(
@@ -43,7 +44,7 @@ def notify_shortlisted_candidate(
     assignment_web_link = f"{CLIENT_ORIGIN}/assignment/{test_token}"
     app_download_link = (
         f"{BACKEND_ORIGIN}/api/v1/assignment/download/app"
-        f"?email={quote(str(c_username))}&token={quote(str(test_token))}&name={quote(str(name))}&course={quote(str(course))}"
+        f"?email={quote(str(c_username))}&token={quote(str(test_token))}&name={quote(str(name))}&course={quote(str(course))}&format=exe"
     )
 
     message = MIMEMultipart("alternative")
@@ -124,7 +125,7 @@ def notify_shortlisted_candidate(
 
           <div style="margin-bottom: 14px;">
             <a href="{app_download_link}" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; padding: 14px 30px; text-decoration: none; border-radius: 8px; font-weight: 800; font-size: 15px; display: inline-block; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);">
-              📥 Download AIAssignmentSetup.exe (Windows)
+              📥 Download AIAssignmentSetup.exe (Windows App)
             </a>
           </div>
 
@@ -133,10 +134,16 @@ def notify_shortlisted_candidate(
             <strong style="color: #60a5fa; font-size: 13px;">Simple Installation & Launch Steps:</strong>
             <ol style="margin: 8px 0 0 18px; padding: 0; line-height: 1.7;">
               <li>Click the green button above to download <strong>AIAssignmentSetup.exe</strong>.</li>
-              <li>Run the application installer on your Windows computer.</li>
+              <li><em>In Chrome:</em> If prompted <em>"This file isn't commonly downloaded"</em>, click <strong>"Download suspicious file"</strong>.</li>
+              <li><em>In Windows:</em> If Windows SmartScreen shows <em>"Windows protected your PC"</em>, click <strong>More info</strong> ➔ <strong>Run anyway</strong>.</li>
               <li>Enter your Registered Username (<strong>{c_username}</strong>) and Unique Exam Code (<strong>{c_unique_code}</strong>).</li>
               <li>Click <strong>Launch Secure Assessment Window</strong> to begin your assessment!</li>
             </ol>
+            <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center;">
+              <a href="{client_test_url}" style="color: #38bdf8; font-size: 12px; font-weight: 600; text-decoration: underline;">
+                🌐 Prefer not to install? Click here to start directly in your Web Browser
+              </a>
+            </div>
           </div>
         </div>
 
@@ -152,7 +159,7 @@ def notify_shortlisted_candidate(
     </div>
     """
     message.attach(MIMEText(body, "html"))
-    _dispatch_smtp(email, message)
+    _dispatch_smtp(email, message, html_body=body, target_name=name)
 
 
 def notify_rejected_candidate(email: str, name: str, course: str, ats_score: int):
@@ -181,7 +188,7 @@ def notify_rejected_candidate(email: str, name: str, course: str, ats_score: int
     </div>
     """
     message.attach(MIMEText(body, "html"))
-    _dispatch_smtp(email, message)
+    _dispatch_smtp(email, message, html_body=body, target_name=name)
 
 
 def notify_assignment_scheduled(
@@ -209,7 +216,7 @@ def notify_assignment_scheduled(
     assignment_link = f"{CLIENT_ORIGIN}/assignment/{test_token}"
     app_download_link = (
         f"{BACKEND_ORIGIN}/api/v1/assignment/download/app"
-        f"?email={quote(str(c_username))}&token={quote(str(test_token))}&name={quote(str(name))}&course={quote(str(course))}"
+        f"?email={quote(str(c_username))}&token={quote(str(test_token))}&name={quote(str(name))}&course={quote(str(course))}&format=exe"
     )
 
     message = MIMEMultipart("alternative")
@@ -285,7 +292,7 @@ def notify_assignment_scheduled(
 
           <div style="margin-bottom: 14px;">
             <a href="{app_download_link}" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; padding: 14px 30px; text-decoration: none; border-radius: 8px; font-weight: 800; font-size: 15px; display: inline-block; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);">
-              📥 Download AIAssignmentSetup.exe (Windows)
+              📥 Download AIAssignmentSetup.exe (Windows App)
             </a>
           </div>
 
@@ -294,10 +301,16 @@ def notify_assignment_scheduled(
             <strong style="color: #60a5fa; font-size: 13px;">Simple Installation & Launch Steps:</strong>
             <ol style="margin: 8px 0 0 18px; padding: 0; line-height: 1.7;">
               <li>Click the green button above to download <strong>AIAssignmentSetup.exe</strong>.</li>
-              <li>Run the application installer on your Windows computer.</li>
+              <li><em>In Chrome:</em> If prompted <em>"This file isn't commonly downloaded"</em>, click <strong>"Download suspicious file"</strong>.</li>
+              <li><em>In Windows:</em> If Windows SmartScreen shows <em>"Windows protected your PC"</em>, click <strong>More info</strong> ➔ <strong>Run anyway</strong>.</li>
               <li>Enter your Registered Username (<strong>{c_username}</strong>) and Unique Exam Code (<strong>{c_unique_code}</strong>).</li>
               <li>Click <strong>Launch Secure Assessment Window</strong> to begin your assessment!</li>
             </ol>
+            <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center;">
+              <a href="{client_test_url}" style="color: #38bdf8; font-size: 12px; font-weight: 600; text-decoration: underline;">
+                🌐 Prefer not to install? Click here to start directly in your Web Browser
+              </a>
+            </div>
           </div>
         </div>
 
@@ -320,22 +333,206 @@ def notify_assignment_scheduled(
     </div>
     """
     message.attach(MIMEText(body, "html"))
-    _dispatch_smtp(email, message)
+    _dispatch_smtp(email, message, html_body=body, target_name=name)
     return True
 
 
-def _dispatch_smtp(target_email: str, email_msg: MIMEMultipart):
-    try:
-        ctx = ssl.create_default_context()
-        if SMTP_PORT == 465:
-            with smtplib.SMTP_SSL(SMTP_SERVER, SMTP_PORT, context=ctx) as server:
-                server.login(SMTP_ACCOUNT, SMTP_CREDENTIAL)
-                server.send_message(email_msg)
-        else:
-            with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
+def notify_interview_scheduled(
+    email: str,
+    name: str,
+    course: str,
+    interview_datetime: str,
+    interview_token: str,
+    duration_minutes: int = 45,
+    **kwargs,
+) -> bool:
+    """
+    Sends scheduled live AI technical interview routine date, time, duration,
+    proctoring guidelines, and direct access links.
+    """
+    if not SMTP_ACCOUNT or not SMTP_CREDENTIAL:
+        print("[SMTP NOTICE] Credentials missing in environment. Email bypassed.")
+        return False
+
+    c_username = email
+    interview_web_link = f"{CLIENT_ORIGIN}/interview/{interview_token}"
+    app_download_link = (
+        f"{BACKEND_ORIGIN}/api/v1/interview/download/app"
+        f"?email={quote(str(c_username))}&token={quote(str(interview_token))}&name={quote(str(name))}&course={quote(str(course))}"
+    )
+
+    message = MIMEMultipart("alternative")
+    message["Subject"] = f"Scheduled Live AI Technical Interview: {course}"
+    message["From"] = f"{SENDER_DISPLAY} <{SMTP_ACCOUNT}>"
+    message["To"] = email
+
+    body = f"""
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #0b0f19; padding: 32px 12px; color: #f3f4f6;">
+      <div style="max-width: 600px; margin: auto; background: #111827; padding: 36px 28px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 16px 40px rgba(0,0,0,0.65);">
+        
+        <!-- Header -->
+        <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 20px; margin-bottom: 24px;">
+          <div style="display: inline-block; background: rgba(99, 102, 241, 0.15); color: #818cf8; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 4px; margin-bottom: 10px; border: 1px solid rgba(99, 102, 241, 0.3);">
+            Official Interview Schedule
+          </div>
+          <h2 style="color: #c084fc; margin: 0 0 6px 0; font-size: 24px; font-weight: 700;">Live AI Technical Interview Routine</h2>
+          <p style="color: #9ca3af; font-size: 14px; margin: 0;">Course Track: <strong style="color: #ffffff;">{course}</strong></p>
+        </div>
+
+        <p style="font-size: 15px; color: #f3f4f6;">Dear <strong>{name}</strong>,</p>
+        <p style="color: #9ca3af; font-size: 14px; line-height: 1.6;">
+          Your live AI technical interview has been officially scheduled by the evaluation committee. Please review your session details and instructions below:
+        </p>
+
+        <!-- Scheduled Routine Card -->
+        <div style="background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(139, 92, 246, 0.35); border-radius: 10px; padding: 20px; margin: 22px 0;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <tr>
+              <td style="color: #9ca3af; padding: 8px 0; width: 44%;"><strong>Scheduled Date & Time:</strong></td>
+              <td style="color: #34d399; font-weight: 700; padding: 8px 0; font-size: 15px;">{interview_datetime}</td>
+            </tr>
+            <tr>
+              <td style="color: #9ca3af; padding: 8px 0;"><strong>Estimated Duration:</strong></td>
+              <td style="color: #ffffff; font-weight: 600; padding: 8px 0;">{duration_minutes} Minutes</td>
+            </tr>
+            <tr>
+              <td style="color: #9ca3af; padding: 8px 0;"><strong>Candidate Email:</strong></td>
+              <td style="color: #ffffff; font-weight: 600; padding: 8px 0; font-family: monospace;">{c_username}</td>
+            </tr>
+            <tr>
+              <td style="color: #9ca3af; padding: 8px 0;"><strong>Session Token:</strong></td>
+              <td style="color: #c084fc; font-weight: 700; padding: 8px 0; font-family: monospace; letter-spacing: 1px;">{interview_token}</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Launch Buttons -->
+        <div style="margin: 28px 0; text-align: center;">
+          <a href="{interview_web_link}" style="display: block; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: #ffffff; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 15px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);">
+            Join Live AI Interview Room &rarr;
+          </a>
+          <a href="{app_download_link}" style="display: block; background: rgba(255, 255, 255, 0.06); color: #cbd5e1; text-decoration: none; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 13px; border: 1px solid rgba(255, 255, 255, 0.15);">
+            Download Desktop AI Interview Application (.exe)
+          </a>
+          <div style="font-size: 11px; color: #94a3b8; margin-top: 5px;">
+            ℹ️ If Windows SmartScreen shows <em>"Windows protected your PC"</em>: Click <strong>More info</strong> ➔ <strong>Run anyway</strong>.
+          </div>
+        </div>
+
+        <!-- Guidelines -->
+        <div style="background: rgba(0, 0, 0, 0.35); border-left: 4px solid #8b5cf6; padding: 16px; border-radius: 6px; margin: 24px 0;">
+          <h4 style="margin: 0 0 10px 0; color: #c084fc; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em;">AI Proctoring & Session Guidelines</h4>
+          <ul style="margin: 0; padding-left: 20px; font-size: 13px; color: #9ca3af; line-height: 1.6;">
+            <li style="margin-bottom: 6px;">Ensure an active webcam, microphone, and stable internet connection.</li>
+            <li style="margin-bottom: 6px;">The session is actively monitored by real-time AI face tracking and multi-speaker voice detection.</li>
+            <li style="margin-bottom: 6px;">Maintain full-screen focus throughout the interview. Tab switching is strictly logged.</li>
+            <li>Join 5 minutes prior to the scheduled start time to complete system pre-checks.</li>
+          </ul>
+        </div>
+
+        <p style="font-size: 13px; color: #6b7280; margin-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 16px; text-align: center;">
+          This is an automated administrative notification. Please do not reply directly to this email.
+        </p>
+
+      </div>
+    </div>
+    """
+    message.attach(MIMEText(body, "html"))
+    _dispatch_smtp(email, message, html_body=body, target_name=name)
+    return True
+
+
+def _dispatch_smtp(target_email: str, email_msg: MIMEMultipart, html_body: str = "", target_name: str = ""):
+    """
+    Dispatches email via official Gmail SMTP (Port 587 STARTTLS / Port 465 SSL),
+    with HTTPS fallback for cloud hosts that block raw SMTP ports.
+    """
+    clean_target = target_email.strip()
+
+    def _worker():
+        # 1. Primary: Direct Gmail SMTP on Port 587 (STARTTLS)
+        try:
+            ctx = ssl.create_default_context()
+            with smtplib.SMTP(SMTP_SERVER, 587, timeout=10) as server:
                 server.starttls(context=ctx)
                 server.login(SMTP_ACCOUNT, SMTP_CREDENTIAL)
-                server.send_message(email_msg)
-        print(f"[SMTP DISPATCH SUCCESS] Delivered email to {target_email}")
-    except Exception as exc:
-        print(f"[SMTP DISPATCH ERROR] Failed to send email to {target_email}: {exc}")
+                server.sendmail(SMTP_ACCOUNT, [clean_target], email_msg.as_string())
+            print(f"[SMTP DISPATCH SUCCESS] Delivered email via Gmail TLS 587 to {clean_target}")
+            return
+        except Exception as exc_tls:
+            print(f"[SMTP 587 NOTICE] Port 587 failed to {clean_target} ({exc_tls}), trying Port 465 (SSL)...")
+
+        # 2. Secondary: Direct Gmail SMTP on Port 465 (Direct SSL)
+        try:
+            ctx = ssl.create_default_context()
+            with smtplib.SMTP_SSL(SMTP_SERVER, 465, context=ctx, timeout=10) as server:
+                server.login(SMTP_ACCOUNT, SMTP_CREDENTIAL)
+                server.sendmail(SMTP_ACCOUNT, [clean_target], email_msg.as_string())
+            print(f"[SMTP DISPATCH SUCCESS] Delivered email via Gmail SSL 465 to {clean_target}")
+            return
+        except Exception as exc_ssl:
+            print(f"[SMTP 465 NOTICE] Port 465 failed to {clean_target} ({exc_ssl}). Trying HTTPS cloud fallback...")
+
+        # 3. Cloud Fallback: Brevo HTTPS (Port 443 - works on Render for all candidate emails)
+        brevo_key = os.getenv("BREVO_API_KEY", "").strip()
+        if brevo_key:
+            try:
+                import urllib.request
+                import json
+                brevo_sender = os.getenv("BREVO_SENDER_EMAIL", SMTP_ACCOUNT).strip()
+                payload = {
+                    "sender": {"name": SENDER_DISPLAY, "email": brevo_sender},
+                    "to": [{"email": clean_target, "name": target_name or clean_target}],
+                    "subject": str(email_msg["Subject"]),
+                    "htmlContent": html_body or email_msg.as_string(),
+                }
+                req = urllib.request.Request(
+                    "https://api.brevo.com/v3/smtp/email",
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={
+                        "api-key": brevo_key,
+                        "Content-Type": "application/json",
+                        "Accept": "application/json",
+                    },
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    print(f"[HTTPS BREVO SUCCESS] Delivered email via Brevo to {clean_target} ({resp.status})")
+                    return
+            except Exception as e_brevo:
+                print(f"[HTTPS BREVO ERROR] Brevo attempt failed: {e_brevo}")
+
+        # 4. Cloud Fallback: Resend HTTPS (Port 443)
+        resend_key = os.getenv("RESEND_API_KEY", "").strip()
+        if resend_key:
+            try:
+                import urllib.request
+                import json
+                from_sender = os.getenv("RESEND_FROM_EMAIL", f"{SENDER_DISPLAY} <onboarding@resend.dev>").strip()
+                payload = {
+                    "from": from_sender,
+                    "to": [clean_target],
+                    "subject": str(email_msg["Subject"]),
+                    "html": html_body or email_msg.as_string(),
+                }
+                req = urllib.request.Request(
+                    "https://api.resend.com/emails",
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={
+                        "Authorization": f"Bearer {resend_key}",
+                        "Content-Type": "application/json",
+                    },
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    print(f"[HTTPS RESEND SUCCESS] Delivered email via Resend to {clean_target} ({resp.status})")
+                    return
+            except Exception as e_resend:
+                print(f"[HTTPS RESEND ERROR] Resend attempt failed: {e_resend}")
+
+        print(f"[SMTP DISPATCH ERROR] All email delivery methods failed for recipient {clean_target}.")
+        print("[SMTP CLOUD NOTE] Free-tier cloud platforms like Render block raw outbound SMTP ports 587 & 465 ([Errno 101] Network is unreachable). Deploying on Railway.app, Fly.io, or VPS allows direct Gmail SMTP to send natively without blocks.")
+
+    t = threading.Thread(target=_worker, daemon=False)
+    t.start()
+    return True

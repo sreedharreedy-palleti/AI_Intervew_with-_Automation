@@ -4,14 +4,12 @@ import { Search, Sparkles } from 'lucide-react';
 const CourseSearchFilter = ({
   searchQuery,
   setSearchQuery,
-  selectedLevel,
-  setSelectedLevel,
   handleSearchKeyDown,
 }) => {
   return (
     <div>
       {/* Hero Section */}
-      <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 3rem' }}>
+      <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 1.5rem' }}>
         <div
           style={{
             display: 'inline-flex',
@@ -44,16 +42,15 @@ const CourseSearchFilter = ({
       <div
         className="glass-panel"
         style={{
+          maxWidth: '460px',
+          width: '100%',
+          margin: '0 auto 1.5rem',
           display: 'flex',
-          flexWrap: 'wrap',
-          gap: '1rem',
           alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '1.25rem 1.5rem',
-          marginBottom: '2.5rem',
+          padding: '0.75rem 1rem',
         }}
       >
-        <div style={{ flex: '1', minWidth: '280px', position: 'relative' }}>
+        <div style={{ flex: '1', position: 'relative' }}>
           <Search
             size={18}
             style={{
@@ -73,33 +70,6 @@ const CourseSearchFilter = ({
             onKeyDown={handleSearchKeyDown}
             style={{ paddingLeft: '2.75rem' }}
           />
-        </div>
-
-        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-          {['All', 'Beginner', 'Intermediate', 'Advanced'].map((lvl) => (
-            <button
-              key={lvl}
-              onClick={() => setSelectedLevel(lvl)}
-              style={{
-                padding: '0.45rem 0.9rem',
-                borderRadius: 'var(--radius-md)',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                border: '1px solid',
-                borderColor:
-                  selectedLevel === lvl ? 'var(--primary)' : 'var(--border-subtle)',
-                background:
-                  selectedLevel === lvl
-                    ? 'rgba(99, 102, 241, 0.15)'
-                    : 'rgba(255, 255, 255, 0.03)',
-                color: selectedLevel === lvl ? 'var(--primary)' : 'var(--text-secondary)',
-                cursor: 'pointer',
-                transition: 'all var(--transition-fast)',
-              }}
-            >
-              {lvl}
-            </button>
-          ))}
         </div>
       </div>
     </div>

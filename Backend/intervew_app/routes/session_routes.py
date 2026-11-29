@@ -1,5 +1,9 @@
+import zipfile
+from pathlib import Path
+from typing import Optional
 from bson import ObjectId
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, status, Query, HTTPException
+from fastapi.responses import FileResponse
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from database import get_database
 
@@ -11,6 +15,56 @@ from intervew_app.services.session_service import (
 )
 
 router = APIRouter()
+
+STATIC_DOWNLOADS_DIR = Path(__file__).resolve().parent.parent.parent / "static" / "downloads"
+INT_EXE_PATH = STATIC_DOWNLOADS_DIR / "AIInterviewSetup.exe"
+INT_ZIP_PATH = STATIC_DOWNLOADS_DIR / "AIInterviewSetup.zip"
+
+
+def _ensure_interview_zip():
+    if not INT_ZIP_PATH.exists() and INT_EXE_PATH.exists():
+        try:
+            STATIC_DOWNLOADS_DIR.mkdir(parents=True, exist_ok=True)
+            with zipfile.ZipFile(str(INT_ZIP_PATH), "w", zipfile.ZIP_DEFLATED) as zf:
+                zf.write(str(INT_EXE_PATH), arcname="AIInterviewSetup.exe")
+        except Exception as exc:
+            print(f"[INTERVIEW ZIP NOTICE] {exc}")
+
+
+@router.get("/download/app")
+async def download_interview_app(
+    format: Optional[str] = Query("exe"),
+):
+    """
+    Downloads the official AI Interview Desktop Application installer (.exe).
+    """
+    target_format = (format or "exe").strip().lower()
+    if target_format == "zip" and INT_ZIP_PATH.exists():
+        target_file = INT_ZIP_PATH
+        filename = "AIInterviewSetup.zip"
+        media_type = "application/zip"
+    else:
+        target_file = INT_EXE_PATH
+        filename = "AIInterviewSetup.exe"
+        media_type = "application/octet-stream"
+
+    if not target_file.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="AI Interview desktop application setup is currently being prepared.",
+        )
+
+    return FileResponse(
+        path=str(target_file),
+        filename=filename,
+        media_type=media_type,
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Content-Type": media_type,
+            "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "no-cache, no-store, must-revalidate",
+        },
+    )
 
 
 @router.post("/start", status_code=status.HTTP_200_OK)

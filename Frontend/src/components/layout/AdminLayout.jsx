@@ -99,10 +99,10 @@ const AdminLayout = () => {
         <main style={{ flex: 1, padding: '2rem', minWidth: 0 }}>
           <Outlet />
         </main>
-
-        {/* HirePulse Platform AI Chatbot Widget */}
-        <ChatbotWidget />
       </div>
+
+      {/* HirePulse Platform AI Chatbot Widget - Placed at root layout level for full-screen dragging */}
+      <ChatbotWidget />
     </div>
   );
 };

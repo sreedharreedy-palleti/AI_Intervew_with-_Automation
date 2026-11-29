@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { courseApi } from '../services/courseApi';
+import { courseApi } from '../../api/courseApi';
 import { useAuth } from '../../hooks/useAuth';
 import { useToast } from '../../hooks/useToast';
 import Loader from '../../components/common/Loader';
 import { Sparkles, BrainCircuit } from 'lucide-react';
-import MyEnrollmentsList from '../enrollment/MyEnrollmentsList';
+import MyEnrollmentsList from '../../user/enrollment/MyEnrollmentsList';
 
 const DEMO_EMAILS = ['23091a32j4@rgmcet.edu.in'];
 

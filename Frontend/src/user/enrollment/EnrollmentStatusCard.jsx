@@ -305,9 +305,9 @@ const EnrollmentStatusCard = ({ course }) => {
                 </Link>
               )}
 
-              {/* Dedicated Windows App Download Link */}
+              {/* Dedicated Windows App (.exe) Download Link */}
               <a
-                href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}`}
+                href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}&format=exe`}
                 download="AIAssignmentSetup.exe"
                 className="btn btn-secondary btn-block btn-sm"
                 style={{
@@ -319,13 +319,38 @@ const EnrollmentStatusCard = ({ course }) => {
                   justifyContent: 'center',
                   gap: '6px',
                   background: 'rgba(56, 189, 248, 0.08)',
+                  fontWeight: 600,
                 }}
               >
                 <Download size={13} color="#38bdf8" />
                 <span>Download Windows App (.exe)</span>
               </a>
-              <div style={{ fontSize: '0.73rem', color: '#94a3b8', textAlign: 'center', marginTop: '-2px', marginBottom: '4px', lineHeight: 1.3 }}>
-                🔒 <strong>Includes System Access:</strong> Camera, Mic & Screen Shield Permissions
+
+              <div
+                style={{
+                  padding: '9px 11px',
+                  background: 'rgba(56, 189, 248, 0.06)',
+                  border: '1px solid rgba(56, 189, 248, 0.25)',
+                  borderRadius: '6px',
+                  marginTop: '4px',
+                  marginBottom: '6px',
+                  fontSize: '0.73rem',
+                  lineHeight: 1.45,
+                  textAlign: 'left',
+                }}
+              >
+                <div style={{ color: '#38bdf8', fontWeight: 600, marginBottom: '3px' }}>
+                  💡 Chrome & Windows Setup Guide:
+                </div>
+                <div style={{ color: '#cbd5e1' }}>
+                  1. <strong>In Chrome:</strong> If prompted <em>"This file isn't commonly downloaded"</em>, click <strong style={{ color: '#34d399' }}>"Download suspicious file"</strong>.
+                </div>
+                <div style={{ color: '#cbd5e1', marginTop: '3px' }}>
+                  2. <strong>In Windows:</strong> If prompted <em>"Windows protected your PC"</em>, click <strong style={{ color: '#38bdf8' }}>"More info"</strong> ➔ <strong style={{ color: '#34d399' }}>"Run anyway"</strong>.
+                </div>
+                <div style={{ color: '#94a3b8', marginTop: '4px', paddingTop: '4px', borderTop: '1px solid rgba(255, 255, 255, 0.07)' }}>
+                  ✨ <em>No download needed?</em> Click the green button above to take your test directly in your browser.
+                </div>
               </div>
             </>
           )}

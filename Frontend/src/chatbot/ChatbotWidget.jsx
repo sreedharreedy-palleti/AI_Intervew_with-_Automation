@@ -115,8 +115,168 @@ export const ChatbotWidget = () => {
   const [isTyping, setIsTyping] = useState(false);
   const [suggestions, setSuggestions] = useState([]);
 
+  // Draggable position state
+  const getInitialPosition = () => {
+    try {
+      const saved = localStorage.getItem('hp_chatbot_pos');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (typeof parsed.x === 'number' && typeof parsed.y === 'number') {
+          return {
+            x: Math.min(Math.max(12, parsed.x), Math.max(12, window.innerWidth - 170)),
+            y: Math.min(Math.max(12, parsed.y), Math.max(12, window.innerHeight - 70)),
+          };
+        }
+      }
+    } catch (_) {}
+    return {
+      x: typeof window !== 'undefined' ? Math.max(16, window.innerWidth - 180) : 1000,
+      y: typeof window !== 'undefined' ? Math.max(16, window.innerHeight - 76) : 700,
+    };
+  };
+
+  const [position, setPosition] = useState(getInitialPosition);
+  const [isDragging, setIsDragging] = useState(false);
+  const isDraggingRef = useRef(false);
+  const hasMovedRef = useRef(false);
+  const dragStartRef = useRef({ mouseX: 0, mouseY: 0, posX: 0, posY: 0 });
+
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
+
+  // Reposition clamp when window resizes or when modal opens
+  useEffect(() => {
+    const handleResize = () => {
+      setPosition((prev) => {
+        const width = isOpen ? 390 : 160;
+        const height = isOpen ? 560 : 55;
+        const maxX = Math.max(10, window.innerWidth - width - 10);
+        const maxY = Math.max(10, window.innerHeight - height - 10);
+        return {
+          x: Math.min(Math.max(10, prev.x), maxX),
+          y: Math.min(Math.max(10, prev.y), maxY),
+        };
+      });
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen) {
+      setPosition((prev) => {
+        const maxX = Math.max(10, window.innerWidth - 410);
+        const maxY = Math.max(10, window.innerHeight - 580);
+        const clamped = {
+          x: Math.min(Math.max(10, prev.x), maxX),
+          y: Math.min(Math.max(10, prev.y), maxY),
+        };
+        try {
+          localStorage.setItem('hp_chatbot_pos', JSON.stringify(clamped));
+        } catch (_) {}
+        return clamped;
+      });
+    }
+  }, [isOpen]);
+
+  // Pointer drag handler for moving anywhere across the screen
+  const handlePointerDown = (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.target.closest('.hp-chatbot-action-btn')) return;
+
+    isDraggingRef.current = true;
+    hasMovedRef.current = false;
+
+    const clientX = e.clientX ?? e.touches?.[0]?.clientX ?? 0;
+    const clientY = e.clientY ?? e.touches?.[0]?.clientY ?? 0;
+
+    const targetEl = e.currentTarget;
+    try {
+      targetEl.setPointerCapture?.(e.pointerId);
+    } catch (_) {}
+    document.body.style.userSelect = 'none';
+
+    dragStartRef.current = {
+      mouseX: clientX,
+      mouseY: clientY,
+      posX: position.x,
+      posY: position.y,
+    };
+
+    const handlePointerMove = (moveEvt) => {
+      if (!isDraggingRef.current) return;
+
+      const curX = moveEvt.clientX ?? moveEvt.touches?.[0]?.clientX ?? 0;
+      const curY = moveEvt.clientY ?? moveEvt.touches?.[0]?.clientY ?? 0;
+
+      const deltaX = curX - dragStartRef.current.mouseX;
+      const deltaY = curY - dragStartRef.current.mouseY;
+
+      if (Math.abs(deltaX) > 4 || Math.abs(deltaY) > 4) {
+        if (!hasMovedRef.current) {
+          hasMovedRef.current = true;
+          setIsDragging(true);
+        }
+      }
+
+      if (hasMovedRef.current) {
+        if (moveEvt.cancelable) {
+          moveEvt.preventDefault();
+        }
+
+        const width = isOpen ? 390 : 160;
+        const height = isOpen ? 560 : 55;
+
+        const maxX = Math.max(10, window.innerWidth - width - 10);
+        const maxY = Math.max(10, window.innerHeight - height - 10);
+
+        const newX = Math.min(Math.max(10, dragStartRef.current.posX + deltaX), maxX);
+        const newY = Math.min(Math.max(10, dragStartRef.current.posY + deltaY), maxY);
+
+        setPosition({ x: newX, y: newY });
+      }
+    };
+
+    const handlePointerUp = () => {
+      document.body.style.userSelect = '';
+      try {
+        targetEl.releasePointerCapture?.(e.pointerId);
+      } catch (_) {}
+
+      if (isDraggingRef.current) {
+        isDraggingRef.current = false;
+        setIsDragging(false);
+
+        if (hasMovedRef.current) {
+          setPosition((cur) => {
+            try {
+              localStorage.setItem('hp_chatbot_pos', JSON.stringify(cur));
+            } catch (_) {}
+            return cur;
+          });
+        }
+      }
+
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('touchmove', handlePointerMove);
+      window.removeEventListener('touchend', handlePointerUp);
+    };
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: false });
+    window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('touchmove', handlePointerMove, { passive: false });
+    window.addEventListener('touchend', handlePointerUp);
+  };
+
+  const handleTriggerClick = (e) => {
+    if (hasMovedRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    setIsOpen(true);
+  };
 
   // Initialize chatbot starter greeting on first load
   useEffect(() => {
@@ -226,14 +386,23 @@ export const ChatbotWidget = () => {
   };
 
   return (
-    <div className="hp-chatbot-wrapper">
+    <div
+      className="hp-chatbot-wrapper"
+      style={{
+        left: `${position.x}px`,
+        top: `${position.y}px`,
+        right: 'auto',
+        bottom: 'auto',
+      }}
+    >
       {/* Floating Trigger Button */}
       {!isOpen && (
         <button
           type="button"
-          onClick={() => setIsOpen(true)}
-          className="hp-chatbot-trigger"
-          title="Ask HirePulse AI Assistant"
+          onPointerDown={handlePointerDown}
+          onClick={handleTriggerClick}
+          className={`hp-chatbot-trigger ${isDragging ? 'dragging' : ''}`}
+          title="Click to open or drag anywhere across the screen"
         >
           <div className="hp-chatbot-trigger-icon">
             <Sparkles size={18} />
@@ -246,8 +415,12 @@ export const ChatbotWidget = () => {
       {/* Chat Window Modal */}
       {isOpen && (
         <div className="hp-chatbot-window">
-          {/* Header */}
-          <div className="hp-chatbot-header">
+          {/* Header (Draggable) */}
+          <div
+            className={`hp-chatbot-header ${isDragging ? 'dragging' : ''}`}
+            onPointerDown={handlePointerDown}
+            title="Drag header to move anywhere"
+          >
             <div className="hp-chatbot-header-info">
               <div className="hp-chatbot-avatar">
                 <Bot size={20} />

@@ -5,39 +5,41 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import MainLayout from '../components/layout/MainLayout';
 import AdminLayout from '../components/layout/AdminLayout';
 
-// Guards
+// Route Guards
 import ProtectedRoute from '../components/guards/ProtectedRoute';
 import AdminRoute from '../components/guards/AdminRoute';
 import PublicOnlyRoute from '../components/guards/PublicOnlyRoute';
 import AdminLoginRoute from '../components/guards/AdminLoginRoute';
 
-// Auth Pages
-import UserLogin from '../pages/auth/UserLogin';
-import UserRegister from '../pages/auth/UserRegister';
-import ForgotPassword from '../pages/auth/ForgotPassword';
-import AdminLogin from '../pages/auth/AdminLogin';
+// 1. Authentication Pages
+import UserLogin from '../auth/pages/UserLogin';
+import UserRegister from '../auth/pages/UserRegister';
+import ForgotPassword from '../auth/pages/ForgotPassword';
+import AdminLogin from '../auth/pages/AdminLogin';
 
-// Candidate Pages
-import CourseCatalog from '../pages/user/CourseCatalog';
-import CourseDetail from '../pages/user/CourseDetail';
-import MyEnrollments from '../pages/user/MyEnrollments';
+// 2. Candidate Portal Pages
+import CourseCatalog from '../user/pages/CourseCatalog';
+import CourseDetail from '../user/pages/CourseDetail';
+import MyEnrollments from '../user/pages/MyEnrollments';
 
-// Assignment / Interview Simulation Page
-import AssignmentView from '../pages/assignment/AssignmentView';
-import InterviewView from '../pages/interview/InterviewView';
+// 3. AI Assignment Dedicated Proctored Examination Pages (from root ai_assignment/frontend)
+import AssignmentView from '@assignment/pages/AssignmentView';
 
-// Admin Pages
-import AdminDashboard from '../pages/admin/AdminDashboard';
-import AdminEnrollments from '../pages/admin/AdminEnrollments';
-import AdminCourses from '../pages/admin/AdminCourses';
-import AdminCourseRoster from '../pages/admin/AdminCourseRoster';
-import AdminUsers from '../pages/admin/AdminUsers';
-import AdminUserDetail from '../pages/admin/AdminUserDetail';
-import AdminAppDownloads from '../pages/admin/AdminAppDownloads';
-import AdminReports from '../pages/admin/AdminReports';
+// 4. AI Interview Dedicated Voice & Technical Simulation Pages (from root ai_interview/frontend)
+import InterviewView from '@interview/pages/InterviewView';
 
-// 404 Page
-import NotFound from '../pages/NotFound';
+// 5. Admin Portal Pages
+import AdminDashboard from '../admin/pages/AdminDashboard';
+import AdminEnrollments from '../admin/pages/AdminEnrollments';
+import AdminCourses from '../admin/pages/AdminCourses';
+import AdminCourseRoster from '../admin/pages/AdminCourseRoster';
+import AdminUsers from '../admin/pages/AdminUsers';
+import AdminUserDetail from '../admin/pages/AdminUserDetail';
+import AdminAppDownloads from '../admin/pages/AdminAppDownloads';
+import AdminReports from '../admin/pages/AdminReports';
+
+// 404 Fallback
+import NotFound from '../components/common/NotFound';
 
 const AppRouter = () => {
   return (
@@ -92,19 +94,28 @@ const AppRouter = () => {
             </ProtectedRoute>
           }
         />
+        <Route path="/my-courses" element={<Navigate to="/my-enrollments" replace />} />
+        <Route path="/my-applications" element={<Navigate to="/my-enrollments" replace />} />
         <Route path="/download-app" element={<Navigate to="/courses" replace />} />
-
-        {/* 404 inside MainLayout */}
         <Route path="/404" element={<NotFound />} />
       </Route>
 
-      {/* Dedicated Locked Proctored Examination Routes (Standalone - No Navbar, No Chatbot) */}
+      {/* ========================================================= */}
+      {/* DEDICATED AI ASSIGNMENT ROUTES (Standalone Proctoring)     */}
+      {/* ========================================================= */}
       <Route path="/assignment" element={<AssignmentView />} />
       <Route path="/assignment/app" element={<AssignmentView />} />
       <Route path="/assignment/:assignmentToken" element={<AssignmentView />} />
-      <Route path="/interview/:interviewToken" element={<InterviewView />} />
 
-      {/* Admin Portal Experience (with Sidebar & Topbar) */}
+      {/* ========================================================= */}
+      {/* DEDICATED AI INTERVIEW ROUTES (Voice & Technical Simulator)*/}
+      {/* ========================================================= */}
+      <Route path="/interview/:interviewToken" element={<InterviewView />} />
+      <Route path="/interview/app" element={<InterviewView />} />
+
+      {/* ========================================================= */}
+      {/* ADMIN PORTAL EXPERIENCE (with Sidebar & Topbar)           */}
+      {/* ========================================================= */}
       <Route
         path="/admin"
         element={

@@ -1,19 +1,31 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { courseApi } from '../services/courseApi';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { courseApi } from '../../api/courseApi';
+import { useAuth } from '../../hooks/useAuth';
 import { useToast } from '../../hooks/useToast';
+import Card from '../../components/common/Card';
+import Badge from '../../components/common/Badge';
+import Button from '../../components/common/Button';
 import Loader from '../../components/common/Loader';
-import CourseSearchFilter from '../catalog/CourseSearchFilter';
-import CourseCatalogGrid from '../catalog/CourseCatalogGrid';
 import CourseEnrollModal from '../enrollment/CourseEnrollModal';
+import {
+  BookOpen,
+  Clock,
+  User,
+  Users,
+  Search,
+  Sparkles,
+  CheckCircle,
+  ArrowRight,
+} from 'lucide-react';
 
 const CourseCatalog = () => {
   const [courses, setCourses] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedLevel, setSelectedLevel] = useState('All');
   const [selectedCourseForEnroll, setSelectedCourseForEnroll] = useState(null);
 
+  const { isAuthenticated } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -33,7 +45,7 @@ const CourseCatalog = () => {
     setIsLoading(true);
     try {
       const data = await courseApi.getCourses();
-      setCourses(data || []);
+      setCourses(data);
     } catch (err) {
       toast.error(err.message || 'Failed to load courses catalog');
     } finally {
@@ -58,51 +70,278 @@ const CourseCatalog = () => {
     }
   };
 
-  // Filter courses by search and level
+  // Filter courses by search
   const filteredCourses = courses.filter((course) => {
-    const matchesSearch =
-      (course.title || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (course.description || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (course.instructor || '').toLowerCase().includes(searchQuery.toLowerCase());
-
-    const matchesLevel =
-      selectedLevel === 'All' ||
-      course.level?.toLowerCase() === selectedLevel.toLowerCase();
-
-    return matchesSearch && matchesLevel;
+    return (
+      course.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      course.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      course.instructor.toLowerCase().includes(searchQuery.toLowerCase())
+    );
   });
 
-  return (
-    <div className="page-wrapper">
-      <div className="app-container">
-        {/* Search & Filter Header */}
-        <CourseSearchFilter
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-          selectedLevel={selectedLevel}
-          setSelectedLevel={setSelectedLevel}
-          handleSearchKeyDown={handleSearchKeyDown}
-        />
+  const getLevelVariant = (level) => {
+    const l = level?.toLowerCase();
+    if (l === 'beginner') return 'success';
+    if (l === 'intermediate') return 'warning';
+    if (l === 'advanced') return 'danger';
+    return 'primary';
+  };
 
-        {/* Courses Catalog Grid */}
-        {isLoading ? (
-          <Loader text="Fetching industry curricula from MongoDB database..." />
-        ) : (
-          <CourseCatalogGrid
-            courses={courses}
-            filteredCourses={filteredCourses}
-            onOpenEnroll={(course) => setSelectedCourseForEnroll(course)}
-            onResetFilter={() => {
-              setSearchQuery('');
-              setSelectedLevel('All');
+  return (
+    <div className="page-wrapper" style={{ paddingTop: '0.75rem' }}>
+      <div className="app-container">
+        {/* Hero Section */}
+        <section
+          style={{
+            textAlign: 'center',
+            padding: '0.75rem 1rem 1.5rem',
+            position: 'relative',
+          }}
+        >
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              padding: '0.35rem 0.85rem',
+              background: 'rgba(99, 102, 241, 0.1)',
+              border: '1px solid var(--border-accent)',
+              borderRadius: 'var(--radius-full)',
+              color: '#a5b4fc',
+              fontSize: '0.82rem',
+              fontWeight: 600,
+              marginBottom: '1rem',
             }}
-          />
+          >
+            <Sparkles size={15} />
+            <span>AI-Driven Technical Assessment & Interview Tracks</span>
+          </div>
+
+          <h1
+            style={{
+              fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
+              fontWeight: 800,
+              letterSpacing: '-0.03em',
+              marginBottom: '0.75rem',
+              lineHeight: 1.15,
+            }}
+          >
+            Advance Your Career with{' '}
+            <span className="gradient-text">Intelligent Tracks</span>
+          </h1>
+
+          <p
+            style={{
+              maxWidth: '680px',
+              margin: '0 auto 1.25rem',
+              fontSize: '1.05rem',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            Explore high-impact engineering courses. Upload your resume for real-time ATS scoring
+            and unlock AI-powered interview evaluations.
+          </p>
+
+          {/* Search Bar */}
+          <div
+            className="glass-panel"
+            style={{
+              maxWidth: '460px',
+              width: '100%',
+              margin: '0 auto',
+              padding: '0.5rem 0.75rem',
+              display: 'flex',
+              alignItems: 'center',
+              borderRadius: 'var(--radius-lg)',
+              boxShadow: '0 4px 16px rgba(0, 0, 0, 0.2)',
+            }}
+          >
+            {/* Search Input */}
+            <div
+              style={{
+                width: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.65rem',
+                padding: '0.45rem 0.85rem',
+                background: 'rgba(0, 0, 0, 0.25)',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid var(--border-subtle)',
+              }}
+            >
+              <Search size={18} color="var(--text-muted)" style={{ flexShrink: 0 }} />
+              <input
+                type="text"
+                placeholder="Search courses, skills, or instructors..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={handleSearchKeyDown}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  outline: 'none',
+                  color: '#fff',
+                  width: '100%',
+                  fontSize: '0.9rem',
+                }}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Course Catalog Grid */}
+        {isLoading ? (
+          <Loader text="Loading available courses..." />
+        ) : filteredCourses.length === 0 ? (
+          <div
+            className="glass-panel"
+            style={{
+              padding: '3rem',
+              textAlign: 'center',
+              maxWidth: '520px',
+              margin: '2rem auto',
+            }}
+          >
+            <BookOpen size={48} color="var(--text-muted)" style={{ margin: '0 auto 1rem' }} />
+            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>No Courses Found</h3>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+              {searchQuery
+                ? 'Try adjusting your search criteria.'
+                : 'No courses are currently available. Check back soon or create one in the Admin portal!'}
+            </p>
+          </div>
+        ) : (
+          <div className="grid-cards">
+            {filteredCourses.map((course) => (
+              <Card
+                key={course.id}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  height: '100%',
+                  position: 'relative',
+                  overflow: 'hidden',
+                }}
+              >
+                {/* Course Header */}
+                <div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      marginBottom: '0.85rem',
+                    }}
+                  >
+                    <Badge variant={getLevelVariant(course.level)}>{course.level}</Badge>
+                    {course.is_enrolled && (
+                      <Badge variant="success" className="animate-fade-in">
+                        <CheckCircle size={12} />
+                        <span>Enrolled</span>
+                      </Badge>
+                    )}
+                  </div>
+
+                  <h3
+                    style={{
+                      fontSize: '1.25rem',
+                      fontWeight: 700,
+                      marginBottom: '0.65rem',
+                      lineHeight: 1.3,
+                    }}
+                  >
+                    {course.title}
+                  </h3>
+
+                  <p
+                    style={{
+                      fontSize: '0.88rem',
+                      color: 'var(--text-secondary)',
+                      lineHeight: 1.5,
+                      marginBottom: '1.25rem',
+                      display: '-webkit-box',
+                      WebkitLineClamp: 3,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    {course.description}
+                  </p>
+                </div>
+
+                {/* Course Meta Info */}
+                <div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: '1rem',
+                      padding: '0.85rem 0',
+                      borderTop: '1px solid var(--border-subtle)',
+                      borderBottom: '1px solid var(--border-subtle)',
+                      marginBottom: '1.25rem',
+                      fontSize: '0.82rem',
+                      color: 'var(--text-muted)',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <User size={14} color="var(--primary)" />
+                      <span>{course.instructor}</span>
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <Clock size={14} color="#06b6d4" />
+                      <span>{course.duration_weeks} Weeks</span>
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <Users size={14} color="#10b981" />
+                      <span>{course.enrolled_count} Enrolled</span>
+                    </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div style={{ display: 'flex', gap: '0.65rem' }}>
+                    <Link
+                      to={`/courses/${course.id}`}
+                      className="btn btn-secondary btn-sm"
+                      style={{ flex: 1, textDecoration: 'none' }}
+                    >
+                      <span>Details</span>
+                    </Link>
+
+                    {course.is_enrolled ? (
+                      <Link
+                        to="/my-enrollments"
+                        className="btn btn-outline btn-sm"
+                        style={{ flex: 1.5, textDecoration: 'none' }}
+                      >
+                        <CheckCircle size={14} />
+                        <span>View Status</span>
+                      </Link>
+                    ) : (
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        style={{ flex: 1.5 }}
+                        onClick={() => setSelectedCourseForEnroll(course)}
+                        icon={<Sparkles size={14} />}
+                      >
+                        Apply with Resume
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
         )}
 
-        {/* AI ATS Enrollment Modal */}
+        {/* Modal for AI ATS Enrollment */}
         {selectedCourseForEnroll && (
           <CourseEnrollModal
-            isOpen={Boolean(selectedCourseForEnroll)}
+            isOpen={!!selectedCourseForEnroll}
             onClose={() => setSelectedCourseForEnroll(null)}
             course={selectedCourseForEnroll}
             onEnrollSuccess={handleEnrollSuccess}
