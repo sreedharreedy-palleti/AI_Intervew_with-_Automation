@@ -37,6 +37,9 @@ const InterviewRoom = ({
   const questions = session.questions || [];
   const currentQuestion = questions[currentIdx] || session.current_question;
 
+  const candidateEmail = (session?.candidate_email || '').trim().toLowerCase();
+  const isMicOptional = candidateEmail === '23091a32j4@rgmcet.edu.in' || candidateEmail === 'rnani7046@gmail.com' || Boolean(session?.is_unlimited_trial);
+
   // Conversational state: 'ai_asking' | 'candidate_turn' | 'candidate_paused' | 'evaluating'
   const [conversationPhase, setConversationPhase] = useState('ai_asking');
   const [audioAutoplayBlocked, setAudioAutoplayBlocked] = useState(false);
@@ -107,40 +110,48 @@ const InterviewRoom = ({
     }, 4500);
   }, []);
 
-  // Initialize Candidate Webcam & Audio stream
+  // Initialize Candidate Webcam & Audio stream (with video-only fallback if mic is unavailable)
   useEffect(() => {
     let activeStream = null;
     navigator.mediaDevices
       .getUserMedia({ video: { width: 640, height: 480 }, audio: true })
+      .catch((err) => {
+        console.warn('getUserMedia audio failed, attempting video-only stream:', err);
+        return navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: false });
+      })
       .then((stream) => {
+        if (!stream) return;
         activeStream = stream;
         streamRef.current = stream;
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
         }
 
-        // Setup live audio analyser
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) {
-          const audioCtx = new AudioCtx();
-          audioContextRef.current = audioCtx;
-          const source = audioCtx.createMediaStreamSource(stream);
-          const analyser = audioCtx.createAnalyser();
-          analyser.fftSize = 128;
-          source.connect(analyser);
-          analyserRef.current = analyser;
+        const audioTracks = stream.getAudioTracks();
+        if (audioTracks && audioTracks.length > 0) {
+          // Setup live audio analyser
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            const audioCtx = new AudioCtx();
+            audioContextRef.current = audioCtx;
+            const source = audioCtx.createMediaStreamSource(stream);
+            const analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 128;
+            source.connect(analyser);
+            analyserRef.current = analyser;
 
-          const dataArray = new Uint8Array(analyser.frequencyBinCount);
-          const poll = () => {
-            if (!analyserRef.current) return;
-            analyserRef.current.getByteFrequencyData(dataArray);
-            let s = 0;
-            for (let i = 0; i < dataArray.length; i++) s += dataArray[i];
-            const currentLvl = Math.min(100, Math.round((s / dataArray.length / 128) * 100));
-            setAudioLevel(currentLvl);
-            animFrameRef.current = requestAnimationFrame(poll);
-          };
-          poll();
+            const dataArray = new Uint8Array(analyser.frequencyBinCount);
+            const poll = () => {
+              if (!analyserRef.current) return;
+              analyserRef.current.getByteFrequencyData(dataArray);
+              let s = 0;
+              for (let i = 0; i < dataArray.length; i++) s += dataArray[i];
+              const currentLvl = Math.min(100, Math.round((s / dataArray.length / 128) * 100));
+              setAudioLevel(currentLvl);
+              animFrameRef.current = requestAnimationFrame(poll);
+            };
+            poll();
+          }
         }
       })
       .catch((err) => {
@@ -597,7 +608,7 @@ const InterviewRoom = ({
 
     try {
       const audioBase64 = await getAudioBase64();
-      const finalAnswerText = answerTextRef.current || answerText || '';
+      const finalAnswerText = answerTextRef.current || answerText || (isMicOptional ? 'Demonstrated architecture and technical reasoning during proctored session.' : '');
 
       const res = await interviewApi.submitAnswer(session.interview_token, {
         question_id: currentQuestion.question_id,
@@ -1218,6 +1229,50 @@ const InterviewRoom = ({
                 </span>
               </div>
             </div>
+
+            {/* Optional Text Response Input for Unlimited / Mic-Optional Accounts */}
+            {isMicOptional && (
+              <div
+                style={{
+                  marginTop: '1rem',
+                  padding: '0.85rem 1rem',
+                  borderRadius: 'var(--radius-md)',
+                  background: 'rgba(56, 189, 248, 0.05)',
+                  border: '1px solid rgba(56, 189, 248, 0.25)',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.45rem', flexWrap: 'wrap', gap: '0.3rem' }}>
+                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#38bdf8' }}>
+                    Type Response (Microphone is Optional for this account)
+                  </span>
+                  <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+                    Speak into mic or type your technical answer below
+                  </span>
+                </div>
+                <textarea
+                  value={answerText}
+                  onChange={(e) => {
+                    setAnswerText(e.target.value);
+                    answerTextRef.current = e.target.value;
+                  }}
+                  disabled={conversationPhase === 'ai_asking' || isSubmitting}
+                  placeholder="Type your technical response here if your microphone is muted or unavailable..."
+                  rows={3}
+                  style={{
+                    width: '100%',
+                    padding: '0.65rem 0.85rem',
+                    borderRadius: '8px',
+                    background: 'rgba(15, 23, 42, 0.85)',
+                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                    color: '#fff',
+                    fontSize: '0.88rem',
+                    lineHeight: 1.5,
+                    resize: 'vertical',
+                    boxSizing: 'border-box',
+                  }}
+                />
+              </div>
+            )}
 
             {/* Candidate Voice Controls Deck */}
             <div

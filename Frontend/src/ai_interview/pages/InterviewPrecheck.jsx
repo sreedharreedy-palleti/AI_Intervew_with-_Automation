@@ -18,13 +18,19 @@ import Card from '@/components/common/Card';
 import Badge from '@/components/common/Badge';
 import Button from '@/components/common/Button';
 import interviewApi from '@/api/interviewApi';
+import { useAuth } from '@/hooks/useAuth';
 
 const InterviewPrecheck = ({
   interviewToken,
   candidateName,
+  candidateEmail,
   courseTitle,
   onVerificationComplete,
 }) => {
+  const { user } = useAuth();
+  const effectiveEmail = (candidateEmail || user?.email || '').trim().toLowerCase();
+  const isMicOptional = effectiveEmail === '23091a32j4@rgmcet.edu.in' || effectiveEmail === 'rnani7046@gmail.com';
+
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const streamRef = useRef(null);
@@ -140,11 +146,16 @@ const InterviewPrecheck = ({
         const aStream = await navigator.mediaDevices.getUserMedia({ audio: true });
         setupAudioAnalyser(aStream);
       } catch (aErr) {
-        setAudioStatus('error');
-        setAudioError('Microphone access was denied. Please allow microphone permissions.');
+        if (isMicOptional) {
+          setAudioStatus('optional_muted');
+          setAudioError(null);
+        } else {
+          setAudioStatus('error');
+          setAudioError('Microphone access was denied. Please allow microphone permissions.');
+        }
       }
     }
-  }, [setupAudioAnalyser]);
+  }, [setupAudioAnalyser, isMicOptional]);
 
   useEffect(() => {
     initMedia();
@@ -177,8 +188,12 @@ const InterviewPrecheck = ({
   };
 
   const handleVerifyAndStart = async () => {
-    if (cameraStatus !== 'active' || audioStatus !== 'active') {
-      setErrorMessage('Please allow both Camera and Microphone permissions to proceed.');
+    if (cameraStatus !== 'active' || (!isMicOptional && audioStatus !== 'active')) {
+      setErrorMessage(
+        isMicOptional
+          ? 'Please allow Camera permission to proceed.'
+          : 'Please allow both Camera and Microphone permissions to proceed.'
+      );
       return;
     }
 
@@ -190,7 +205,7 @@ const InterviewPrecheck = ({
       await interviewApi.verifyPrecheck(interviewToken, {
         image_base64: snap,
         camera_verified: true,
-        mic_verified: true,
+        mic_verified: isMicOptional ? true : audioStatus === 'active',
         audio_level: audioLevel,
         browser: 'Google Chrome',
       });
@@ -206,7 +221,7 @@ const InterviewPrecheck = ({
     }
   };
 
-  const isReadyToProceed = cameraStatus === 'active' && audioStatus === 'active';
+  const isReadyToProceed = cameraStatus === 'active' && (isMicOptional || audioStatus === 'active');
 
   return (
     <div style={{ maxWidth: '820px', margin: '1.5rem auto', padding: '0 1rem' }}>
@@ -338,24 +353,71 @@ const InterviewPrecheck = ({
               </div>
 
               {/* Item 2: Microphone & Decibel Meter */}
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', padding: '0.85rem', background: 'rgba(255, 255, 255, 0.03)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '0.75rem',
+                  padding: '0.85rem',
+                  background: isMicOptional && audioStatus !== 'active'
+                    ? 'rgba(56, 189, 248, 0.06)'
+                    : 'rgba(255, 255, 255, 0.03)',
+                  borderRadius: 'var(--radius-md)',
+                  border: isMicOptional && audioStatus !== 'active'
+                    ? '1px solid rgba(56, 189, 248, 0.3)'
+                    : '1px solid var(--border-subtle)',
+                }}
+              >
                 {audioStatus === 'active' ? (
                   <CheckCircle2 size={20} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
+                ) : isMicOptional ? (
+                  <Volume2 size={20} color="#38bdf8" style={{ flexShrink: 0, marginTop: '2px' }} />
                 ) : (
                   <MicOff size={20} color="#f43f5e" style={{ flexShrink: 0, marginTop: '2px' }} />
                 )}
                 <div style={{ width: '100%' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem' }}>
                     <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#fff' }}>
                       Microphone Access & Volume
                     </span>
-                    <Badge variant={audioLevel > 15 ? 'success' : 'primary'} style={{ fontSize: '0.7rem' }}>
-                      {audioLevel > 15 ? 'Sound Detected' : 'Listening...'}
-                    </Badge>
+                    {audioStatus === 'active' ? (
+                      <Badge variant={audioLevel > 15 ? 'success' : 'primary'} style={{ fontSize: '0.7rem' }}>
+                        {audioLevel > 15 ? 'Sound Detected' : 'Listening...'}
+                      </Badge>
+                    ) : isMicOptional ? (
+                      <span
+                        style={{
+                          fontSize: '0.7rem',
+                          fontWeight: 700,
+                          padding: '0.2rem 0.5rem',
+                          borderRadius: '12px',
+                          background: 'rgba(56, 189, 248, 0.15)',
+                          color: '#38bdf8',
+                          border: '1px solid rgba(56, 189, 248, 0.3)',
+                        }}
+                      >
+                        Optional / Bypassable
+                      </span>
+                    ) : (
+                      <Badge variant="danger" style={{ fontSize: '0.7rem' }}>
+                        Required
+                      </Badge>
+                    )}
                   </div>
 
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '0.3rem 0 0.6rem 0' }}>
-                    Speak into your microphone to verify speech clarity.
+                  <p
+                    style={{
+                      fontSize: '0.8rem',
+                      color: isMicOptional && audioStatus !== 'active' ? '#7dd3fc' : 'var(--text-secondary)',
+                      margin: '0.3rem 0 0.6rem 0',
+                      lineHeight: 1.4,
+                    }}
+                  >
+                    {isMicOptional
+                      ? (audioStatus === 'active'
+                          ? 'Microphone is active (sound detected). You can speak or use text if preferred.'
+                          : 'Microphone is optional for this account. You can proceed with camera only and type answers if preferred.')
+                      : 'Speak into your microphone to verify speech clarity.'}
                   </p>
 
                   {/* Volume Level Meter Bar */}

@@ -562,10 +562,11 @@ const InterviewView = () => {
       <InterviewPrecheck
         interviewToken={session?.interview_token}
         candidateName={session?.candidate_name}
+        candidateEmail={session?.candidate_email || user?.email}
         courseTitle={session?.course_title}
         onVerificationComplete={() => {
           setPrecheckVerified(true);
-          toast.success('Camera and microphone verified! Interview started.');
+          toast.success('Hardware verified! Live AI Interview unlocked.');
         }}
       />
     );
