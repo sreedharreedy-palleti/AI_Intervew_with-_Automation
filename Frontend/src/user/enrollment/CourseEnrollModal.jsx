@@ -96,9 +96,9 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
 
       setResult(res);
       if (res.status === 'shortlisted') {
-        toast.success(`Congratulations! Shortlisted with ATS Score: ${res.ats_score}%`);
+        toast.success(`Your application is completed! Shortlisted with ATS Score: ${res.ats_score}%`);
       } else {
-        toast.warning(`Application processed. ATS Score: ${res.ats_score}% (Threshold: 70%)`);
+        toast.warning(`Your application is completed! ATS Score: ${res.ats_score}% (Threshold: 70%)`);
       }
 
       if (onEnrollSuccess) {
