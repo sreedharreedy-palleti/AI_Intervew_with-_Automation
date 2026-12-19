@@ -51,13 +51,24 @@ const EnrollmentStatusCard = ({ course }) => {
   const isTerminated = course.assignment_status === 'terminated_violation';
 
   let isFuture = false;
+  let isDownloadActive = isDemoUser;
   let formattedSchedule = null;
+  let unlockTimeFormatted = null;
   if (hasSchedule) {
     try {
       const schedDate = new Date(course.assignment_datetime);
       if (!isNaN(schedDate.getTime())) {
-        isFuture = new Date() < new Date(schedDate.getTime() - 5 * 60 * 1000);
+        const unlockDate = new Date(schedDate.getTime() - 30 * 60 * 1000);
+        const now = new Date();
+        isFuture = now < unlockDate;
+        isDownloadActive = isDemoUser || now >= unlockDate;
         formattedSchedule = schedDate.toLocaleString([], {
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+        unlockTimeFormatted = unlockDate.toLocaleString([], {
           month: 'short',
           day: 'numeric',
           hour: '2-digit',
@@ -513,54 +524,83 @@ const EnrollmentStatusCard = ({ course }) => {
             )
           )}
 
-          {/* Dedicated Windows App Download Links (Zip & Exe) */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginTop: '6px' }}>
-            <a
-              href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}&format=zip`}
-              download="AIAssignmentSetup.zip"
-              className="btn btn-secondary btn-sm"
-              style={{
-                textDecoration: 'none',
-                borderColor: 'rgba(52, 211, 153, 0.4)',
-                color: '#34d399',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '5px',
-                background: 'rgba(52, 211, 153, 0.08)',
-                fontWeight: 600,
-                fontSize: '0.78rem',
-                padding: '7px 8px',
-              }}
-              title="Recommended: Fast download without Chrome security blocks"
-            >
-              <Download size={13} color="#34d399" />
-              <span>Download (.zip) ⭐</span>
-            </a>
+          {/* Dedicated Windows App Download Links (Zip & Exe) - Active 30 mins before scheduled time */}
+          {isDownloadActive ? (
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginTop: '6px' }}>
+              <a
+                href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}&format=zip`}
+                download="AIAssignmentSetup.zip"
+                className="btn btn-secondary btn-sm"
+                style={{
+                  textDecoration: 'none',
+                  borderColor: 'rgba(52, 211, 153, 0.4)',
+                  color: '#34d399',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '5px',
+                  background: 'rgba(52, 211, 153, 0.08)',
+                  fontWeight: 600,
+                  fontSize: '0.78rem',
+                  padding: '7px 8px',
+                }}
+                title="Recommended: Fast download without Chrome security blocks"
+              >
+                <Download size={13} color="#34d399" />
+                <span>Download (.zip) ⭐</span>
+              </a>
 
-            <a
-              href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}&format=exe`}
-              download="AIAssignmentSetup.exe"
-              className="btn btn-secondary btn-sm"
+              <a
+                href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}&format=exe`}
+                download="AIAssignmentSetup.exe"
+                className="btn btn-secondary btn-sm"
+                style={{
+                  textDecoration: 'none',
+                  borderColor: 'rgba(56, 189, 248, 0.4)',
+                  color: '#38bdf8',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '5px',
+                  background: 'rgba(56, 189, 248, 0.08)',
+                  fontWeight: 600,
+                  fontSize: '0.78rem',
+                  padding: '7px 8px',
+                }}
+                title="Direct Windows installer executable"
+              >
+                <Download size={13} color="#38bdf8" />
+                <span>Direct (.exe)</span>
+              </a>
+            </div>
+          ) : (
+            <div
               style={{
-                textDecoration: 'none',
-                borderColor: 'rgba(56, 189, 248, 0.4)',
-                color: '#38bdf8',
+                marginTop: '6px',
+                padding: '0.55rem 0.75rem',
+                borderRadius: 'var(--radius-md)',
+                background: 'rgba(148, 163, 184, 0.08)',
+                border: '1px solid rgba(148, 163, 184, 0.25)',
+                color: '#94a3b8',
+                fontSize: '0.76rem',
+                fontWeight: 600,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '5px',
-                background: 'rgba(56, 189, 248, 0.08)',
-                fontWeight: 600,
-                fontSize: '0.78rem',
-                padding: '7px 8px',
+                gap: '6px',
+                textAlign: 'center',
+                cursor: 'not-allowed',
               }}
-              title="Direct Windows installer executable"
+              title="Download unlocks 30 minutes before your scheduled assignment time"
             >
-              <Download size={13} color="#38bdf8" />
-              <span>Direct (.exe)</span>
-            </a>
-          </div>
+              <Clock size={13} color="#f59e0b" />
+              <span>
+                {hasSchedule && unlockTimeFormatted
+                  ? `App Download Locked • Active 30m before (${unlockTimeFormatted})`
+                  : 'App Download Locked • Pending Admin Schedule'}
+              </span>
+            </div>
+          )}
 
           <div
             style={{
