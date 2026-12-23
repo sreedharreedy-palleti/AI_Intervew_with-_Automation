@@ -294,16 +294,20 @@ const AdminEnrollments = () => {
     try {
       if (scheduleTarget) {
         // Single candidate scheduling
-        await adminApi.scheduleCandidateAssignment(
+        const singleRes = await adminApi.scheduleCandidateAssignment(
           scheduleTarget.course_id,
           scheduleTarget.user_id,
           submissionPayload
         );
-        toast.success(
-          scheduleFormData.send_email
-            ? `Assignment scheduled & Gmail sent to ${scheduleTarget.name}!`
-            : `Assignment scheduled successfully for ${scheduleTarget.name}!`
-        );
+        if (scheduleFormData.send_email) {
+          if (singleRes?.email_dispatched) {
+            toast.success(`Assignment scheduled & email delivered to ${scheduleTarget.name}!`);
+          } else {
+            toast.warning(`Assignment scheduled for ${scheduleTarget.name}, but email delivery failed. Check Render email API keys.`);
+          }
+        } else {
+          toast.success(`Assignment scheduled successfully for ${scheduleTarget.name}!`);
+        }
       } else {
         // Bulk course broadcast scheduling
         if (!scheduleTargetCourseId) {
