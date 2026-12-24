@@ -342,9 +342,9 @@ const AdminReports = () => {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'flex-start',
-          marginBottom: '1.75rem',
+          marginBottom: '0.9rem',
           flexWrap: 'wrap',
-          gap: '1rem',
+          gap: '0.75rem',
         }}
       >
         <div>

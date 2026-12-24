@@ -44,15 +44,15 @@ const AdminLayout = () => {
         {/* Top Header Bar */}
         <header
           style={{
-            height: '70px',
-            minHeight: '70px',
+            height: '60px',
+            minHeight: '60px',
             borderBottom: '1px solid var(--border-subtle)',
             background: 'rgba(13, 19, 31, 0.85)',
             backdropFilter: 'blur(12px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            padding: '0 2rem',
+            padding: '0 1.25rem',
             position: 'sticky',
             top: 0,
             zIndex: 30,
@@ -96,7 +96,7 @@ const AdminLayout = () => {
         </header>
 
         {/* Content body */}
-        <main style={{ flex: 1, padding: '2rem', minWidth: 0 }}>
+        <main style={{ flex: 1, padding: '1rem 1.25rem', minWidth: 0 }}>
           <Outlet />
         </main>
       </div>

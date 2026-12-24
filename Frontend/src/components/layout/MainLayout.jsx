@@ -16,7 +16,7 @@ const MainLayout = () => {
       <footer
         style={{
           borderTop: '1px solid var(--border-subtle)',
-          padding: '2.5rem 0',
+          padding: '1.5rem 0',
           background: 'rgba(11, 15, 25, 0.95)',
           marginTop: 'auto',
         }}

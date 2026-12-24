@@ -40,7 +40,7 @@ const MyEnrollments = () => {
     <div className="page-wrapper">
       <div className="app-container">
         {/* Page Header */}
-        <div style={{ marginBottom: '2rem' }}>
+        <div style={{ marginBottom: '1rem' }}>
           <div
             style={{
               display: 'inline-flex',

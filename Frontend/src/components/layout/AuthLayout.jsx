@@ -19,7 +19,7 @@ const AuthLayout = ({
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '2rem 1.5rem',
+        padding: '1.25rem 1rem',
         position: 'relative',
       }}
     >
@@ -30,7 +30,7 @@ const AuthLayout = ({
           display: 'flex',
           alignItems: 'center',
           gap: '0.6rem',
-          marginBottom: '2rem',
+          marginBottom: '1.25rem',
           textDecoration: 'none',
         }}
       >
@@ -61,13 +61,13 @@ const AuthLayout = ({
         style={{
           width: '100%',
           maxWidth: '460px',
-          padding: '2.5rem',
+          padding: '1.75rem',
           borderRadius: 'var(--radius-xl)',
           border: '1px solid var(--border-medium)',
           boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.7)',
         }}
       >
-        <div style={{ marginBottom: '1.75rem', textAlign: 'center' }}>
+        <div style={{ marginBottom: '1.25rem', textAlign: 'center' }}>
           <h2 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: '0.4rem' }}>
             {title}
           </h2>

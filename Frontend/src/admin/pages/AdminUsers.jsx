@@ -171,8 +171,8 @@ const AdminUsers = () => {
           flexWrap: 'wrap',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '1rem',
-          marginBottom: '2rem',
+          gap: '0.75rem',
+          marginBottom: '0.9rem',
         }}
       >
         <div>
