@@ -813,9 +813,9 @@ const AdminReports = () => {
                             )}
                           </td>
 
-                          {/* The Two Requested Action Buttons: Interview Shortlisted & Not Shortlisted */}
+                          {/* The Two Requested Action Buttons: Interview Shortlisted & Not Shortlisted (Stacked) */}
                           <td style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>
-                            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                            <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'stretch', gap: '0.4rem', minWidth: '165px' }}>
                               {/* 1) Interview Shortlisted Button */}
                               <button
                                 type="button"
@@ -826,8 +826,10 @@ const AdminReports = () => {
                                 style={{
                                   display: 'inline-flex',
                                   alignItems: 'center',
+                                  justifyContent: 'center',
                                   gap: '0.35rem',
-                                  padding: '0.32rem 0.75rem',
+                                  width: '100%',
+                                  padding: '0.34rem 0.75rem',
                                   fontSize: '0.78rem',
                                   fontWeight: 700,
                                   color: report.interview_shortlisted === true ? '#ffffff' : '#34d399',
@@ -858,8 +860,10 @@ const AdminReports = () => {
                                 style={{
                                   display: 'inline-flex',
                                   alignItems: 'center',
+                                  justifyContent: 'center',
                                   gap: '0.35rem',
-                                  padding: '0.32rem 0.75rem',
+                                  width: '100%',
+                                  padding: '0.34rem 0.75rem',
                                   fontSize: '0.78rem',
                                   fontWeight: 700,
                                   color: report.interview_shortlisted === false ? '#ffffff' : '#fb7185',
