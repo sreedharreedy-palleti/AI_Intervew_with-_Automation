@@ -252,6 +252,46 @@ const AdminEnrollments = () => {
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   };
 
+  const parseDateTimeParts = (val) => {
+    const str = (val || getTomorrowDefaultDateTime()).trim();
+    const [datePart, timePartRaw] = str.split('T');
+    const timePart = (timePartRaw || '10:00').slice(0, 5);
+    const [hStr, mStr] = timePart.split(':');
+    let h24 = parseInt(hStr, 10);
+    if (isNaN(h24)) h24 = 10;
+    const ampm = h24 >= 12 ? 'PM' : 'AM';
+    let h12 = h24 % 12;
+    if (h12 === 0) h12 = 12;
+    const minute = String(parseInt(mStr, 10) || 0).padStart(2, '0');
+    return {
+      date: datePart || getTomorrowDefaultDateTime().split('T')[0],
+      hour12: String(h12).padStart(2, '0'),
+      minute,
+      ampm,
+    };
+  };
+
+  const buildDateTimeString = ({ date, hour12, minute, ampm }) => {
+    let h24 = parseInt(hour12, 10) || 12;
+    if (ampm === 'AM') {
+      if (h24 === 12) h24 = 0;
+    } else {
+      if (h24 !== 12) h24 += 12;
+    }
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${date}T${pad(h24)}:${pad(parseInt(minute, 10) || 0)}`;
+  };
+
+  const formatScheduleAmPm = (val) => {
+    if (!val) return '';
+    try {
+      const parts = parseDateTimeParts(val);
+      return `${parts.date} ${parts.hour12}:${parts.minute} ${parts.ampm}`;
+    } catch {
+      return String(val).replace('T', ' ');
+    }
+  };
+
   const openScheduleModalSingle = (student) => {
     setScheduleTarget(student);
     setScheduleTargetCourseId(student.course_id);
@@ -344,7 +384,7 @@ const AdminEnrollments = () => {
       `Dear ${student.name},\n\n` +
       `Congratulations! You have been shortlisted for the ${student.course_title || 'Technical Track'} AI coding simulation assessment.\n\n` +
       `Exam Schedule & Access Credentials:\n` +
-      `• Scheduled Date & Time: ${student.assignment_datetime || 'Active & Open Now'}\n` +
+      `• Scheduled Date & Time: ${student.assignment_datetime ? formatScheduleAmPm(student.assignment_datetime) : 'Active & Open Now'}\n` +
       `• Duration: ${student.duration_minutes || 60} Minutes\n` +
       `• Registered Email / Username: ${student.email}\n` +
       `• Unique Exam Passcode: ${student.unique_code || 'EXAM-REQUIRED'}\n\n` +
@@ -809,7 +849,7 @@ const AdminEnrollments = () => {
                                   }}
                                 >
                                   <Calendar size={11} color="#38bdf8" />
-                                  <span>{student.assignment_datetime.replace('T', ' ')} ({student.duration_minutes || 60}m)</span>
+                                  <span>{formatScheduleAmPm(student.assignment_datetime)} ({student.duration_minutes || 60}m)</span>
                                   {student.assignment_email_sent_at && (
                                     <span
                                       title="Gmail notification sent"
@@ -1372,75 +1412,110 @@ const AdminEnrollments = () => {
               </div>
             )}
 
-            {/* Date and Time + Duration */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.7fr) minmax(0, 1fr)', gap: '0.75rem' }}>
-              <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.35rem' }}>
-                  Assignment Date & Time *
-                </label>
-                <input
-                  type="datetime-local"
-                  required
-                  value={scheduleFormData.assignment_datetime}
-                  onChange={(e) =>
-                    setScheduleFormData({ ...scheduleFormData, assignment_datetime: e.target.value })
-                  }
-                  style={{
-                    width: '100%',
-                    padding: '0.55rem 0.75rem',
-                    background: 'var(--bg-surface-elevated)',
-                    border: '1px solid var(--border-medium)',
-                    borderRadius: 'var(--radius-md)',
-                    color: '#fff',
-                    fontSize: '0.88rem',
-                    colorScheme: 'dark',
-                    boxSizing: 'border-box',
-                  }}
-                />
-              </div>
+            {/* Date + Time (AM/PM) + Duration */}
+            {(() => {
+              const dtParts = parseDateTimeParts(scheduleFormData.assignment_datetime);
+              const updateDtPart = (patch) => {
+                const next = buildDateTimeString({ ...dtParts, ...patch });
+                setScheduleFormData({ ...scheduleFormData, assignment_datetime: next });
+              };
+              const inputStyle = {
+                width: '100%',
+                padding: '0.55rem 0.65rem',
+                background: 'var(--bg-surface-elevated)',
+                border: '1px solid var(--border-medium)',
+                borderRadius: 'var(--radius-md)',
+                color: '#fff',
+                fontSize: '0.86rem',
+                boxSizing: 'border-box',
+              };
+              return (
+                <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.3fr) minmax(0, 1.5fr) minmax(0, 0.75fr)', gap: '0.65rem' }}>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.35rem' }}>
+                      Date *
+                    </label>
+                    <input
+                      type="date"
+                      required
+                      value={dtParts.date}
+                      onChange={(e) => updateDtPart({ date: e.target.value })}
+                      style={{ ...inputStyle, colorScheme: 'dark' }}
+                    />
+                  </div>
 
-              <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.35rem' }}>
-                  Duration (Mins)
-                </label>
-                <input
-                  type="number"
-                  min="15"
-                  max="360"
-                  required
-                  placeholder="60"
-                  value={scheduleFormData.duration_minutes ?? ''}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    if (val === '') {
-                      setScheduleFormData({ ...scheduleFormData, duration_minutes: '' });
-                    } else {
-                      const parsed = parseInt(val, 10);
-                      setScheduleFormData({
-                        ...scheduleFormData,
-                        duration_minutes: isNaN(parsed) ? '' : parsed,
-                      });
-                    }
-                  }}
-                  onBlur={(e) => {
-                    const parsed = parseInt(e.target.value, 10);
-                    if (isNaN(parsed) || parsed < 1) {
-                      setScheduleFormData({ ...scheduleFormData, duration_minutes: 60 });
-                    }
-                  }}
-                  style={{
-                    width: '100%',
-                    padding: '0.55rem 0.75rem',
-                    background: 'var(--bg-surface-elevated)',
-                    border: '1px solid var(--border-medium)',
-                    borderRadius: 'var(--radius-md)',
-                    color: '#fff',
-                    fontSize: '0.88rem',
-                    boxSizing: 'border-box',
-                  }}
-                />
-              </div>
-            </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.35rem' }}>
+                      Time (AM / PM) *
+                    </label>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.35rem' }}>
+                      <select
+                        value={dtParts.hour12}
+                        onChange={(e) => updateDtPart({ hour12: e.target.value })}
+                        style={inputStyle}
+                        aria-label="Hour"
+                      >
+                        {['01','02','03','04','05','06','07','08','09','10','11','12'].map((h) => (
+                          <option key={h} value={h}>{h}</option>
+                        ))}
+                      </select>
+                      <select
+                        value={dtParts.minute}
+                        onChange={(e) => updateDtPart({ minute: e.target.value })}
+                        style={inputStyle}
+                        aria-label="Minute"
+                      >
+                        {Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0')).map((m) => (
+                          <option key={m} value={m}>{m}</option>
+                        ))}
+                      </select>
+                      <select
+                        value={dtParts.ampm}
+                        onChange={(e) => updateDtPart({ ampm: e.target.value })}
+                        style={{ ...inputStyle, fontWeight: 700, color: '#38bdf8' }}
+                        aria-label="AM or PM"
+                      >
+                        <option value="AM">AM</option>
+                        <option value="PM">PM</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.35rem' }}>
+                      Mins
+                    </label>
+                    <input
+                      type="number"
+                      min="15"
+                      max="360"
+                      required
+                      placeholder="60"
+                      value={scheduleFormData.duration_minutes ?? ''}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        if (val === '') {
+                          setScheduleFormData({ ...scheduleFormData, duration_minutes: '' });
+                        } else {
+                          const parsed = parseInt(val, 10);
+                          setScheduleFormData({
+                            ...scheduleFormData,
+                            duration_minutes: isNaN(parsed) ? '' : parsed,
+                          });
+                        }
+                      }}
+                      onBlur={(e) => {
+                        const parsed = parseInt(e.target.value, 10);
+                        if (isNaN(parsed) || parsed < 1) {
+                          setScheduleFormData({ ...scheduleFormData, duration_minutes: 60 });
+                        }
+                      }}
+                      style={inputStyle}
+                    />
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Assignment Policy & Guidelines */}
             <div>
