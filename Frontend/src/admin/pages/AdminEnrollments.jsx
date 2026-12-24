@@ -1296,87 +1296,57 @@ const AdminEnrollments = () => {
         </Modal>
       )}
 
-      {/* MODAL 3: Step 2 of 2 - Schedule Technical Assignment & Send Gmail */}
+      {/* MODAL 3: Schedule Technical Assignment & Send Email */}
       {isScheduleModalOpen && (
         <Modal
           isOpen={isScheduleModalOpen}
           onClose={() => setIsScheduleModalOpen(false)}
           title={
             scheduleTarget
-              ? `Step 2 of 2: Schedule Assignment: ${scheduleTarget.name}`
-              : 'Step 2: Schedule Assignment for Shortlisted Candidates'
+              ? `Schedule Assignment: ${scheduleTarget.name}`
+              : 'Schedule Assignment (All Shortlisted)'
           }
-          maxWidth="640px"
+          maxWidth="560px"
         >
-          <form onSubmit={handleScheduleSubmit}>
-            {/* Step Stepper Header */}
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '0.65rem 0.85rem',
-              background: 'rgba(56, 189, 248, 0.08)',
-              border: '1px solid rgba(56, 189, 248, 0.25)',
-              borderRadius: 'var(--radius-md)',
-              marginBottom: '1rem',
-              fontSize: '0.82rem',
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#38bdf8', fontWeight: 700 }}>
-                <span style={{
-                  width: '20px',
-                  height: '20px',
-                  borderRadius: '50%',
-                  background: '#38bdf8',
-                  color: '#0b0f19',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: '0.75rem',
-                  fontWeight: 800,
-                }}>2</span>
-                <span>Step 2: Assignment Date, Time & Gmail Invitation</span>
-              </div>
-              <div style={{ color: '#10b981', fontSize: '0.75rem', fontWeight: 600 }}>
-                ✓ Step 1 Verified
-              </div>
-            </div>
-
-            {/* Target summary banner */}
+          <form onSubmit={handleScheduleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+            {/* Compact Target Summary Banner */}
             <div
               style={{
-                padding: '0.85rem 1rem',
+                padding: '0.7rem 0.9rem',
                 borderRadius: 'var(--radius-md)',
-                background: 'rgba(56, 189, 248, 0.1)',
+                background: 'rgba(56, 189, 248, 0.09)',
                 border: '1px solid rgba(56, 189, 248, 0.25)',
-                marginBottom: '1.25rem',
-                fontSize: '0.85rem',
+                fontSize: '0.82rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '2px',
               }}
             >
               {scheduleTarget ? (
-                <div>
+                <>
                   <div style={{ fontWeight: 700, color: '#f0f9ff' }}>
-                    Candidate: {scheduleTarget.name} ({scheduleTarget.email})
+                    {scheduleTarget.name} <span style={{ color: '#94a3b8', fontWeight: 500 }}>({scheduleTarget.email})</span>
                   </div>
-                  <div style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', marginTop: '2px' }}>
-                    Course Track: <strong style={{ color: '#fff' }}>{scheduleTarget.course_title}</strong>
+                  <div style={{ color: '#7dd3fc', fontSize: '0.76rem' }}>
+                    Track: <strong>{scheduleTarget.course_title}</strong>
                   </div>
-                </div>
+                </>
               ) : (
-                <div>
+                <>
                   <div style={{ fontWeight: 700, color: '#f0f9ff' }}>
                     Broadcast to Shortlisted Candidates
                   </div>
-                  <div style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', marginTop: '2px' }}>
-                    The assignment link, scheduled date & time, and policy rules will be emailed via Gmail to all shortlisted candidates.
+                  <div style={{ color: 'var(--text-secondary)', fontSize: '0.76rem' }}>
+                    Sends scheduled date, time, policy rules, and exam link to all shortlisted candidates.
                   </div>
-                </div>
+                </>
               )}
             </div>
 
             {/* Course select if batch */}
             {!scheduleTarget && (
-              <div style={{ marginBottom: '1.25rem' }}>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.35rem' }}>
                   Select Course Cohort *
                 </label>
                 <select
@@ -1385,12 +1355,12 @@ const AdminEnrollments = () => {
                   required
                   style={{
                     width: '100%',
-                    padding: '0.65rem 0.85rem',
+                    padding: '0.55rem 0.75rem',
                     background: 'var(--bg-surface-elevated)',
                     border: '1px solid var(--border-medium)',
                     borderRadius: 'var(--radius-md)',
                     color: '#fff',
-                    fontSize: '0.9rem',
+                    fontSize: '0.88rem',
                   }}
                 >
                   {courses.map((c) => (
@@ -1403,9 +1373,9 @@ const AdminEnrollments = () => {
             )}
 
             {/* Date and Time + Duration */}
-            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.7fr) minmax(0, 1fr)', gap: '0.75rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.35rem' }}>
                   Assignment Date & Time *
                 </label>
                 <input
@@ -1417,20 +1387,21 @@ const AdminEnrollments = () => {
                   }
                   style={{
                     width: '100%',
-                    padding: '0.65rem 0.85rem',
+                    padding: '0.55rem 0.75rem',
                     background: 'var(--bg-surface-elevated)',
                     border: '1px solid var(--border-medium)',
                     borderRadius: 'var(--radius-md)',
                     color: '#fff',
-                    fontSize: '0.9rem',
+                    fontSize: '0.88rem',
                     colorScheme: 'dark',
+                    boxSizing: 'border-box',
                   }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
-                  Duration (Minutes)
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.35rem' }}>
+                  Duration (Mins)
                 </label>
                 <input
                   type="number"
@@ -1459,24 +1430,25 @@ const AdminEnrollments = () => {
                   }}
                   style={{
                     width: '100%',
-                    padding: '0.65rem 0.85rem',
+                    padding: '0.55rem 0.75rem',
                     background: 'var(--bg-surface-elevated)',
                     border: '1px solid var(--border-medium)',
                     borderRadius: 'var(--radius-md)',
                     color: '#fff',
-                    fontSize: '0.9rem',
+                    fontSize: '0.88rem',
+                    boxSizing: 'border-box',
                   }}
                 />
               </div>
             </div>
 
             {/* Assignment Policy & Guidelines */}
-            <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.35rem' }}>
                 Assignment Policy & Proctoring Guidelines *
               </label>
               <textarea
-                rows={5}
+                rows={3}
                 required
                 value={scheduleFormData.assignment_policy}
                 onChange={(e) =>
@@ -1484,32 +1456,29 @@ const AdminEnrollments = () => {
                 }
                 style={{
                   width: '100%',
-                  padding: '0.65rem 0.85rem',
+                  padding: '0.55rem 0.75rem',
                   background: 'var(--bg-surface-elevated)',
                   border: '1px solid var(--border-medium)',
                   borderRadius: 'var(--radius-md)',
                   color: '#fff',
-                  fontSize: '0.85rem',
-                  lineHeight: 1.5,
+                  fontSize: '0.82rem',
+                  lineHeight: 1.45,
                   resize: 'vertical',
+                  boxSizing: 'border-box',
                 }}
               />
-              <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}>
-                Included in the email and candidate portal before launching the assessment simulation.
-              </p>
             </div>
 
-            {/* Gmail Notification Checkbox */}
+            {/* Email Notification Checkbox */}
             <div
               style={{
                 display: 'flex',
-                alignItems: 'flex-start',
-                gap: '0.75rem',
-                padding: '0.85rem 1rem',
+                alignItems: 'center',
+                gap: '0.65rem',
+                padding: '0.65rem 0.85rem',
                 borderRadius: 'var(--radius-md)',
                 background: 'rgba(16, 185, 129, 0.08)',
                 border: '1px solid rgba(16, 185, 129, 0.25)',
-                marginBottom: '1.5rem',
               }}
             >
               <input
@@ -1519,18 +1488,18 @@ const AdminEnrollments = () => {
                 onChange={(e) =>
                   setScheduleFormData({ ...scheduleFormData, send_email: e.target.checked })
                 }
-                style={{ marginTop: '0.2rem', accentColor: '#10b981', cursor: 'pointer' }}
+                style={{ accentColor: '#10b981', cursor: 'pointer', flexShrink: 0 }}
               />
-              <label htmlFor="sendGmailCheck" style={{ fontSize: '0.82rem', color: '#e5e7eb', cursor: 'pointer' }}>
-                <strong style={{ color: '#34d399' }}>Dispatch Gmail Notification Automatically</strong>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.75rem', marginTop: '2px' }}>
-                  Sends an official email to the candidate(s) with scheduled date & time, policy rules, and test simulation link.
-                </p>
+              <label htmlFor="sendGmailCheck" style={{ fontSize: '0.8rem', color: '#e5e7eb', cursor: 'pointer', lineHeight: 1.35 }}>
+                <strong style={{ color: '#34d399' }}>Send Assignment Email Automatically</strong>
+                <span style={{ display: 'block', color: 'var(--text-secondary)', fontSize: '0.73rem' }}>
+                  Delivers scheduled date, time, passcode, and app download link to candidate(s).
+                </span>
               </label>
             </div>
 
             {/* Actions */}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.65rem', paddingTop: '0.25rem' }}>
               <Button type="button" variant="secondary" onClick={() => setIsScheduleModalOpen(false)}>
                 Cancel
               </Button>
@@ -1540,7 +1509,7 @@ const AdminEnrollments = () => {
                 isLoading={scheduleLoading}
                 icon={<Send size={15} />}
               >
-                {scheduleFormData.send_email ? 'Schedule & Send Gmail' : 'Save Schedule'}
+                {scheduleFormData.send_email ? 'Schedule & Send Email' : 'Save Schedule'}
               </Button>
             </div>
           </form>
