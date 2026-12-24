@@ -73,8 +73,8 @@ const AdminAppDownloads = () => {
           alignItems: 'center',
           justifyContent: 'space-between',
           flexWrap: 'wrap',
-          gap: '1rem',
-          marginBottom: '2rem',
+          gap: '0.75rem',
+          marginBottom: '0.8rem',
         }}
       >
         <div>
@@ -151,8 +151,8 @@ const AdminAppDownloads = () => {
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '1.25rem',
-          marginBottom: '2rem',
+          gap: '0.65rem',
+          marginBottom: '0.8rem',
         }}
       >
         <Card elevated style={{ position: 'relative', overflow: 'hidden', borderLeft: '3px solid #0284c7' }}>
