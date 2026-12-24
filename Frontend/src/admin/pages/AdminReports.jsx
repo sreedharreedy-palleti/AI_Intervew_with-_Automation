@@ -406,7 +406,7 @@ const AdminReports = () => {
           background: 'rgba(15, 23, 42, 0.6)',
           border: '1px solid var(--border-subtle)',
           borderRadius: 'var(--radius-lg)',
-          marginBottom: '1.5rem',
+          marginBottom: '0.65rem',
           flexWrap: 'wrap',
         }}
       >
