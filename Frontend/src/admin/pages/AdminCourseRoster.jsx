@@ -209,29 +209,35 @@ const AdminCourseRoster = () => {
     }
   };
 
-  const handleOpenGmailDraft = (student) => {
-    const origin = window.location.origin;
-    const token = student.assignment_token || '';
-    const examLink = `${origin}/assignment/${token}`;
-    const downloadLink = `${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(student.email || '')}&token=${encodeURIComponent(token)}&name=${encodeURIComponent(student.name || '')}&course=${encodeURIComponent(course_title || '')}&format=exe`;
-    const subject = encodeURIComponent(`Shortlisted & AI Coding Assessment Access: ${course_title || 'Technical Track'}`);
-    const body = encodeURIComponent(
-      `Dear ${student.name},\n\n` +
-      `Congratulations! You have been shortlisted for the ${course_title || 'Technical Track'} AI coding simulation assessment.\n\n` +
-      `Exam Schedule & Access Credentials:\n` +
-      `• Scheduled Date & Time: ${student.assignment_datetime || 'Active & Open Now'}\n` +
-      `• Duration: ${student.duration_minutes || 60} Minutes\n` +
-      `• Registered Email / Username: ${student.email}\n` +
-      `• Unique Exam Passcode: ${student.unique_code || 'EXAM-REQUIRED'}\n\n` +
-      `Direct Online Assessment Link:\n${examLink}\n\n` +
-      `Dedicated Windows Desktop Application (.exe):\n${downloadLink}\n\n` +
-      `Proctoring Guidelines:\n` +
-      `1. Complete the simulation exclusively in Google Chrome or the Desktop App.\n` +
-      `2. Ensure webcam, microphone, and full-screen mode are active.\n` +
-      `3. Tab switching and external code assistance are strictly prohibited.\n\n` +
-      `Best regards,\nAI Interview Platform Team`
-    );
-    window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(student.email || '')}&su=${subject}&body=${body}`, '_blank');
+  const [sendingEmailUserId, setSendingEmailUserId] = useState(null);
+
+  const handleOpenGmailDraft = async (student) => {
+    const uid = student.user_id || student.email;
+    setSendingEmailUserId(uid);
+    try {
+      const res = await adminApi.scheduleCandidateAssignment(
+        courseId,
+        student.user_id,
+        {
+          assignment_datetime: student.assignment_datetime || getTomorrowDefaultDateTime(),
+          duration_minutes: Number(student.duration_minutes) || 60,
+          assignment_policy:
+            student.assignment_policy ||
+            `1. Time Limit: The technical simulation must be completed within ${student.duration_minutes || 60} minutes.\n2. Proctoring: Ensure active webcam, microphone, and full-screen browser mode.\n3. Zero Tolerance: Tab switching and external code assistance are strictly prohibited.\n4. Submission: Answers must be submitted before the countdown timer expires.`,
+          send_email: true,
+        }
+      );
+      if (res?.email_dispatched) {
+        toast.success(`Assignment email sent automatically to ${student.name} (${student.email})!`);
+      } else {
+        toast.warning(`Email could not be delivered to ${student.email}. Please verify email API keys on Render.`);
+      }
+      await fetchRoster();
+    } catch (err) {
+      toast.error(err.message || 'Failed to send assignment email');
+    } finally {
+      setSendingEmailUserId(null);
+    }
   };
 
   useEffect(() => {
@@ -752,12 +758,13 @@ const AdminCourseRoster = () => {
                             </button>
                           )}
 
-                          {/* 1.5) Send / Open in Gmail */}
+                          {/* 1.5) Send Assignment Email Automatically */}
                           {shortlisted && student.assignment_token && (
                             <button
                               type="button"
+                              disabled={sendingEmailUserId === (student.user_id || student.email)}
                               onClick={() => handleOpenGmailDraft(student)}
-                              title="Open pre-filled official invitation in your Gmail to send with 1 click"
+                              title="Send official assignment invitation email automatically to candidate"
                               className="btn btn-secondary btn-sm"
                               style={{
                                 display: 'flex',
@@ -773,7 +780,7 @@ const AdminCourseRoster = () => {
                               }}
                             >
                               <Send size={12} />
-                              <span>✉️ Gmail</span>
+                              <span>{sendingEmailUserId === (student.user_id || student.email) ? 'Sending...' : 'Send Email'}</span>
                             </button>
                           )}
 
