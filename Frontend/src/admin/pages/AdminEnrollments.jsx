@@ -485,11 +485,11 @@ const AdminEnrollments = () => {
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-          gap: '1rem',
-          marginBottom: '1.75rem',
+          gap: '0.65rem',
+          marginBottom: '0.75rem',
         }}
       >
-        <Card style={{ padding: '1.25rem' }}>
+        <Card style={{ padding: '0.9rem 1rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 600 }}>
             <span>Total Enrolled</span>
             <Users size={16} color="var(--primary)" />
@@ -502,7 +502,7 @@ const AdminEnrollments = () => {
           </div>
         </Card>
 
-        <Card style={{ padding: '1.25rem', borderLeft: '3px solid #10b981' }}>
+        <Card style={{ padding: '0.9rem 1rem', borderLeft: '3px solid #10b981' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 600 }}>
             <span>Shortlisted</span>
             <CheckCircle size={16} color="#10b981" />
@@ -515,7 +515,7 @@ const AdminEnrollments = () => {
           </div>
         </Card>
 
-        <Card style={{ padding: '1.25rem', borderLeft: '3px solid #f43f5e' }}>
+        <Card style={{ padding: '0.9rem 1rem', borderLeft: '3px solid #f43f5e' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 600 }}>
             <span>Not Shortlisted</span>
             <XCircle size={16} color="#f43f5e" />
@@ -529,7 +529,7 @@ const AdminEnrollments = () => {
         </Card>
 
         {totalPending > 0 && (
-          <Card style={{ padding: '1.25rem', borderLeft: '3px solid #f59e0b' }}>
+          <Card style={{ padding: '0.9rem 1rem', borderLeft: '3px solid #f59e0b' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>Under Review</span>
               <Clock size={16} color="#f59e0b" />
@@ -545,7 +545,7 @@ const AdminEnrollments = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <Card style={{ marginBottom: '1.5rem', padding: '1rem 1.25rem' }}>
+      <Card style={{ marginBottom: '0.75rem', padding: '0.7rem 0.9rem' }}>
         <div
           style={{
             display: 'flex',

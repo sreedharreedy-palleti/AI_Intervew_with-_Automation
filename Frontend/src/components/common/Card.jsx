@@ -13,7 +13,7 @@ const Card = ({
     <div
       className={`${baseClass} ${className}`}
       style={{
-        padding: '1.5rem',
+        padding: '1rem',
         cursor: onClick ? 'pointer' : 'default',
         ...style,
       }}
