@@ -195,8 +195,8 @@ const AdminUsers = () => {
       <div
         className="glass-panel"
         style={{
-          padding: '0.75rem 1rem',
-          marginBottom: '1.5rem',
+          padding: '0.6rem 0.9rem',
+          marginBottom: '0.85rem',
           display: 'flex',
           alignItems: 'center',
           gap: '0.75rem',

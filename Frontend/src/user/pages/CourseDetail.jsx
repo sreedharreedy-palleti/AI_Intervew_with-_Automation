@@ -78,7 +78,7 @@ const CourseDetail = () => {
             gap: '0.4rem',
             color: 'var(--text-muted)',
             fontSize: '0.9rem',
-            marginBottom: '1.5rem',
+            marginBottom: '0.75rem',
             transition: 'color var(--transition-fast)',
           }}
           onMouseEnter={(e) => (e.target.style.color = '#fff')}
@@ -89,7 +89,7 @@ const CourseDetail = () => {
         </Link>
 
         {/* Main Header Card */}
-        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
               <Badge variant="primary">{course.level}</Badge>
@@ -117,7 +117,7 @@ const CourseDetail = () => {
                 fontSize: '1.05rem',
                 lineHeight: 1.7,
                 color: 'var(--text-secondary)',
-                marginBottom: '2rem',
+                marginBottom: '0.9rem',
                 whiteSpace: 'pre-line',
               }}
             >
@@ -125,7 +125,7 @@ const CourseDetail = () => {
             </p>
 
             {/* AI Screening Process Card */}
-            <Card elevated style={{ marginBottom: '2rem' }}>
+            <Card elevated style={{ marginBottom: '0.9rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
                 <BrainCircuit size={22} color="#a5b4fc" />
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 700 }}>AI ATS Screening Workflow</h3>

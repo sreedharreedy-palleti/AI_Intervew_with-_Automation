@@ -65,8 +65,8 @@ const MyEnrollments = () => {
         {isDemoAccount && (
           <div
             style={{
-              marginBottom: '2rem',
-              padding: '1.25rem 1.5rem',
+              marginBottom: '0.9rem',
+              padding: '0.9rem 1.1rem',
               background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.16) 0%, rgba(139, 92, 246, 0.16) 100%)',
               border: '1px solid rgba(129, 140, 248, 0.45)',
               borderRadius: 'var(--radius-lg)',

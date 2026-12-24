@@ -489,11 +489,11 @@ const AdminReports = () => {
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: '1rem',
-              marginBottom: '1.5rem',
+              gap: '0.65rem',
+              marginBottom: '0.75rem',
             }}
           >
-            <Card style={{ padding: '1rem 1.25rem', background: '#0e1626' }}>
+            <Card style={{ padding: '0.85rem 1rem', background: '#0e1626' }}>
               <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>Total Assignments</div>
               <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f8fafc', marginTop: '0.25rem' }}>
                 {assignmentStats.total}
@@ -906,11 +906,11 @@ const AdminReports = () => {
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: '1rem',
-              marginBottom: '1.5rem',
+              gap: '0.65rem',
+              marginBottom: '0.75rem',
             }}
           >
-            <Card style={{ padding: '1rem 1.25rem', background: '#0e1626' }}>
+            <Card style={{ padding: '0.85rem 1rem', background: '#0e1626' }}>
               <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>Total Interviews</div>
               <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f8fafc', marginTop: '0.25rem' }}>
                 {interviewStats.total}

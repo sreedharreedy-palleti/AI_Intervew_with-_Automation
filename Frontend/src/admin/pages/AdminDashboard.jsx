@@ -183,8 +183,8 @@ const AdminDashboard = () => {
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '1.25rem',
-          marginBottom: '2rem',
+          gap: '0.65rem',
+          marginBottom: '0.85rem',
         }}
       >
         {/* Metric 1: Total Users -> /admin/users */}
@@ -373,8 +373,8 @@ const AdminDashboard = () => {
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))',
-          gap: '1.5rem',
-          marginBottom: '2rem',
+          gap: '0.75rem',
+          marginBottom: '0.85rem',
         }}
       >
         <CourseEnrollmentBarChart
@@ -393,8 +393,8 @@ const AdminDashboard = () => {
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '1.25rem',
-          marginBottom: '2rem',
+          gap: '0.75rem',
+          marginBottom: '0.85rem',
         }}
       >
         <ApplicationStatusDonutChart summary={summary} />
