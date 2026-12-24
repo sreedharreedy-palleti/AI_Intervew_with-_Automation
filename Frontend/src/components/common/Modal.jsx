@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 const Modal = ({
@@ -17,17 +18,19 @@ const Modal = ({
     };
     if (isOpen) {
       document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
     }
     return () => {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <div
       className="modal-backdrop animate-fade-in"
       onClick={(e) => {
@@ -46,11 +49,11 @@ const Modal = ({
             alignItems: 'center',
             justifyContent: 'space-between',
             borderBottom: '1px solid var(--border-subtle)',
-            paddingBottom: '1rem',
-            marginBottom: '1.25rem',
+            paddingBottom: '0.85rem',
+            marginBottom: '1rem',
           }}
         >
-          <h3 style={{ fontSize: '1.25rem', fontWeight: 700 }}>{title}</h3>
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 700, margin: 0 }}>{title}</h3>
           {showClose && (
             <button
               onClick={onClose}
@@ -70,7 +73,8 @@ const Modal = ({
 
         <div>{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

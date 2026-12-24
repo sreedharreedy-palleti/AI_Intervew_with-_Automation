@@ -285,27 +285,32 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 999;
+  z-index: 9999;
   padding: 1rem;
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 .modal-content {
   width: 100%;
   max-width: 580px;
-  max-height: 90vh;
+  max-height: 88vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: #111827;
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-xl);
-  padding: 1.75rem;
+  padding: 1.5rem;
   position: relative;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
 }
 
 /* File Upload Dropzone */
