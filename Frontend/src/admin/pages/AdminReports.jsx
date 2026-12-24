@@ -539,9 +539,9 @@ const AdminReports = () => {
               flexWrap: 'wrap',
             }}
           >
-            <div style={{ position: 'relative', width: '100%', maxWidth: '380px' }}>
+            <div style={{ position: 'relative', flex: '1 1 360px', minWidth: '280px', maxWidth: '640px' }}>
               <Search
-                size={15}
+                size={16}
                 style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }}
               />
               <input
@@ -551,12 +551,13 @@ const AdminReports = () => {
                 onChange={(e) => setAssignmentSearch(e.target.value)}
                 style={{
                   width: '100%',
-                  padding: '0.55rem 0.85rem 0.55rem 2.25rem',
+                  padding: '0.62rem 0.9rem 0.62rem 2.35rem',
                   background: '#0f172a',
                   border: '1px solid rgba(255, 255, 255, 0.15)',
                   borderRadius: '8px',
                   color: '#ffffff',
-                  fontSize: '0.85rem',
+                  fontSize: '0.88rem',
+                  boxSizing: 'border-box',
                 }}
               />
             </div>
@@ -958,9 +959,9 @@ const AdminReports = () => {
               flexWrap: 'wrap',
             }}
           >
-            <div style={{ position: 'relative', width: '100%', maxWidth: '380px' }}>
+            <div style={{ position: 'relative', flex: '1 1 360px', minWidth: '280px', maxWidth: '640px' }}>
               <Search
-                size={15}
+                size={16}
                 style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }}
               />
               <input
