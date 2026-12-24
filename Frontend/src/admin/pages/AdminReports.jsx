@@ -299,7 +299,7 @@ const AdminReports = () => {
   }, [interviewReports]);
 
   return (
-    <div style={{ padding: '1.75rem', maxWidth: '1440px', margin: '0 auto', color: '#fff' }}>
+    <div style={{ padding: '0.25rem', maxWidth: '100%', margin: '0 auto', color: '#fff' }}>
       <style>{`
         .filter-pill-btn {
           display: inline-flex;

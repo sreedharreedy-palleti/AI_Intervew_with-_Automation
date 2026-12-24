@@ -96,7 +96,7 @@ const AdminLayout = () => {
         </header>
 
         {/* Content body */}
-        <main style={{ flex: 1, padding: '0.75rem 0.9rem', minWidth: 0 }}>
+        <main style={{ flex: 1, padding: '0.5rem 0.5rem', minWidth: 0 }}>
           <Outlet />
         </main>
       </div>
