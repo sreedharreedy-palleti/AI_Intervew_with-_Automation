@@ -374,37 +374,7 @@ const AdminEnrollments = () => {
     }
   };
 
-  const [sendingEmailUserId, setSendingEmailUserId] = useState(null);
 
-  const handleOpenGmailDraft = async (student) => {
-    const uid = student.user_id || student.email;
-    setSendingEmailUserId(uid);
-    try {
-      const res = await adminApi.scheduleCandidateAssignment(
-        student.course_id,
-        student.user_id,
-        {
-          assignment_datetime: student.assignment_datetime || getTomorrowDefaultDateTime(),
-          duration_minutes: Number(student.duration_minutes) || 60,
-          assignment_policy:
-            student.assignment_policy ||
-            `1. Time Limit: The technical simulation must be completed within ${student.duration_minutes || 60} minutes.\n2. Proctoring: Ensure active webcam, microphone, and full-screen browser mode.\n3. Zero Tolerance: Tab switching and external code assistance are strictly prohibited.\n4. Submission: Answers must be submitted before the countdown timer expires.`,
-          send_email: true,
-        }
-      );
-      if (res?.email_dispatched) {
-        toast.success(`Assignment email sent automatically to ${student.name} (${student.email})!`);
-      } else {
-        toast.warning(`Email could not be delivered to ${student.email}. Please verify email API keys on Render.`);
-      }
-      const updated = await adminApi.listCourses();
-      setCourses(updated || []);
-    } catch (err) {
-      toast.error(err.message || 'Failed to send assignment email');
-    } finally {
-      setSendingEmailUserId(null);
-    }
-  };
 
   // Filter candidates
   const filteredApplicants = allApplicants.filter((student) => {
@@ -995,31 +965,7 @@ const AdminEnrollments = () => {
                             </button>
                           )}
 
-                          {/* 1.5) Send Assignment Email Automatically */}
-                          {shortlisted && student.assignment_token && (
-                            <button
-                              type="button"
-                              disabled={sendingEmailUserId === (student.user_id || student.email)}
-                              onClick={() => handleOpenGmailDraft(student)}
-                              title="Send official assignment invitation email automatically to candidate"
-                              className="btn btn-secondary btn-sm"
-                              style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                gap: '0.35rem',
-                                padding: '0.28rem 0.55rem',
-                                fontSize: '0.78rem',
-                                color: '#10b981',
-                                borderColor: 'rgba(16, 185, 129, 0.4)',
-                                background: 'rgba(16, 185, 129, 0.08)',
-                                width: '100%',
-                              }}
-                            >
-                              <Send size={12} />
-                              <span>{sendingEmailUserId === (student.user_id || student.email) ? 'Sending...' : 'Send Email'}</span>
-                            </button>
-                          )}
+
 
                           {/* 2) Edit */}
                           <button
