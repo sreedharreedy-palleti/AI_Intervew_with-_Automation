@@ -1105,7 +1105,7 @@ const AdminCourseRoster = () => {
               label="Unique Exam Code"
               value={editFormData.unique_code}
               onChange={(e) => setEditFormData({ ...editFormData, unique_code: e.target.value })}
-              placeholder="e.g. EXAM-482910"
+              placeholder="e.g. 482910"
             />
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>

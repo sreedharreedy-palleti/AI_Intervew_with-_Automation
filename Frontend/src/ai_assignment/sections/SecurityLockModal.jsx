@@ -81,7 +81,7 @@ const SecurityLockModal = ({
               </label>
               <input
                 type="text"
-                placeholder="e.g. EXAM-849201"
+                placeholder="e.g. 849201"
                 value={unlockCode}
                 onChange={(e) => setUnlockCode(e.target.value)}
                 style={{

@@ -1231,7 +1231,7 @@ const AssignmentView = () => {
                 type="text"
                 value={inputCode}
                 onChange={(e) => setInputCode(e.target.value.toUpperCase())}
-                placeholder="e.g. EXAM-XXXXXX"
+                placeholder="e.g. 482910"
                 required
                 style={{
                   width: '100%',
