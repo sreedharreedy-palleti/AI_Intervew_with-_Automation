@@ -76,6 +76,13 @@ export const adminApi = {
     return res.data;
   },
 
+  getCandidateEmailDraft: async (courseId, userId) => {
+    const res = await apiClient.get(
+      `/api/v1/admin/courses/${courseId}/enrolled-users/${encodeURIComponent(userId)}/email-draft`
+    );
+    return res.data;
+  },
+
   broadcastCourseAssignment: async (courseId, payload) => {
     const res = await apiClient.post(
       API_ROUTES.ADMIN_COURSE_BROADCAST_ASSIGNMENT(courseId),

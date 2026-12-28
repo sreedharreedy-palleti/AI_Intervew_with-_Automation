@@ -381,28 +381,19 @@ const AdminEnrollments = () => {
   const handleSendAssignmentEmail = async (student) => {
     const uid = student.user_id || student.email;
     setSendingEmailUserId(uid);
+    const gmailTab = window.open('about:blank', '_blank');
     try {
-      const res = await adminApi.scheduleCandidateAssignment(
-        student.course_id,
-        student.user_id,
-        {
-          assignment_datetime: student.assignment_datetime || getTomorrowDefaultDateTime(),
-          duration_minutes: Number(student.duration_minutes) || 60,
-          assignment_policy:
-            student.assignment_policy ||
-            `1. Time Limit: The technical simulation must be completed within ${student.duration_minutes || 60} minutes.\n2. Proctoring: Ensure active webcam, microphone, and full-screen browser mode.\n3. Zero Tolerance: Tab switching and external code assistance are strictly prohibited.\n4. Submission: Answers must be submitted before the countdown timer expires.`,
-          send_email: true,
-        }
-      );
-      if (res?.email_dispatched) {
-        toast.success(`Assignment email sent automatically to ${student.name} (${student.email})!`);
+      const draft = await adminApi.getCandidateEmailDraft(student.course_id, student.user_id);
+      if (draft?.gmail_compose_url && gmailTab) {
+        gmailTab.location.href = draft.gmail_compose_url;
+        toast.success(`Opened Gmail draft with passcode ${draft.unique_code} for ${student.name}!`);
       } else {
-        toast.warning(`Email could not be delivered to ${student.email}. Please verify BREVO_API_KEY on Render.`);
+        if (gmailTab) gmailTab.close();
+        toast.error('Could not generate Gmail draft from backend.');
       }
-      const updated = await adminApi.listCourses();
-      setCourses(updated || []);
     } catch (err) {
-      toast.error(err.message || 'Failed to send assignment email');
+      if (gmailTab) gmailTab.close();
+      toast.error(err.message || 'Failed to load email draft from backend');
     } finally {
       setSendingEmailUserId(null);
     }
