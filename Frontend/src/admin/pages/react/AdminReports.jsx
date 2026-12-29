@@ -378,7 +378,11 @@ const AdminReports = () => {
       {/* ========================================================= */}
       {activeTab === 'ASSIGNMENTS' && (
         <div>
-          {/* Summary Metric Cards */}
+          {assignmentsLoading ? (
+            <AdminSkeleton variant="table" showHeader={false} metricsCount={4} showFilterBar={true} rows={6} />
+          ) : (
+            <>
+              {/* Summary Metric Cards */}
           <div
             className="admin-reports-s12" 
           >
@@ -474,11 +478,7 @@ const AdminReports = () => {
 
           {/* Assignment Table */}
           <Card className="admin-reports-s36" >
-            {assignmentsLoading ? (
-              <div className="admin-reports-s37" >
-                <AdminSkeleton variant="table" showHeader={false} metricsCount={0} showFilterBar={false} rows={6} />
-              </div>
-            ) : filteredAssignments.length === 0 ? (
+            {filteredAssignments.length === 0 ? (
               <div className="admin-reports-s38" >
                 <Code2 size={42} className="admin-reports-s39"  />
                 <h3 className="admin-reports-s40" >No Assignment Reports Found</h3>
@@ -629,6 +629,8 @@ const AdminReports = () => {
               </div>
             )}
           </Card>
+            </>
+          )}
         </div>
       )}
 
@@ -637,7 +639,11 @@ const AdminReports = () => {
       {/* ========================================================= */}
       {activeTab === 'INTERVIEWS' && (
         <div>
-          {/* Summary Metric Cards */}
+          {interviewsLoading ? (
+            <AdminSkeleton variant="table" showHeader={false} metricsCount={4} showFilterBar={true} rows={6} />
+          ) : (
+            <>
+              {/* Summary Metric Cards */}
           <div
             className="admin-reports-s12" 
           >
@@ -711,11 +717,7 @@ const AdminReports = () => {
 
           {/* Interview Table */}
           <Card className="admin-reports-s36" >
-            {interviewsLoading ? (
-              <div className="admin-reports-s37" >
-                <AdminSkeleton variant="table" showHeader={false} metricsCount={0} showFilterBar={false} rows={6} />
-              </div>
-            ) : filteredInterviews.length === 0 ? (
+            {filteredInterviews.length === 0 ? (
               <div className="admin-reports-s38" >
                 <Mic size={42} className="admin-reports-s68"  />
                 <h3 className="admin-reports-s40" >No Interview Reports Found</h3>
@@ -823,6 +825,8 @@ const AdminReports = () => {
               </div>
             )}
           </Card>
+            </>
+          )}
         </div>
       )}
 
