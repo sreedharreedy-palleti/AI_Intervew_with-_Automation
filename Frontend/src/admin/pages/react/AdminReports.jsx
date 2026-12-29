@@ -551,14 +551,14 @@ const AdminReports = () => {
                                 className="admin-reports-s57" 
                               >
                                 <CheckCircle size={13} color="#34d399" />
-                                <span>Qualifies (Score ≥ 50%)</span>
+                                <span>Qualify</span>
                               </span>
                             ) : (
                               <span
                                 className="admin-reports-s58" 
                               >
                                 <XCircle size={13} color="#fb7185" />
-                                <span>Not Qualified (&lt; 50%)</span>
+                                <span>Not Qualify</span>
                               </span>
                             )}
                           </td>

@@ -731,3 +731,11 @@
   justify-content: flex-end;
   margin-top: 1rem;
 }
+
+.admin-reports-s57,
+.admin-reports-s58,
+.admin-reports-s59,
+.admin-reports-s60,
+.admin-reports-s61 {
+  white-space: nowrap;
+}
