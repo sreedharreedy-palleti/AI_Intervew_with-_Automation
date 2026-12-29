@@ -3,6 +3,7 @@ import Modal from '../../components/common/Modal';
 import Input from '../../components/common/Input';
 import Button from '../../components/common/Button';
 import { AlertCircle } from 'lucide-react';
+import './CourseFormModal.css';
 
 const CourseFormModal = ({
   isOpen,
@@ -23,18 +24,7 @@ const CourseFormModal = ({
       <form onSubmit={handleSubmit}>
         {formError && (
           <div
-            style={{
-              padding: '0.75rem 1rem',
-              background: 'rgba(244, 63, 94, 0.1)',
-              border: '1px solid rgba(244, 63, 94, 0.3)',
-              borderRadius: 'var(--radius-md)',
-              color: '#fda4af',
-              fontSize: '0.85rem',
-              marginBottom: '1.25rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-            }}
+            className="course-form-modal-s1" 
           >
             <AlertCircle size={16} />
             <span>{formError}</span>
@@ -56,17 +46,17 @@ const CourseFormModal = ({
           </label>
           <textarea
             id="description"
-            className="input-field"
+            className="input-field course-form-modal-s2"
             rows={4}
             placeholder="Detailed course description, core skills trained, and target technologies..."
             value={formData.description}
             onChange={handleInputChange}
             required
-            style={{ resize: 'vertical' }}
+           
           />
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+        <div className="course-form-modal-s3" >
           <Input
             id="instructor"
             label="Lead Instructor *"
@@ -105,7 +95,7 @@ const CourseFormModal = ({
           </select>
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1.5rem' }}>
+        <div className="course-form-modal-s4" >
           <Button type="button" variant="secondary" onClick={onClose} disabled={formLoading}>
             Cancel
           </Button>

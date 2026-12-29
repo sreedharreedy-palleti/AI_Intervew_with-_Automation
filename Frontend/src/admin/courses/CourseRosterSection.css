@@ -1,0 +1,201 @@
+.course-roster-section-s1 {
+  text-align: center;
+  padding: 3.5rem 1rem;
+}
+
+.course-roster-section-s2 {
+  margin: 0 auto 1rem;
+}
+
+.course-roster-section-s3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.course-roster-section-s4 {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.course-roster-section-s5 {
+  overflow-x: auto;
+}
+
+.course-roster-section-s6 {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.course-roster-section-s7 {
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  color: var(--text-muted);
+}
+
+.course-roster-section-s8 {
+  padding: 0.85rem 0.75rem;
+}
+
+.course-roster-section-s9 {
+  padding: 0.85rem 0.75rem;
+  text-align: right;
+}
+
+.course-roster-section-s10 {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.course-roster-section-s11 {
+  font-weight: 700;
+  color: #f9fafb;
+  font-size: 0.92rem;
+}
+
+.course-roster-section-s12 {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.course-roster-section-s13 {
+  padding: 0.85rem 0.75rem;
+  color: var(--text-secondary);
+}
+
+.course-roster-section-s14 {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.course-roster-section-s15 {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: 1.25rem;
+}
+
+.course-roster-section-s16 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.course-roster-section-s17 {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.course-roster-section-s18 {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.course-roster-section-s19 {
+  width: 70px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.course-roster-section-s20 {
+  height: 100%;
+}
+
+.course-roster-section-s21 {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.course-roster-section-s22 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: var(--radius-full);
+  color: #6ee7b7;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.course-roster-section-s23 {
+  margin-top: 0.35rem;
+  font-size: 0.73rem;
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.course-roster-section-s24 {
+  display: inline-flex;
+  align-items: center;
+  color: #34d399;
+}
+
+.course-roster-section-s25 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  border-radius: var(--radius-full);
+  color: #fda4af;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.course-roster-section-s26 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: var(--radius-full);
+  color: #fcd34d;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.course-roster-section-s27 {
+  padding: 0.85rem 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.course-roster-section-s28 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #818cf8;
+  border-color: rgba(99, 102, 241, 0.4);
+  font-size: 0.78rem;
+}
+
+.course-roster-section-s29 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.course-roster-section-s30 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.78rem;
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.course-roster-section-s31 {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+  font-size: 0.75rem;
+  padding: 0.3rem 0.55rem;
+}

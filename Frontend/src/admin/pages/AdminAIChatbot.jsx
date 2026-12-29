@@ -20,6 +20,7 @@ import Card from '../../components/common/Card';
 import Badge from '../../components/common/Badge';
 import { chatbotApi } from '../../chatbot/chatbotApi';
 import { adminApi } from '../../api/adminApi';
+import './AdminAIChatbot.css';
 
 /**
  * Lightweight markdown-like formatter for structured assistant responses
@@ -35,12 +36,12 @@ const FormattedMessage = ({ text }) => {
         const trimmed = line.trim();
 
         if (!trimmed) {
-          return <div key={idx} style={{ height: '0.4rem' }} />;
+          return <div key={idx} className="admin-aichatbot-s1"  />;
         }
 
         if (trimmed.startsWith('### ')) {
           return (
-            <h4 key={idx} style={{ fontSize: '1.05rem', fontWeight: 800, color: '#a5b4fc', margin: '0.6rem 0 0.35rem 0' }}>
+            <h4 key={idx} className="admin-aichatbot-s2" >
               {trimmed.replace('### ', '')}
             </h4>
           );
@@ -48,20 +49,20 @@ const FormattedMessage = ({ text }) => {
 
         if (trimmed.startsWith('#### ')) {
           return (
-            <h5 key={idx} style={{ fontSize: '0.95rem', fontWeight: 700, color: '#e0e7ff', margin: '0.5rem 0 0.25rem 0' }}>
+            <h5 key={idx} className="admin-aichatbot-s3" >
               {trimmed.replace('#### ', '')}
             </h5>
           );
         }
 
         if (trimmed.startsWith('---')) {
-          return <hr key={idx} style={{ border: 'none', borderTop: '1px solid rgba(255,255,255,0.08)', margin: '0.6rem 0' }} />;
+          return <hr key={idx} className="admin-aichatbot-s4"  />;
         }
 
         if (trimmed.startsWith('- ') || trimmed.startsWith('• ') || trimmed.startsWith('* ')) {
           const content = trimmed.substring(2);
           return (
-            <li key={idx} style={{ marginLeft: '1.25rem', listStyleType: 'disc', marginBottom: '0.25rem' }}>
+            <li key={idx} className="admin-aichatbot-s5" >
               <FormatInline text={content} />
             </li>
           );
@@ -70,14 +71,14 @@ const FormattedMessage = ({ text }) => {
         const numMatch = trimmed.match(/^(\d+)\.\s+(.*)$/);
         if (numMatch) {
           return (
-            <li key={idx} style={{ marginLeft: '1.25rem', listStyleType: 'decimal', marginBottom: '0.25rem' }}>
+            <li key={idx} className="admin-aichatbot-s6" >
               <FormatInline text={numMatch[2]} />
             </li>
           );
         }
 
         return (
-          <p key={idx} style={{ margin: '0 0 0.45rem 0' }}>
+          <p key={idx} className="admin-aichatbot-s7" >
             <FormatInline text={trimmed} />
           </p>
         );
@@ -95,19 +96,13 @@ const FormatInline = ({ text }) => {
     <>
       {parts.map((part, i) => {
         if (part.startsWith('**') && part.endsWith('**')) {
-          return <strong key={i} style={{ color: '#fff', fontWeight: 700 }}>{part.slice(2, -2)}</strong>;
+          return <strong key={i} className="admin-aichatbot-s8" >{part.slice(2, -2)}</strong>;
         }
         if (part.startsWith('`') && part.endsWith('`')) {
           return (
             <code
               key={i}
-              style={{
-                background: 'rgba(0, 0, 0, 0.4)',
-                padding: '0.15rem 0.4rem',
-                borderRadius: '4px',
-                fontSize: '0.82rem',
-                color: '#6ee7b7',
-              }}
+              className="admin-aichatbot-s9" 
             >
               {part.slice(1, -1)}
             </code>
@@ -263,28 +258,21 @@ Click any of the quick query cards below or type your question!`,
   ];
 
   return (
-    <div className="animate-fade-in" style={{ paddingBottom: '3rem', maxWidth: '1280px', margin: '0 auto' }}>
+    <div className="animate-fade-in admin-aichatbot-s10">
       {/* Top Header */}
       <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '1rem',
-          marginBottom: '1.5rem',
-        }}
+        className="admin-aichatbot-s11" 
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.3rem' }}>
-            <h2 style={{ fontSize: '1.75rem', fontWeight: 800, margin: 0 }} className="gradient-text">
+          <div className="admin-aichatbot-s12" >
+            <h2 className="gradient-text admin-aichatbot-s13">
               Admin Intelligence AI Assistant
             </h2>
-            <Badge variant="primary" style={{ fontSize: '0.72rem' }}>
+            <Badge variant="primary" className="admin-aichatbot-s14" >
               Live MongoDB Atlas Sync
             </Badge>
           </div>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', margin: 0 }}>
+          <p className="admin-aichatbot-s15" >
             Query real-time candidate registrations, ATS shortlisting, assignment pass/fail rates, and AI interview qualification.
           </p>
         </div>
@@ -302,8 +290,8 @@ Click any of the quick query cards below or type your question!`,
               ]);
             }, 50);
           }}
-          className="btn btn-secondary btn-sm"
-          style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}
+          className="btn btn-secondary btn-sm admin-aichatbot-s16"
+         
         >
           <RotateCcw size={14} />
           <span>Clear Conversation</span>
@@ -313,36 +301,31 @@ Click any of the quick query cards below or type your question!`,
       {/* Live Telemetry KPI Chips */}
       {summary && (
         <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-            gap: '0.75rem',
-            marginBottom: '1.5rem',
-          }}
+          className="admin-aichatbot-s17" 
         >
-          <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '0.75rem 1rem' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Registered Candidates</span>
-            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#fff' }}>{summary.total_enrollments}</div>
+          <div className="admin-aichatbot-s18" >
+            <span className="admin-aichatbot-s19" >Registered Candidates</span>
+            <div className="admin-aichatbot-s20" >{summary.total_enrollments}</div>
           </div>
-          <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '0.75rem 1rem' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Users / Admins</span>
-            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#38bdf8' }}>
-              {summary.total_users} <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>({summary.admin_users} admin)</span>
+          <div className="admin-aichatbot-s18" >
+            <span className="admin-aichatbot-s19" >Users / Admins</span>
+            <div className="admin-aichatbot-s21" >
+              {summary.total_users} <span className="admin-aichatbot-s22" >({summary.admin_users} admin)</span>
             </div>
           </div>
-          <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '0.75rem 1rem' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>ATS Shortlisted (≥70%)</span>
-            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#10b981' }}>
-              {summary.total_shortlisted} <span style={{ fontSize: '0.8rem', color: '#6ee7b7' }}>({summary.shortlist_rate}%)</span>
+          <div className="admin-aichatbot-s18" >
+            <span className="admin-aichatbot-s19" >ATS Shortlisted (≥70%)</span>
+            <div className="admin-aichatbot-s23" >
+              {summary.total_shortlisted} <span className="admin-aichatbot-s24" >({summary.shortlist_rate}%)</span>
             </div>
           </div>
-          <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '0.75rem 1rem' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Assignments Monitored</span>
-            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#fbbf24' }}>{summary.total_assignments}</div>
+          <div className="admin-aichatbot-s18" >
+            <span className="admin-aichatbot-s19" >Assignments Monitored</span>
+            <div className="admin-aichatbot-s25" >{summary.total_assignments}</div>
           </div>
-          <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '0.75rem 1rem' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Integrity Violations</span>
-            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: summary.violation_lockouts > 0 ? '#f43f5e' : '#10b981' }}>
+          <div className="admin-aichatbot-s18" >
+            <span className="admin-aichatbot-s19" >Integrity Violations</span>
+            <div className="admin-aichatbot-s26" style={{ color: summary.violation_lockouts > 0 ? '#f43f5e' : '#10b981' }}>
               {summary.violation_lockouts}
             </div>
           </div>
@@ -350,33 +333,18 @@ Click any of the quick query cards below or type your question!`,
       )}
 
       {/* Preset Admin Query Tiles */}
-      <div style={{ marginBottom: '1.5rem' }}>
-        <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700, marginBottom: '0.6rem' }}>
+      <div className="admin-aichatbot-s27" >
+        <div className="admin-aichatbot-s28" >
           Quick Admin Queries (Click to Ask):
         </div>
         <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '0.75rem',
-          }}
+          className="admin-aichatbot-s29" 
         >
           {quickQueryCards.map((tile, idx) => (
             <div
               key={idx}
               onClick={() => handleSend(tile.query)}
-              style={{
-                background: 'rgba(17, 24, 39, 0.7)',
-                backdropFilter: 'blur(10px)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: 'var(--radius-md)',
-                padding: '0.85rem 1rem',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.85rem',
-              }}
+              className="admin-aichatbot-s30" 
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = 'var(--primary)';
                 e.currentTarget.style.transform = 'translateY(-2px)';
@@ -389,24 +357,15 @@ Click any of the quick query cards below or type your question!`,
               }}
             >
               <div
-                style={{
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '10px',
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}
+                className="admin-aichatbot-s31" 
               >
                 {tile.icon}
               </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <div className="admin-aichatbot-s32" >
+                <div className="admin-aichatbot-s33" >
                   {tile.title}
                 </div>
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <div className="admin-aichatbot-s34" >
                   {tile.desc}
                 </div>
               </div>
@@ -417,107 +376,54 @@ Click any of the quick query cards below or type your question!`,
       </div>
 
       {/* Main Chat Workspace */}
-      <Card elevated style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '620px' }}>
+      <Card elevated className="admin-aichatbot-s35" >
         {/* Chat Header */}
         <div
-          style={{
-            padding: '1rem 1.5rem',
-            background: 'rgba(255, 255, 255, 0.02)',
-            borderBottom: '1px solid var(--border-subtle)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
+          className="admin-aichatbot-s36" 
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <div className="admin-aichatbot-s37" >
             <div
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#fff',
-                boxShadow: '0 0 12px rgba(99, 102, 241, 0.5)',
-              }}
+              className="admin-aichatbot-s38" 
             >
               <Bot size={20} />
             </div>
             <div>
-              <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 800 }}>Admin Telemetry Assistant</h4>
-              <span style={{ fontSize: '0.72rem', color: '#10b981', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981' }} />
+              <h4 className="admin-aichatbot-s39" >Admin Telemetry Assistant</h4>
+              <span className="admin-aichatbot-s40" >
+                <span className="admin-aichatbot-s41"  />
                 Real-Time MongoDB Intelligence Engine
               </span>
             </div>
           </div>
 
-          <Badge variant="primary" style={{ fontSize: '0.72rem' }}>
+          <Badge variant="primary" className="admin-aichatbot-s14" >
             Restricted to Platform Analytics
           </Badge>
         </div>
 
         {/* Message Thread */}
         <div
-          className="graph-scrollbar-right"
-          style={{
-            flex: 1,
-            overflowY: 'auto',
-            padding: '1.25rem 1.5rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1.25rem',
-          }}
+          className="graph-scrollbar-right admin-aichatbot-s42"
+         
         >
           {messages.map((msg, idx) => (
             <div
               key={idx}
-              style={{
-                display: 'flex',
-                gap: '0.75rem',
-                maxWidth: msg.role === 'user' ? '80%' : '92%',
-                alignSelf: msg.role === 'user' ? 'flex-end' : 'flex-start',
-                flexDirection: msg.role === 'user' ? 'row-reverse' : 'row',
-              }}
+              className="admin-aichatbot-s43" style={{ maxWidth: msg.role === 'user' ? '80%' : '92%', alignSelf: msg.role === 'user' ? 'flex-end' : 'flex-start', flexDirection: msg.role === 'user' ? 'row-reverse' : 'row' }}
             >
               {msg.role === 'assistant' && (
                 <div
-                  style={{
-                    width: '32px',
-                    height: '32px',
-                    borderRadius: '10px',
-                    background: 'rgba(99, 102, 241, 0.15)',
-                    border: '1px solid rgba(99, 102, 241, 0.3)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                    color: '#818cf8',
-                    marginTop: '2px',
-                  }}
+                  className="admin-aichatbot-s44" 
                 >
                   <Bot size={18} />
                 </div>
               )}
 
               <div
-                style={{
-                  padding: '1rem 1.25rem',
-                  borderRadius: '16px',
-                  fontSize: '0.9rem',
-                  lineHeight: 1.6,
-                  background:
+                className="admin-aichatbot-s45" style={{ background:
                     msg.role === 'user'
                       ? 'linear-gradient(135deg, #6366f1 0%, #7c3aed 100%)'
-                      : 'rgba(255, 255, 255, 0.03)',
-                  border: msg.role === 'user' ? 'none' : '1px solid rgba(255, 255, 255, 0.08)',
-                  color: msg.role === 'user' ? '#fff' : '#e5e7eb',
-                  borderBottomRightRadius: msg.role === 'user' ? '4px' : '16px',
-                  borderBottomLeftRadius: msg.role === 'assistant' ? '4px' : '16px',
-                  boxShadow: msg.role === 'user' ? '0 4px 15px rgba(99, 102, 241, 0.3)' : 'none',
-                }}
+                      : 'rgba(255, 255, 255, 0.03)', border: msg.role === 'user' ? 'none' : '1px solid rgba(255, 255, 255, 0.08)', color: msg.role === 'user' ? '#fff' : '#e5e7eb', borderBottomRightRadius: msg.role === 'user' ? '4px' : '16px', borderBottomLeftRadius: msg.role === 'assistant' ? '4px' : '16px', boxShadow: msg.role === 'user' ? '0 4px 15px rgba(99, 102, 241, 0.3)' : 'none' }}
               >
                 <FormattedMessage text={msg.content} />
               </div>
@@ -525,62 +431,32 @@ Click any of the quick query cards below or type your question!`,
           ))}
 
           {isTyping && (
-            <div style={{ display: 'flex', gap: '0.75rem', alignSelf: 'flex-start' }}>
+            <div className="admin-aichatbot-s46" >
               <div
-                style={{
-                  width: '32px',
-                  height: '32px',
-                  borderRadius: '10px',
-                  background: 'rgba(99, 102, 241, 0.15)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#818cf8',
-                }}
+                className="admin-aichatbot-s47" 
               >
                 <Bot size={18} />
               </div>
               <div
-                style={{
-                  padding: '0.75rem 1.2rem',
-                  borderRadius: '14px',
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                }}
+                className="admin-aichatbot-s48" 
               >
-                <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#818cf8', animation: 'hpBounce 1.4s infinite ease-in-out both' }} />
-                <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#818cf8', animation: 'hpBounce 1.4s infinite ease-in-out both', animationDelay: '-0.16s' }} />
-                <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#818cf8', animation: 'hpBounce 1.4s infinite ease-in-out both', animationDelay: '-0.32s' }} />
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginLeft: '0.4rem' }}>Computing live database metrics...</span>
+                <div className="admin-aichatbot-s49"  />
+                <div className="admin-aichatbot-s50"  />
+                <div className="admin-aichatbot-s51"  />
+                <span className="admin-aichatbot-s52" >Computing live database metrics...</span>
               </div>
             </div>
           )}
 
           {/* Contextual Suggestions */}
           {!isTyping && suggestions.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.5rem', paddingLeft: '2.5rem' }}>
+            <div className="admin-aichatbot-s53" >
               {suggestions.map((sug, sIdx) => (
                 <button
                   key={sIdx}
                   type="button"
                   onClick={() => handleSend(sug)}
-                  style={{
-                    background: 'rgba(99, 102, 241, 0.12)',
-                    border: '1px solid rgba(99, 102, 241, 0.3)',
-                    color: '#c7d2fe',
-                    fontSize: '0.78rem',
-                    fontWeight: 600,
-                    padding: '0.4rem 0.85rem',
-                    borderRadius: '999px',
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.35rem',
-                    transition: 'all 0.2s ease',
-                  }}
+                  className="admin-aichatbot-s54" 
                   onMouseEnter={(e) => {
                     e.currentTarget.style.background = 'rgba(99, 102, 241, 0.25)';
                     e.currentTarget.style.color = '#fff';
@@ -602,22 +478,10 @@ Click any of the quick query cards below or type your question!`,
 
         {/* Bottom Input Bar */}
         <div
-          style={{
-            padding: '1rem 1.5rem',
-            background: 'rgba(17, 24, 39, 0.95)',
-            borderTop: '1px solid var(--border-subtle)',
-          }}
+          className="admin-aichatbot-s55" 
         >
           <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.75rem',
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              borderRadius: 'var(--radius-md)',
-              padding: '0.5rem 0.75rem 0.5rem 1rem',
-            }}
+            className="admin-aichatbot-s56" 
           >
             <Search size={16} color="var(--text-muted)" />
             <input
@@ -627,35 +491,21 @@ Click any of the quick query cards below or type your question!`,
               onChange={(e) => setInputText(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Ask: 'how many candidates are registered?', 'how many qualified on assignment?'..."
-              style={{
-                flex: 1,
-                background: 'transparent',
-                border: 'none',
-                color: '#fff',
-                fontSize: '0.92rem',
-                outline: 'none',
-              }}
+              className="admin-aichatbot-s57" 
               disabled={isTyping}
             />
             <button
               type="button"
               onClick={() => handleSend()}
               disabled={!inputText.trim() || isTyping}
-              className="btn btn-primary"
-              style={{
-                padding: '0.5rem 1rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                fontSize: '0.86rem',
-                fontWeight: 700,
-              }}
+              className="btn btn-primary admin-aichatbot-s58"
+             
             >
               <span>Ask AI</span>
               <Send size={14} />
             </button>
           </div>
-          <div style={{ textAlign: 'center', fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.45rem' }}>
+          <div className="admin-aichatbot-s59" >
             🔒 Strict Telemetry Engine: Answers only questions directly concerning this platform's candidates, courses, and evaluation telemetry.
           </div>
         </div>

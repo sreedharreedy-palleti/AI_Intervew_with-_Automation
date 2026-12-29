@@ -1,4 +1,5 @@
 import React from 'react';
+import './Card.css';
 
 const Card = ({
   children,
@@ -11,12 +12,8 @@ const Card = ({
 
   return (
     <div
-      className={`${baseClass} ${className}`}
-      style={{
-        padding: '1rem',
-        cursor: onClick ? 'pointer' : 'default',
-        ...style,
-      }}
+      className={`${(`${baseClass} ${className}`) || ''} card-s1`}
+      style={{ cursor: onClick ? 'pointer' : 'default', ...style }}
       onClick={onClick}
     >
       {children}

@@ -1,0 +1,349 @@
+.pre-exam-verification-s1 {
+  max-width: 880px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9));
+  border-radius: 16px;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+  color: #f8fafc;
+}
+
+.pre-exam-verification-s2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.pre-exam-verification-s3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  color: #a5b4fc;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pre-exam-verification-s4 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem 0;
+  color: #f8fafc;
+}
+
+.pre-exam-verification-s5 {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.pre-exam-verification-s6 {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.pre-exam-verification-s7 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.pre-exam-verification-s8 {
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.pre-exam-verification-s9 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.pre-exam-verification-s10 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pre-exam-verification-s11 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.pre-exam-verification-s12 {
+  font-size: 0.78rem;
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pre-exam-verification-s13 {
+  font-size: 0.78rem;
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.pre-exam-verification-s14 {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  background: #020617;
+  border-radius: 8px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 1rem;
+}
+
+.pre-exam-verification-s15 {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.pre-exam-verification-s16 {
+  display: none;
+}
+
+.pre-exam-verification-s17 {
+  position: absolute;
+  width: 130px;
+  height: 160px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.pre-exam-verification-s18 {
+  text-align: center;
+  padding: 1rem;
+}
+
+.pre-exam-verification-s19 {
+  margin: 0 auto 0.75rem;
+}
+
+.pre-exam-verification-s20 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #fca5a5;
+  margin-bottom: 0.35rem;
+}
+
+.pre-exam-verification-s21 {
+  font-size: 0.76rem;
+  color: #94a3b8;
+  margin: 0;
+  max-width: 240px;
+}
+
+.pre-exam-verification-s22 {
+  text-align: center;
+}
+
+.pre-exam-verification-s23 {
+  margin: 0 auto 0.5rem;
+}
+
+.pre-exam-verification-s24 {
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+.pre-exam-verification-s25 {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pre-exam-verification-s26 {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pre-exam-verification-s27 {
+  flex: 1;
+  padding: 0.55rem;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pre-exam-verification-s28 {
+  padding: 0.55rem 0.85rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.pre-exam-verification-s29 {
+  padding: 0.5rem;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pre-exam-verification-s30 {
+  height: 210px;
+  background: #020617;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.pre-exam-verification-s31 {
+  font-size: 0.76rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.pre-exam-verification-s32 {
+  margin-bottom: 1rem;
+}
+
+.pre-exam-verification-s33 {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.pre-exam-verification-s34 {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 40px;
+  margin-bottom: 1rem;
+}
+
+.pre-exam-verification-s35 {
+  width: 8px;
+  border-radius: 4px;
+  transition: height 0.08s ease;
+}
+
+.pre-exam-verification-s36 {
+  width: 80%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.pre-exam-verification-s37 {
+  height: 100%;
+  transition: width 0.1s ease;
+}
+
+.pre-exam-verification-s38 {
+  margin-top: auto;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pre-exam-verification-s39 {
+  flex: 1;
+  padding: 0.55rem;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pre-exam-verification-s40 {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pre-exam-verification-s41 {
+  flex-shrink: 0;
+}
+
+.pre-exam-verification-s42 {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.pre-exam-verification-s43 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pre-exam-verification-s44 {
+  padding: 0.85rem 2.5rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.pre-exam-verification-s45 {
+  font-size: 0.82rem;
+  color: #fbbf24;
+}

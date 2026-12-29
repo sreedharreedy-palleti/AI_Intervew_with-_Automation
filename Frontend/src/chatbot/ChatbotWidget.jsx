@@ -29,7 +29,7 @@ const FormattedMessage = ({ text }) => {
         const trimmed = line.trim();
 
         if (!trimmed) {
-          return <div key={idx} style={{ height: '0.4rem' }} />;
+          return <div key={idx} className="chatbot-widget-s1"  />;
         }
 
         // Headers: ### Title
@@ -45,7 +45,7 @@ const FormattedMessage = ({ text }) => {
         if (trimmed.startsWith('- ') || trimmed.startsWith('• ') || trimmed.startsWith('* ')) {
           const content = trimmed.substring(2);
           return (
-            <li key={idx} style={{ marginLeft: '1rem', listStyleType: 'disc' }}>
+            <li key={idx} className="chatbot-widget-s2" >
               <FormatInline text={content} />
             </li>
           );
@@ -55,7 +55,7 @@ const FormattedMessage = ({ text }) => {
         const numMatch = trimmed.match(/^(\d+)\.\s+(.*)$/);
         if (numMatch) {
           return (
-            <li key={idx} style={{ marginLeft: '1rem', listStyleType: 'decimal' }}>
+            <li key={idx} className="chatbot-widget-s3" >
               <FormatInline text={numMatch[2]} />
             </li>
           );
@@ -387,13 +387,8 @@ export const ChatbotWidget = () => {
 
   return (
     <div
-      className="hp-chatbot-wrapper"
-      style={{
-        left: `${position.x}px`,
-        top: `${position.y}px`,
-        right: 'auto',
-        bottom: 'auto',
-      }}
+      className="hp-chatbot-wrapper chatbot-widget-s4"
+      style={{ left: `${position.x}px`, top: `${position.y}px` }}
     >
       {/* Floating Trigger Button */}
       {!isOpen && (
@@ -477,17 +472,7 @@ export const ChatbotWidget = () => {
               >
                 {msg.role === 'assistant' && (
                   <div
-                    style={{
-                      width: '26px',
-                      height: '26px',
-                      borderRadius: '8px',
-                      background: 'rgba(99, 102, 241, 0.2)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                      marginTop: '2px',
-                    }}
+                    className="chatbot-widget-s5" 
                   >
                     <Bot size={15} color="#818cf8" />
                   </div>
@@ -502,16 +487,7 @@ export const ChatbotWidget = () => {
             {isTyping && (
               <div className="hp-chat-msg-row hp-chat-msg-assistant">
                 <div
-                  style={{
-                    width: '26px',
-                    height: '26px',
-                    borderRadius: '8px',
-                    background: 'rgba(99, 102, 241, 0.2)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                  }}
+                  className="chatbot-widget-s6" 
                 >
                   <Bot size={15} color="#818cf8" />
                 </div>
@@ -526,7 +502,7 @@ export const ChatbotWidget = () => {
             {/* Quick Suggestion Pills */}
             {!isTyping && suggestions.length > 0 && (
               <div className="hp-chat-suggestions">
-                <span style={{ fontSize: '0.68rem', color: '#6b7280', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <span className="chatbot-widget-s7" >
                   Suggested Questions:
                 </span>
                 {suggestions.map((sug, sIdx) => (

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, EyeOff } from 'lucide-react';
 import Badge from '@/components/common/Badge';
+import './ProblemViewer.css';
 
 const ProblemViewer = ({
   question,
@@ -13,7 +14,7 @@ const ProblemViewer = ({
       <div className="problem-header">
         <div>
           <h3 className="problem-title">{question.title}</h3>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.4rem' }}>
+          <div className="problem-viewer-s1" >
             <span
               className={
                 question.difficulty.toLowerCase() === 'easy'
@@ -32,7 +33,7 @@ const ProblemViewer = ({
 
       {/* AI Personalization Banner */}
       <div className="ai-tailored-banner">
-        <Sparkles size={16} color="#a5b4fc" style={{ flexShrink: 0 }} />
+        <Sparkles size={16} color="#a5b4fc" className="problem-viewer-s2"  />
         <span>
           Generated specifically from your resume background and the requirements for{' '}
           <strong>{courseTitle}</strong>.
@@ -49,9 +50,9 @@ const ProblemViewer = ({
       {question.constraints && question.constraints.length > 0 && (
         <div>
           <h4 className="problem-section-title">Constraints</h4>
-          <ul style={{ paddingLeft: '1.25rem', fontSize: '0.85rem', color: '#9ca3af' }}>
+          <ul className="problem-viewer-s3" >
             {question.constraints.map((c, idx) => (
-              <li key={idx} style={{ marginBottom: '0.35rem', fontFamily: 'var(--font-mono)' }}>
+              <li key={idx} className="problem-viewer-s4" >
                 {c}
               </li>
             ))}
@@ -64,7 +65,7 @@ const ProblemViewer = ({
         <h4 className="problem-section-title">Example Test Cases (Visible)</h4>
         {question.public_test_cases?.map((example, idx) => (
           <div key={idx} className="test-case-example-card">
-            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#93c5fd', marginBottom: '0.5rem' }}>
+            <div className="problem-viewer-s5" >
               Example {idx + 1}
             </div>
             <div className="example-row">
@@ -76,7 +77,7 @@ const ProblemViewer = ({
               <code>{JSON.stringify(example.expected_output)}</code>
             </div>
             {example.explanation && (
-              <div className="example-row" style={{ color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
+              <div className="example-row problem-viewer-s6">
                 <em>Explanation: {example.explanation}</em>
               </div>
             )}
@@ -86,13 +87,13 @@ const ProblemViewer = ({
 
       {/* Hidden Test Cases Security Notice */}
       <div className="hidden-security-card">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+        <div className="problem-viewer-s7" >
           <EyeOff size={16} color="#94a3b8" />
-          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#f1f5f9' }}>
+          <span className="problem-viewer-s8" >
             {question.hidden_test_cases_count} Hidden Test Cases Active
           </span>
         </div>
-        <p style={{ fontSize: '0.78rem', color: '#94a3b8', lineHeight: 1.5 }}>
+        <p className="problem-viewer-s9" >
           Boundary edge cases and large scale states are evaluated on the backend when you run tests.
           Inputs and expected outputs are confidential during the interview, but your pass/fail status
           is evaluated in real-time.

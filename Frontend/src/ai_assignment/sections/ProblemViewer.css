@@ -1,0 +1,52 @@
+.problem-viewer-s1 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.problem-viewer-s2 {
+  flex-shrink: 0;
+}
+
+.problem-viewer-s3 {
+  padding-left: 1.25rem;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.problem-viewer-s4 {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+}
+
+.problem-viewer-s5 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #93c5fd;
+  margin-bottom: 0.5rem;
+}
+
+.problem-viewer-s6 {
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+}
+
+.problem-viewer-s7 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.problem-viewer-s8 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.problem-viewer-s9 {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  line-height: 1.5;
+}

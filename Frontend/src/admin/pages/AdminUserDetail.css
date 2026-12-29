@@ -1,0 +1,159 @@
+.admin-user-detail-s1 {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.admin-user-detail-s2 {
+  margin-top: 1rem;
+}
+
+.admin-user-detail-s3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-user-detail-s4 {
+  margin-bottom: 2rem;
+}
+
+.admin-user-detail-s5 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.admin-user-detail-s6 {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.admin-user-detail-s7 {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.admin-user-detail-s8 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.admin-user-detail-s9 {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.admin-user-detail-s10 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.admin-user-detail-s11 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-user-detail-s12 {
+  text-align: right;
+}
+
+.admin-user-detail-s13 {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.admin-user-detail-s14 {
+  margin-top: 0.2rem;
+}
+
+.admin-user-detail-s15 {
+  text-align: right;
+  border-left: 1px solid var(--border-subtle);
+  padding-left: 1rem;
+}
+
+.admin-user-detail-s16 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.admin-user-detail-s17 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.75rem;
+}
+
+.admin-user-detail-s18 {
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.admin-user-detail-s19 {
+  margin: 0 auto 0.75rem;
+}
+
+.admin-user-detail-s20 {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.admin-user-detail-s21 {
+  overflow-x: auto;
+}
+
+.admin-user-detail-s22 {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.admin-user-detail-s23 {
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  color: var(--text-muted);
+}
+
+.admin-user-detail-s24 {
+  padding: 0.75rem 0.5rem;
+}
+
+.admin-user-detail-s25 {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-user-detail-s26 {
+  padding: 0.85rem 0.5rem;
+  font-weight: 600;
+}
+
+.admin-user-detail-s27 {
+  padding: 0.85rem 0.5rem;
+  color: var(--text-secondary);
+}
+
+.admin-user-detail-s28 {
+  padding: 0.85rem 0.5rem;
+}

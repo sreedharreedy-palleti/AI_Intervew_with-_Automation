@@ -1,5 +1,6 @@
 import React from 'react';
 import { FileCode, Copy, Check, RotateCcw } from 'lucide-react';
+import './CodeEditorPanel.css';
 
 const CodeEditorPanel = ({
   activeCode,
@@ -19,11 +20,11 @@ const CodeEditorPanel = ({
           <span>Python 3 (CPython 3.12)</span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div className="code-editor-panel-s1" >
           <button
             onClick={handleCopyCode}
-            className="btn btn-secondary btn-sm"
-            style={{ padding: '0.3rem 0.6rem', fontSize: '0.78rem' }}
+            className="btn btn-secondary btn-sm code-editor-panel-s2"
+           
             title="Copy code"
           >
             {copiedCode ? <Check size={14} color="#10b981" /> : <Copy size={14} />}
@@ -32,8 +33,8 @@ const CodeEditorPanel = ({
 
           <button
             onClick={handleResetCode}
-            className="btn btn-secondary btn-sm"
-            style={{ padding: '0.3rem 0.6rem', fontSize: '0.78rem' }}
+            className="btn btn-secondary btn-sm code-editor-panel-s2"
+           
             title="Reset to default starter template"
           >
             <RotateCcw size={14} />

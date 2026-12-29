@@ -1,0 +1,257 @@
+.enrollment-table-s1 {
+  text-align: center;
+  padding: 3.5rem 1rem;
+}
+
+.enrollment-table-s2 {
+  margin: 0 auto 1rem;
+}
+
+.enrollment-table-s3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.enrollment-table-s4 {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.enrollment-table-s5 {
+  overflow-x: auto;
+}
+
+.enrollment-table-s6 {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.enrollment-table-s7 {
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  color: var(--text-muted);
+}
+
+.enrollment-table-s8 {
+  padding: 0.85rem 0.75rem;
+}
+
+.enrollment-table-s9 {
+  padding: 0.85rem 0.75rem;
+  text-align: right;
+}
+
+.enrollment-table-s10 {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.enrollment-table-s11 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.enrollment-table-s12 {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+.enrollment-table-s13 {
+  font-weight: 700;
+  color: #f9fafb;
+  font-size: 0.92rem;
+}
+
+.enrollment-table-s14 {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.enrollment-table-s15 {
+  color: #c084fc;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.enrollment-table-s16 {
+  padding: 0.85rem 0.75rem;
+  color: var(--text-secondary);
+}
+
+.enrollment-table-s17 {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.enrollment-table-s18 {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: 1.25rem;
+}
+
+.enrollment-table-s19 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.enrollment-table-s20 {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.enrollment-table-s21 {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.enrollment-table-s22 {
+  width: 65px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.enrollment-table-s23 {
+  height: 100%;
+}
+
+.enrollment-table-s24 {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.enrollment-table-s25 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: var(--radius-full);
+  color: #6ee7b7;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.enrollment-table-s26 {
+  margin-top: 0.35rem;
+  font-size: 0.73rem;
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.enrollment-table-s27 {
+  display: inline-flex;
+  align-items: center;
+  color: #34d399;
+}
+
+.enrollment-table-s28 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  border-radius: var(--radius-full);
+  color: #fda4af;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.enrollment-table-s29 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: var(--radius-full);
+  color: #fcd34d;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.enrollment-table-s30 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #818cf8;
+  border-color: rgba(99, 102, 241, 0.4);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.55rem;
+}
+
+.enrollment-table-s31 {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.enrollment-table-s32 {
+  padding: 0.65rem 0.75rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.enrollment-table-s33 {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  min-width: 108px;
+}
+
+.enrollment-table-s34 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.55rem;
+  font-size: 0.78rem;
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.4);
+  width: 100%;
+}
+
+.enrollment-table-s35 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.55rem;
+  font-size: 0.78rem;
+  color: #c084fc;
+  border-color: rgba(192, 132, 252, 0.4);
+  background: rgba(192, 132, 252, 0.08);
+  width: 100%;
+}
+
+.enrollment-table-s36 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.75rem;
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.3);
+  background: rgba(244, 63, 94, 0.06);
+  width: 100%;
+}

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import Card from '../../components/common/Card';
 import Badge from '../../components/common/Badge';
+import './DashboardGraphs.css';
 
 // ----------------------------------------------------------------------------
 // 1. Course Enrollment Distribution Interactive Bar & Column Chart
@@ -25,14 +26,14 @@ export const CourseEnrollmentBarChart = ({ courses = [], totalEnrollments = 0 })
   if (!courses || courses.length === 0) {
     return (
       <Card elevated>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '0.75rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div className="dashboard-graphs-s1" >
+          <div className="dashboard-graphs-s2" >
             <BarChart3 size={18} color="var(--primary)" />
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0 }}>Enrollment Distribution by Course</h3>
+            <h3 className="dashboard-graphs-s3" >Enrollment Distribution by Course</h3>
           </div>
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>0 Total Registrations</span>
+          <span className="dashboard-graphs-s4" >0 Total Registrations</span>
         </div>
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', textAlign: 'center', padding: '2.5rem' }}>
+        <p className="dashboard-graphs-s5" >
           No course enrollments recorded yet.
         </p>
       </Card>
@@ -65,73 +66,44 @@ export const CourseEnrollmentBarChart = ({ courses = [], totalEnrollments = 0 })
     <Card elevated>
       {/* Top Header & Chart Controls */}
       <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: '1rem',
-          borderBottom: '1px solid var(--border-subtle)',
-          paddingBottom: '0.75rem',
-          flexWrap: 'wrap',
-          gap: '0.75rem',
-        }}
+        className="dashboard-graphs-s6" 
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div className="dashboard-graphs-s2" >
           <BarChart3 size={18} color="var(--primary)" />
           <div>
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0 }}>Enrollment Distribution by Course</h3>
-            <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+            <h3 className="dashboard-graphs-s3" >Enrollment Distribution by Course</h3>
+            <span className="dashboard-graphs-s7" >
               Comparative Analysis: Total Applications vs Shortlisted (ATS ≥ 70)
             </span>
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
+        <div className="dashboard-graphs-s8" >
           {/* Visual Legend */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.75rem' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#c7d2fe', fontWeight: 600 }}>
-              <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: 'linear-gradient(135deg, #6366f1, #a855f7)' }} />
+          <div className="dashboard-graphs-s9" >
+            <span className="dashboard-graphs-s10" >
+              <span className="dashboard-graphs-s11"  />
               Total Enrolled
             </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#6ee7b7', fontWeight: 600 }}>
-              <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: 'linear-gradient(135deg, #10b981, #059669)' }} />
+            <span className="dashboard-graphs-s12" >
+              <span className="dashboard-graphs-s13"  />
               Shortlisted
             </span>
           </div>
 
           {/* Chart View Switcher */}
-          <div style={{ display: 'flex', background: 'rgba(255, 255, 255, 0.06)', borderRadius: 'var(--radius-sm)', padding: '2px' }}>
+          <div className="dashboard-graphs-s14" >
             <button
               type="button"
               onClick={() => setChartView('horizontal')}
-              style={{
-                border: 'none',
-                background: chartView === 'horizontal' ? 'var(--primary)' : 'transparent',
-                color: chartView === 'horizontal' ? '#fff' : 'var(--text-muted)',
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                padding: '0.22rem 0.6rem',
-                borderRadius: 'var(--radius-sm)',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-              }}
+              className="dashboard-graphs-s15" style={{ background: chartView === 'horizontal' ? 'var(--primary)' : 'transparent', color: chartView === 'horizontal' ? '#fff' : 'var(--text-muted)' }}
             >
               Horizontal Bars
             </button>
             <button
               type="button"
               onClick={() => setChartView('column')}
-              style={{
-                border: 'none',
-                background: chartView === 'column' ? 'var(--primary)' : 'transparent',
-                color: chartView === 'column' ? '#fff' : 'var(--text-muted)',
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                padding: '0.22rem 0.6rem',
-                borderRadius: 'var(--radius-sm)',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-              }}
+              className="dashboard-graphs-s15" style={{ background: chartView === 'column' ? 'var(--primary)' : 'transparent', color: chartView === 'column' ? '#fff' : 'var(--text-muted)' }}
             >
               Vertical Columns
             </button>
@@ -141,19 +113,11 @@ export const CourseEnrollmentBarChart = ({ courses = [], totalEnrollments = 0 })
 
       {/* VIEW A: HORIZONTAL CARTESIAN BAR GRAPH */}
       {chartView === 'horizontal' ? (
-        <div style={{ padding: '0.25rem 0' }}>
+        <div className="dashboard-graphs-s16" >
           {/* Plot Area with Courses (With Dedicated Right-Side Scroller) */}
           <div
-            className="graph-scrollbar-right"
-            style={{
-              maxHeight: '240px',
-              overflowY: 'auto',
-              overflowX: 'hidden',
-              paddingRight: '0.65rem',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '1rem',
-            }}
+            className="graph-scrollbar-right dashboard-graphs-s17"
+           
           >
             {courses.map((course, idx) => {
               const enrolledPct = Math.round(((course.enrolled_count || 0) / axisMax) * 100);
@@ -165,33 +129,27 @@ export const CourseEnrollmentBarChart = ({ courses = [], totalEnrollments = 0 })
                   key={course.id || idx}
                   onMouseEnter={() => setHoveredIdx(idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
-                  style={{
-                    padding: '0.65rem 0.75rem',
-                    borderRadius: 'var(--radius-md)',
-                    background: isHovered ? 'rgba(99, 102, 241, 0.08)' : 'rgba(255, 255, 255, 0.02)',
-                    border: isHovered ? '1px solid rgba(99, 102, 241, 0.3)' : '1px solid rgba(255, 255, 255, 0.04)',
-                    transition: 'all 0.25s ease',
-                  }}
+                  className="dashboard-graphs-s18" style={{ background: isHovered ? 'rgba(99, 102, 241, 0.08)' : 'rgba(255, 255, 255, 0.02)', border: isHovered ? '1px solid rgba(99, 102, 241, 0.3)' : '1px solid rgba(255, 255, 255, 0.04)' }}
                 >
                   {/* Course Header Info */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.6rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', maxWidth: '75%' }}>
-                      <span style={{ fontWeight: 700, color: '#fff', fontSize: '0.92rem' }}>
+                  <div className="dashboard-graphs-s19" >
+                    <div className="dashboard-graphs-s20" >
+                      <span className="dashboard-graphs-s21" >
                         {course.title}
                       </span>
-                      <Badge variant="primary" style={{ fontSize: '0.68rem', padding: '0.1rem 0.45rem' }}>
+                      <Badge variant="primary" className="dashboard-graphs-s22" >
                         {course.level}
                       </Badge>
-                      <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                      <span className="dashboard-graphs-s7" >
                         ({course.duration_weeks} wks)
                       </span>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', fontSize: '0.78rem' }}>
-                      <span style={{ color: '#fbbf24', fontWeight: 600 }}>
+                    <div className="dashboard-graphs-s23" >
+                      <span className="dashboard-graphs-s24" >
                         Avg ATS: {course.avg_ats_score}%
                       </span>
-                      <span style={{ color: 'var(--text-muted)' }}>
+                      <span className="dashboard-graphs-s25" >
                         {course.percentage_of_total}% share
                       </span>
                     </div>
@@ -199,79 +157,40 @@ export const CourseEnrollmentBarChart = ({ courses = [], totalEnrollments = 0 })
 
                   {/* Real Coordinate Bar Plane with Vertical Grid Lines */}
                   <div
-                    style={{
-                      position: 'relative',
-                      background: 'rgba(15, 23, 42, 0.65)',
-                      borderRadius: '6px',
-                      padding: '0.5rem 0.6rem',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.4rem',
-                      overflow: 'hidden',
-                      border: '1px solid rgba(255, 255, 255, 0.05)',
-                    }}
+                    className="dashboard-graphs-s26" 
                   >
                     {/* Vertical Dashed Grid Lines based on X-axis ticks */}
                     {ticks.map((t) => (
                       <div
                         key={t}
-                        style={{
-                          position: 'absolute',
-                          left: `${(t / axisMax) * 100}%`,
-                          top: 0,
-                          bottom: 0,
-                          borderLeft: '1px dashed rgba(255, 255, 255, 0.07)',
-                          pointerEvents: 'none',
-                        }}
+                        className="dashboard-graphs-s27" style={{ left: `${(t / axisMax) * 100}%` }}
                       />
                     ))}
 
                     {/* 1. Total Enrolled Bar */}
-                    <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                    <div className="dashboard-graphs-s28" >
                       <div
-                        style={{
-                          height: '22px',
-                          width: `${Math.max(enrolledPct, 4)}%`,
-                          background: 'linear-gradient(90deg, #6366f1 0%, #a855f7 100%)',
-                          borderRadius: '4px',
-                          boxShadow: isHovered ? '0 0 12px rgba(99, 102, 241, 0.45)' : 'none',
-                          transition: 'width 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          paddingLeft: '0.5rem',
-                          minWidth: '24px',
-                        }}
+                        className="dashboard-graphs-s29" style={{ width: `${Math.max(enrolledPct, 4)}%`, boxShadow: isHovered ? '0 0 12px rgba(99, 102, 241, 0.45)' : 'none' }}
                       >
-                        <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#fff', whiteSpace: 'nowrap' }}>
+                        <span className="dashboard-graphs-s30" >
                           {course.enrolled_count}
                         </span>
                       </div>
-                      <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#c7d2fe' }}>
+                      <span className="dashboard-graphs-s31" >
                         {course.enrolled_count === 1 ? '1 applicant' : `${course.enrolled_count} applicants`}
                       </span>
                     </div>
 
                     {/* 2. Shortlisted Qualified Bar */}
-                    <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                    <div className="dashboard-graphs-s28" >
                       <div
-                        style={{
-                          height: '18px',
-                          width: `${Math.max(shortlistedPct, 3)}%`,
-                          background: 'linear-gradient(90deg, #10b981 0%, #059669 100%)',
-                          borderRadius: '4px',
-                          boxShadow: isHovered ? '0 0 10px rgba(16, 185, 129, 0.45)' : 'none',
-                          transition: 'width 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          paddingLeft: '0.45rem',
-                          minWidth: '22px',
-                        }}
+                        className="dashboard-graphs-s32" style={{ width: `${Math.max(shortlistedPct, 3)}%`, boxShadow: isHovered ? '0 0 10px rgba(16, 185, 129, 0.45)' : 'none' }}
                       >
-                        <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#fff', whiteSpace: 'nowrap' }}>
+                        <span className="dashboard-graphs-s33" >
                           {course.shortlisted_count}
                         </span>
                       </div>
-                      <span style={{ fontSize: '0.73rem', fontWeight: 600, color: '#6ee7b7' }}>
+                      <span className="dashboard-graphs-s34" >
                         {course.shortlisted_count} qualified
                       </span>
                     </div>
@@ -282,66 +201,40 @@ export const CourseEnrollmentBarChart = ({ courses = [], totalEnrollments = 0 })
           </div>
 
           {/* Unified X-Axis Baseline and Numerical Grid Scale */}
-          <div style={{ marginTop: '0.85rem', padding: '0 0.75rem' }}>
-            <div style={{ height: '1px', background: 'rgba(255, 255, 255, 0.15)', position: 'relative' }}>
+          <div className="dashboard-graphs-s35" >
+            <div className="dashboard-graphs-s36" >
               {ticks.map((t) => (
                 <div
                   key={t}
-                  style={{
-                    position: 'absolute',
-                    left: `${(t / axisMax) * 100}%`,
-                    top: '-4px',
-                    height: '8px',
-                    width: '1px',
-                    background: 'rgba(255, 255, 255, 0.35)',
-                  }}
+                  className="dashboard-graphs-s37" style={{ left: `${(t / axisMax) * 100}%` }}
                 />
               ))}
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '0.35rem', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+            <div className="dashboard-graphs-s38" >
               {ticks.map((t) => (
-                <span key={t} style={{ transform: 'translateX(-50%)' }}>
+                <span key={t} className="dashboard-graphs-s39" >
                   {t}
                 </span>
               ))}
             </div>
-            <div style={{ textAlign: 'center', fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.2rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+            <div className="dashboard-graphs-s40" >
               Applicant & Qualified Registration Count Scale
             </div>
           </div>
         </div>
       ) : (
         /* VIEW B: VERTICAL CARTESIAN COLUMN GRAPH */
-        <div className="graph-scrollbar-right" style={{ padding: '0.75rem 0.5rem', overflowX: 'auto' }}>
+        <div className="graph-scrollbar-right dashboard-graphs-s41">
           <div
-            style={{
-              height: '210px',
-              width: '100%',
-              display: 'flex',
-              alignItems: 'flex-end',
-              justifyContent: 'space-around',
-              gap: '1.5rem',
-              paddingBottom: '0.5rem',
-              borderBottom: '2px solid rgba(255, 255, 255, 0.18)',
-              position: 'relative',
-            }}
+            className="dashboard-graphs-s42" 
           >
             {/* Horizontal Gridlines spanning chart */}
             {ticks.map((t) => (
               <div
                 key={t}
-                style={{
-                  position: 'absolute',
-                  left: 0,
-                  right: 0,
-                  bottom: `${(t / axisMax) * 100}%`,
-                  borderBottom: '1px dashed rgba(255, 255, 255, 0.08)',
-                  pointerEvents: 'none',
-                  display: 'flex',
-                  justifyContent: 'flex-start',
-                }}
+                className="dashboard-graphs-s43" style={{ bottom: `${(t / axisMax) * 100}%` }}
               >
-                <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', paddingLeft: '2px', transform: 'translateY(50%)' }}>
+                <span className="dashboard-graphs-s44" >
                   {t}
                 </span>
               </div>
@@ -358,52 +251,27 @@ export const CourseEnrollmentBarChart = ({ courses = [], totalEnrollments = 0 })
                   key={course.id || idx}
                   onMouseEnter={() => setHoveredIdx(idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
-                  style={{
-                    flex: 1,
-                    maxWidth: '160px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    height: '100%',
-                    justifyContent: 'flex-end',
-                    cursor: 'pointer',
-                    position: 'relative',
-                    zIndex: 2,
-                  }}
+                  className="dashboard-graphs-s45" 
                 >
                   {/* Dual Pillars (Enrolled vs Shortlisted) */}
-                  <div style={{ display: 'flex', alignItems: 'flex-end', gap: '0.45rem', width: '100%', justifyContent: 'center' }}>
+                  <div className="dashboard-graphs-s46" >
                     {/* Enrolled Column */}
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1, maxWidth: '44px' }}>
-                      <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#c7d2fe', marginBottom: '0.25rem' }}>
+                    <div className="dashboard-graphs-s47" >
+                      <span className="dashboard-graphs-s48" >
                         {course.enrolled_count}
                       </span>
                       <div
-                        style={{
-                          width: '100%',
-                          height: `${enrolledHeight}%`,
-                          background: 'linear-gradient(180deg, #818cf8 0%, #4f46e5 100%)',
-                          borderRadius: '6px 6px 0 0',
-                          boxShadow: isHovered ? '0 0 14px rgba(99, 102, 241, 0.5)' : 'none',
-                          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                        }}
+                        className="dashboard-graphs-s49" style={{ height: `${enrolledHeight}%`, boxShadow: isHovered ? '0 0 14px rgba(99, 102, 241, 0.5)' : 'none' }}
                       />
                     </div>
 
                     {/* Shortlisted Column */}
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1, maxWidth: '44px' }}>
-                      <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#6ee7b7', marginBottom: '0.25rem' }}>
+                    <div className="dashboard-graphs-s47" >
+                      <span className="dashboard-graphs-s50" >
                         {course.shortlisted_count}
                       </span>
                       <div
-                        style={{
-                          width: '100%',
-                          height: `${shortlistedHeight}%`,
-                          background: 'linear-gradient(180deg, #34d399 0%, #059669 100%)',
-                          borderRadius: '6px 6px 0 0',
-                          boxShadow: isHovered ? '0 0 12px rgba(16, 185, 129, 0.5)' : 'none',
-                          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                        }}
+                        className="dashboard-graphs-s51" style={{ height: `${shortlistedHeight}%`, boxShadow: isHovered ? '0 0 12px rgba(16, 185, 129, 0.5)' : 'none' }}
                       />
                     </div>
                   </div>
@@ -413,34 +281,23 @@ export const CourseEnrollmentBarChart = ({ courses = [], totalEnrollments = 0 })
           </div>
 
           {/* Bottom Labels for Columns */}
-          <div style={{ display: 'flex', justifyContent: 'space-around', gap: '1.5rem', marginTop: '0.75rem' }}>
+          <div className="dashboard-graphs-s52" >
             {courses.map((course, idx) => (
               <div
                 key={course.id || idx}
-                style={{
-                  flex: 1,
-                  maxWidth: '160px',
-                  textAlign: 'center',
-                }}
+                className="dashboard-graphs-s53" 
               >
                 <div
-                  style={{
-                    fontSize: '0.78rem',
-                    fontWeight: 700,
-                    color: hoveredIdx === idx ? '#fff' : '#e5e7eb',
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                  }}
+                  className="dashboard-graphs-s54" style={{ color: hoveredIdx === idx ? '#fff' : '#e5e7eb' }}
                   title={course.title}
                 >
                   {course.title}
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'center', gap: '0.35rem', marginTop: '0.2rem' }}>
-                  <Badge variant="primary" style={{ fontSize: '0.65rem', padding: '0.05rem 0.35rem' }}>
+                <div className="dashboard-graphs-s55" >
+                  <Badge variant="primary" className="dashboard-graphs-s56" >
                     {course.level}
                   </Badge>
-                  <span style={{ fontSize: '0.68rem', color: '#fbbf24', fontWeight: 600 }}>
+                  <span className="dashboard-graphs-s57" >
                     {course.avg_ats_score}% ATS
                   </span>
                 </div>
@@ -478,64 +335,29 @@ export const AtsHistogramChart = ({
   return (
     <Card elevated>
       <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: '1.25rem',
-          borderBottom: '1px solid var(--border-subtle)',
-          paddingBottom: '0.75rem',
-        }}
+        className="dashboard-graphs-s1" 
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div className="dashboard-graphs-s2" >
           <Award size={18} color="#fbbf24" />
-          <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0 }}>ATS Score Qualification Histogram</h3>
+          <h3 className="dashboard-graphs-s3" >ATS Score Qualification Histogram</h3>
         </div>
         <span
-          style={{
-            fontSize: '0.74rem',
-            padding: '0.2rem 0.55rem',
-            background: 'rgba(16, 185, 129, 0.12)',
-            color: '#6ee7b7',
-            borderRadius: 'var(--radius-sm)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
-            fontWeight: 700,
-          }}
+          className="dashboard-graphs-s58" 
         >
           Shortlist Cutoff: 70%
         </span>
       </div>
 
       {/* Modern SVG Histogram Visualizer */}
-      <div style={{ padding: '0.5rem 0' }}>
+      <div className="dashboard-graphs-s59" >
         <div
-          style={{
-            height: '180px',
-            width: '100%',
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            gap: '0.75rem',
-            paddingBottom: '0.5rem',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
-            position: 'relative',
-          }}
+          className="dashboard-graphs-s60" 
         >
           {/* Reference Dotted Cutoff Line */}
           <div
-            style={{
-              position: 'absolute',
-              left: 0,
-              right: 0,
-              top: '40%',
-              borderBottom: '1.5px dashed rgba(16, 185, 129, 0.45)',
-              display: 'flex',
-              justifyContent: 'flex-end',
-              paddingRight: '6px',
-              zIndex: 1,
-            }}
+            className="dashboard-graphs-s61" 
           >
-            <span style={{ fontSize: '0.68rem', color: '#6ee7b7', background: 'rgba(15, 23, 42, 0.9)', padding: '0 4px', borderRadius: '2px' }}>
+            <span className="dashboard-graphs-s62" >
               Cutoff Threshold (≥70%)
             </span>
           </div>
@@ -550,43 +372,18 @@ export const AtsHistogramChart = ({
                 key={tier.key}
                 onMouseEnter={() => setHoveredTier(idx)}
                 onMouseLeave={() => setHoveredTier(null)}
-                style={{
-                  flex: 1,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  height: '100%',
-                  justifyContent: 'flex-end',
-                  position: 'relative',
-                  cursor: 'pointer',
-                  zIndex: 2,
-                }}
+                className="dashboard-graphs-s63" 
               >
                 {/* Count badge on top of bar */}
                 <div
-                  style={{
-                    fontSize: '0.78rem',
-                    fontWeight: 800,
-                    color: isHovered ? '#fff' : tier.color,
-                    marginBottom: '0.35rem',
-                    transition: 'all 0.2s ease',
-                    transform: isHovered ? 'scale(1.15)' : 'scale(1)',
-                  }}
+                  className="dashboard-graphs-s64" style={{ color: isHovered ? '#fff' : tier.color, transform: isHovered ? 'scale(1.15)' : 'scale(1)' }}
                 >
                   {tier.count}
                 </div>
 
                 {/* Histogram Column */}
                 <div
-                  style={{
-                    width: '80%',
-                    maxWidth: '48px',
-                    height: `${heightPct}%`,
-                    background: `linear-gradient(180deg, ${tier.gradient[0]} 0%, ${tier.gradient[1]} 100%)`,
-                    borderRadius: '6px 6px 0 0',
-                    boxShadow: isHovered ? `0 0 16px ${tier.color}` : 'none',
-                    transition: 'all 0.25s ease',
-                  }}
+                  className="dashboard-graphs-s65" style={{ height: `${heightPct}%`, background: `linear-gradient(180deg, ${tier.gradient[0]} 0%, ${tier.gradient[1]} 100%)`, boxShadow: isHovered ? `0 0 16px ${tier.color}` : 'none' }}
                 />
               </div>
             );
@@ -594,20 +391,14 @@ export const AtsHistogramChart = ({
         </div>
 
         {/* Labels below histogram columns */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', marginTop: '0.5rem' }}>
+        <div className="dashboard-graphs-s66" >
           {tiers.map((tier, idx) => (
             <div
               key={tier.key}
-              style={{
-                flex: 1,
-                textAlign: 'center',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                color: hoveredTier === idx ? '#fff' : tier.color,
-              }}
+              className="dashboard-graphs-s67" style={{ color: hoveredTier === idx ? '#fff' : tier.color }}
             >
               {tier.label}
-              <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 400 }}>
+              <div className="dashboard-graphs-s68" >
                 {Math.round((tier.count / total) * 100)}%
               </div>
             </div>
@@ -617,20 +408,10 @@ export const AtsHistogramChart = ({
 
       {/* Quick Summary Footnote */}
       <div
-        style={{
-          marginTop: '1.25rem',
-          padding: '0.65rem 0.9rem',
-          background: 'rgba(255, 255, 255, 0.02)',
-          borderRadius: 'var(--radius-md)',
-          border: '1px solid var(--border-subtle)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          fontSize: '0.8rem',
-        }}
+        className="dashboard-graphs-s69" 
       >
-        <span style={{ color: 'var(--text-muted)' }}>Average candidate alignment:</span>
-        <strong style={{ color: '#fbbf24', fontSize: '0.92rem' }}>{avgAtsScore}% ATS Match</strong>
+        <span className="dashboard-graphs-s25" >Average candidate alignment:</span>
+        <strong className="dashboard-graphs-s70" >{avgAtsScore}% ATS Match</strong>
       </div>
     </Card>
   );
@@ -659,14 +440,14 @@ export const ApplicationStatusDonutChart = ({ summary = {} }) => {
 
   return (
     <Card elevated>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+      <div className="dashboard-graphs-s71" >
         <PieChart size={17} color="#a855f7" />
-        <h4 style={{ fontSize: '0.95rem', fontWeight: 700, margin: 0 }}>Application Status Breakdown</h4>
+        <h4 className="dashboard-graphs-s72" >Application Status Breakdown</h4>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.5rem 0' }}>
+      <div className="dashboard-graphs-s73" >
         {/* SVG Donut Chart */}
-        <div style={{ position: 'relative', width: '160px', height: '160px' }}>
+        <div className="dashboard-graphs-s74" >
           <svg viewBox="0 0 160 160" width="100%" height="100%">
             {/* Background circle track */}
             <circle
@@ -691,7 +472,7 @@ export const ApplicationStatusDonutChart = ({ summary = {} }) => {
                 strokeDashoffset="0"
                 strokeLinecap="round"
                 transform="rotate(-90 80 80)"
-                style={{ transition: 'stroke-dasharray 0.8s ease' }}
+                className="dashboard-graphs-s75" 
               />
             )}
 
@@ -708,7 +489,7 @@ export const ApplicationStatusDonutChart = ({ summary = {} }) => {
                 strokeDashoffset={-shortDash}
                 strokeLinecap="round"
                 transform="rotate(-90 80 80)"
-                style={{ transition: 'stroke-dasharray 0.8s ease' }}
+                className="dashboard-graphs-s75" 
               />
             )}
 
@@ -725,27 +506,19 @@ export const ApplicationStatusDonutChart = ({ summary = {} }) => {
                 strokeDashoffset={-(shortDash + rejDash)}
                 strokeLinecap="round"
                 transform="rotate(-90 80 80)"
-                style={{ transition: 'stroke-dasharray 0.8s ease' }}
+                className="dashboard-graphs-s75" 
               />
             )}
           </svg>
 
           {/* Center Statistic */}
           <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              textAlign: 'center',
-            }}
+            className="dashboard-graphs-s76" 
           >
-            <span style={{ fontSize: '1.45rem', fontWeight: 800, color: '#fff', lineHeight: 1 }}>
+            <span className="dashboard-graphs-s77" >
               {summary.shortlist_rate || shortRate}%
             </span>
-            <span style={{ fontSize: '0.68rem', color: '#6ee7b7', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', marginTop: '2px' }}>
+            <span className="dashboard-graphs-s78" >
               Qualified
             </span>
           </div>
@@ -753,26 +526,26 @@ export const ApplicationStatusDonutChart = ({ summary = {} }) => {
       </div>
 
       {/* Legend & Count Telemetry */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginTop: '0.75rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem' }}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#6ee7b7', fontWeight: 600 }}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981' }} /> Shortlisted
+      <div className="dashboard-graphs-s79" >
+        <div className="dashboard-graphs-s80" >
+          <span className="dashboard-graphs-s81" >
+            <span className="dashboard-graphs-s82"  /> Shortlisted
           </span>
-          <strong style={{ color: '#fff' }}>{shortlisted} ({shortRate}%)</strong>
+          <strong className="dashboard-graphs-s83" >{shortlisted} ({shortRate}%)</strong>
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem' }}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#fda4af', fontWeight: 600 }}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#f43f5e' }} /> Not Shortlisted
+        <div className="dashboard-graphs-s80" >
+          <span className="dashboard-graphs-s84" >
+            <span className="dashboard-graphs-s85"  /> Not Shortlisted
           </span>
-          <strong style={{ color: '#fff' }}>{rejected} ({rejRate}%)</strong>
+          <strong className="dashboard-graphs-s83" >{rejected} ({rejRate}%)</strong>
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem' }}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#93c5fd', fontWeight: 600 }}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#38bdf8' }} /> Under Review
+        <div className="dashboard-graphs-s80" >
+          <span className="dashboard-graphs-s86" >
+            <span className="dashboard-graphs-s87"  /> Under Review
           </span>
-          <strong style={{ color: '#fff' }}>{pending} ({pendRate}%)</strong>
+          <strong className="dashboard-graphs-s83" >{pending} ({pendRate}%)</strong>
         </div>
       </div>
     </Card>
@@ -795,44 +568,37 @@ export const CurriculumLevelChart = ({ courseLevels = {} }) => {
 
   return (
     <Card elevated>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+      <div className="dashboard-graphs-s88" >
+        <div className="dashboard-graphs-s2" >
           <Layers size={17} color="#38bdf8" />
-          <h4 style={{ fontSize: '0.95rem', fontWeight: 700, margin: 0 }}>Curriculum Level Distribution</h4>
+          <h4 className="dashboard-graphs-s72" >Curriculum Level Distribution</h4>
         </div>
-        <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+        <span className="dashboard-graphs-s89" >
           {totalCourses} Total Tracks
         </span>
       </div>
 
       {/* 3 Pillar Bars */}
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-around', height: '140px', padding: '0.5rem 0', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+      <div className="dashboard-graphs-s90" >
         {levels.map((lvl) => {
           const heightPct = lvl.count > 0 ? Math.max(18, Math.round((lvl.count / maxLevelCount) * 100)) : 8;
 
           return (
-            <div key={lvl.name} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', justifyContent: 'flex-end' }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: lvl.color, marginBottom: '0.3rem' }}>
+            <div key={lvl.name} className="dashboard-graphs-s91" >
+              <span className="dashboard-graphs-s92" style={{ color: lvl.color }}>
                 {lvl.count}
               </span>
               <div
-                style={{
-                  width: '50px',
-                  height: `${heightPct}%`,
-                  background: lvl.color,
-                  borderRadius: '6px 6px 0 0',
-                  boxShadow: `0 0 10px ${lvl.color}33`,
-                  transition: 'height 0.4s ease',
-                }}
+                className="dashboard-graphs-s93" style={{ height: `${heightPct}%`, background: lvl.color, boxShadow: `0 0 10px ${lvl.color}33` }}
               />
             </div>
           );
         })}
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: '0.6rem' }}>
+      <div className="dashboard-graphs-s94" >
         {levels.map((lvl) => (
-          <div key={lvl.name} style={{ textAlign: 'center', fontSize: '0.75rem', fontWeight: 600, color: lvl.color }}>
+          <div key={lvl.name} className="dashboard-graphs-s95" style={{ color: lvl.color }}>
             {lvl.name}
           </div>
         ))}
@@ -860,13 +626,13 @@ export const IntegrityGaugeChart = ({ summary = {} }) => {
 
   return (
     <Card elevated>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
+      <div className="dashboard-graphs-s96" >
         <ShieldCheck size={17} color="#10b981" />
-        <h4 style={{ fontSize: '0.95rem', fontWeight: 700, margin: 0 }}>Exam Integrity Telemetry</h4>
+        <h4 className="dashboard-graphs-s72" >Exam Integrity Telemetry</h4>
       </div>
 
       {/* Semi-circle Gauge Meter */}
-      <div style={{ position: 'relative', width: '180px', height: '100px', margin: '0 auto' }}>
+      <div className="dashboard-graphs-s97" >
         <svg viewBox="0 0 180 100" width="100%" height="100%">
           {/* Background Arc */}
           <path
@@ -886,40 +652,34 @@ export const IntegrityGaugeChart = ({ summary = {} }) => {
             strokeDasharray={`${fillLength} ${arcLength}`}
             strokeDashoffset="0"
             strokeLinecap="round"
-            style={{ transition: 'stroke-dasharray 0.8s ease' }}
+            className="dashboard-graphs-s75" 
           />
         </svg>
 
         {/* Center Rating */}
         <div
-          style={{
-            position: 'absolute',
-            bottom: '2px',
-            left: 0,
-            right: 0,
-            textAlign: 'center',
-          }}
+          className="dashboard-graphs-s98" 
         >
-          <div style={{ fontSize: '1.45rem', fontWeight: 800, color: isHealthy ? '#6ee7b7' : '#fbbf24', lineHeight: 1 }}>
+          <div className="dashboard-graphs-s99" style={{ color: isHealthy ? '#6ee7b7' : '#fbbf24' }}>
             {integrityScore}%
           </div>
-          <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 600, marginTop: '2px' }}>
+          <div className="dashboard-graphs-s100" >
             Clean Session Rate
           </div>
         </div>
       </div>
 
       {/* Real-time Telemetry Stats */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', marginTop: '0.85rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem' }}>
-          <span style={{ color: 'var(--text-secondary)' }}>Assessments Monitored:</span>
-          <strong style={{ color: '#fff' }}>{total}</strong>
+      <div className="dashboard-graphs-s101" >
+        <div className="dashboard-graphs-s80" >
+          <span className="dashboard-graphs-s102" >Assessments Monitored:</span>
+          <strong className="dashboard-graphs-s83" >{total}</strong>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem' }}>
-          <span style={{ color: 'var(--text-secondary)' }}>YOLO Vision Frames Checked:</span>
-          <strong style={{ color: '#38bdf8' }}>{summary.total_proctor_frames || 0}</strong>
+        <div className="dashboard-graphs-s80" >
+          <span className="dashboard-graphs-s102" >YOLO Vision Frames Checked:</span>
+          <strong className="dashboard-graphs-s103" >{summary.total_proctor_frames || 0}</strong>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem' }}>
+        <div className="dashboard-graphs-s80" >
           <span style={{ color: violations > 0 ? '#fda4af' : 'var(--text-muted)' }}>Academic Lockouts Enforced:</span>
           <strong style={{ color: violations > 0 ? '#f43f5e' : '#10b981' }}>{violations}</strong>
         </div>

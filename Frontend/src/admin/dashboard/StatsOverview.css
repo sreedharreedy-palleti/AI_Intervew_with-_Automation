@@ -1,0 +1,90 @@
+.stats-overview-s1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.stats-overview-s2 {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.stats-overview-s3 {
+  padding: 0.4rem;
+  border-radius: 8px;
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+}
+
+.stats-overview-s4 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.stats-overview-s5 {
+  font-size: 0.78rem;
+  color: #818cf8;
+  margin-top: 0.25rem;
+}
+
+.stats-overview-s6 {
+  padding: 0.4rem;
+  border-radius: 8px;
+  background: rgba(139, 92, 246, 0.15);
+  color: #c084fc;
+}
+
+.stats-overview-s7 {
+  font-size: 0.78rem;
+  color: #c084fc;
+  margin-top: 0.25rem;
+}
+
+.stats-overview-s8 {
+  border-left: 3px solid #10b981;
+}
+
+.stats-overview-s9 {
+  padding: 0.4rem;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+}
+
+.stats-overview-s10 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #10b981;
+}
+
+.stats-overview-s11 {
+  font-size: 0.78rem;
+  color: #6ee7b7;
+  margin-top: 0.25rem;
+}
+
+.stats-overview-s12 {
+  border-left: 3px solid #f43f5e;
+}
+
+.stats-overview-s13 {
+  padding: 0.4rem;
+  border-radius: 8px;
+  background: rgba(244, 63, 94, 0.15);
+  color: #fda4af;
+}
+
+.stats-overview-s14 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #f43f5e;
+}
+
+.stats-overview-s15 {
+  font-size: 0.78rem;
+  color: #fda4af;
+  margin-top: 0.25rem;
+}

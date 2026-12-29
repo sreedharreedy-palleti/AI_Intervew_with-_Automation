@@ -1,11 +1,12 @@
 import React from 'react';
 import Badge from '../../components/common/Badge';
 import { CheckCircle } from 'lucide-react';
+import './CourseDetailHeader.css';
 
 const CourseDetailHeader = ({ course }) => {
   return (
     <div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
+      <div className="course-detail-header-s1" >
         <Badge variant="primary">{course.level}</Badge>
         {course.is_enrolled && (
           <Badge variant="success">
@@ -16,24 +17,13 @@ const CourseDetailHeader = ({ course }) => {
       </div>
 
       <h1
-        style={{
-          fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)',
-          fontWeight: 800,
-          lineHeight: 1.2,
-          marginBottom: '1.25rem',
-        }}
+        className="course-detail-header-s2" 
       >
         {course.title}
       </h1>
 
       <p
-        style={{
-          fontSize: '1.05rem',
-          lineHeight: 1.7,
-          color: 'var(--text-secondary)',
-          marginBottom: '2rem',
-          whiteSpace: 'pre-line',
-        }}
+        className="course-detail-header-s3" 
       >
         {course.description}
       </p>

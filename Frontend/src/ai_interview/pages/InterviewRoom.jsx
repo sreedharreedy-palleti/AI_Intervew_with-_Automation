@@ -28,6 +28,7 @@ import Card from '@/components/common/Card';
 import Badge from '@/components/common/Badge';
 import Button from '@/components/common/Button';
 import interviewApi from '@/api/interviewApi';
+import './InterviewRoom.css';
 
 const InterviewRoom = ({
   session,
@@ -658,52 +659,31 @@ const InterviewRoom = ({
   };
 
   return (
-    <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '1rem' }}>
+    <div className="interview-room-s1" >
       {/* Hidden Proctor Frame Capture Canvas */}
-      <canvas ref={proctorCanvasRef} style={{ display: 'none' }} />
+      <canvas ref={proctorCanvasRef} className="interview-room-s2"  />
 
       {/* Floating Real-Time AI Proctor Alert Banner */}
       {proctorAlert && (
         <div
-          style={{
-            marginBottom: '1.25rem',
-            padding: '0.85rem 1.25rem',
-            borderRadius: 'var(--radius-lg)',
-            background: 'rgba(239, 68, 68, 0.16)',
-            border: '1px solid rgba(239, 68, 68, 0.55)',
-            color: '#fca5a5',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '1rem',
-            boxShadow: '0 8px 24px rgba(239, 68, 68, 0.3)',
-            animation: 'fadeIn 0.25s ease',
-          }}
+          className="interview-room-s3" 
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <div className="interview-room-s4" >
             <div
-              style={{
-                padding: '0.45rem',
-                borderRadius: '50%',
-                background: 'rgba(239, 68, 68, 0.25)',
-                color: '#f87171',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
+              className="interview-room-s5" 
             >
               <ShieldAlert size={20} />
             </div>
             <div>
-              <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#fff' }}>
+              <div className="interview-room-s6" >
                 AI PROCTOR INTEGRITY WARNING
               </div>
-              <div style={{ fontSize: '0.83rem', color: '#fecaca', fontWeight: 500 }}>
+              <div className="interview-room-s7" >
                 {proctorAlert.message}
               </div>
             </div>
           </div>
-          <Badge variant="danger" style={{ fontWeight: 700 }}>
+          <Badge variant="danger" className="interview-room-s8" >
             Incident Recorded
           </Badge>
         </div>
@@ -711,61 +691,32 @@ const InterviewRoom = ({
 
       {/* Top Header Bar */}
       <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '1rem',
-          padding: '1rem 1.5rem',
-          background: 'rgba(17, 24, 39, 0.85)',
-          backdropFilter: 'blur(16px)',
-          borderRadius: 'var(--radius-lg)',
-          border: '1px solid var(--border-subtle)',
-          marginBottom: '1.25rem',
-        }}
+        className="interview-room-s9" 
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div className="interview-room-s4" >
           <div
-            style={{
-              padding: '0.55rem',
-              borderRadius: '12px',
-              background: conversationPhase === 'ai_asking' ? 'rgba(99, 102, 241, 0.2)' : 'rgba(16, 185, 129, 0.2)',
-              color: conversationPhase === 'ai_asking' ? '#818cf8' : '#34d399',
-              transition: 'all 0.3s ease',
-            }}
+            className="interview-room-s10" style={{ background: conversationPhase === 'ai_asking' ? 'rgba(99, 102, 241, 0.2)' : 'rgba(16, 185, 129, 0.2)', color: conversationPhase === 'ai_asking' ? '#818cf8' : '#34d399' }}
           >
             <BrainCircuit size={24} />
           </div>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: '#fff' }}>
+            <div className="interview-room-s11" >
+              <h2 className="interview-room-s12" >
                 {session.course_title || 'AI Technical Interview'}
               </h2>
               <Badge variant="success">Stage 2 Live</Badge>
             </div>
-            <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-              Candidate: <strong style={{ color: '#e5e7eb' }}>{session.candidate_name}</strong> • AI Voice & Proctor Engine Active
+            <p className="interview-room-s13" >
+              Candidate: <strong className="interview-room-s14" >{session.candidate_name}</strong> • AI Voice & Proctor Engine Active
             </p>
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <div className="interview-room-s15" >
           {/* Conversational Status Indicator */}
           {conversationPhase === 'ai_asking' && (
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.35rem 0.85rem',
-                background: 'rgba(99, 102, 241, 0.18)',
-                border: '1px solid rgba(99, 102, 241, 0.4)',
-                borderRadius: 'var(--radius-full)',
-                color: '#a5b4fc',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-              }}
+              className="interview-room-s16" 
             >
               <Volume2 size={14} className="animate-pulse" />
               <span>{isVoiceSpeaking ? 'AI Voice Speaking' : 'AI Preparing Question...'}</span>
@@ -774,18 +725,7 @@ const InterviewRoom = ({
 
           {conversationPhase === 'candidate_turn' && (
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.35rem 0.85rem',
-                background: 'rgba(16, 185, 129, 0.18)',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                borderRadius: 'var(--radius-full)',
-                color: '#6ee7b7',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-              }}
+              className="interview-room-s17" 
             >
               <Radio size={14} className="animate-pulse" />
               <span>Candidate Speaking • Voice Recording</span>
@@ -793,75 +733,44 @@ const InterviewRoom = ({
           )}
 
           <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              padding: '0.4rem 0.85rem',
-              background: questionTimer < 30 ? 'rgba(244, 63, 94, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-              border: `1px solid ${questionTimer < 30 ? 'rgba(244, 63, 94, 0.4)' : 'var(--border-subtle)'}`,
-              borderRadius: 'var(--radius-full)',
-              color: questionTimer < 30 ? '#fda4af' : '#93c5fd',
-              fontSize: '0.85rem',
-              fontWeight: 700,
-            }}
+            className="interview-room-s18" style={{ background: questionTimer < 30 ? 'rgba(244, 63, 94, 0.15)' : 'rgba(255, 255, 255, 0.05)', border: `1px solid ${questionTimer < 30 ? 'rgba(244, 63, 94, 0.4)' : 'var(--border-subtle)'}`, color: questionTimer < 30 ? '#fda4af' : '#93c5fd' }}
           >
             <Clock size={15} />
             <span>{formatTimer(questionTimer)}</span>
           </div>
 
-          <Badge variant="primary" style={{ padding: '0.4rem 0.85rem', fontSize: '0.85rem' }}>
+          <Badge variant="primary" className="interview-room-s19" >
             Question {currentIdx + 1} of {questions.length}
           </Badge>
         </div>
       </div>
 
       {/* Main Grid: Left Question & Voice Console, Right Webcam & Proctor Telemetry */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 330px', gap: '1.5rem', alignItems: 'start' }}>
+      <div className="interview-room-s20" >
         {/* Left Column: AI Question & Candidate Voice Response Console */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <div className="interview-room-s21" >
           {/* AI Question Card */}
-          <Card elevated style={{ position: 'relative', overflow: 'hidden' }}>
+          <Card elevated className="interview-room-s22" >
             <div
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                height: '4px',
-                background:
+              className="interview-room-s23" style={{ background:
                   conversationPhase === 'ai_asking'
                     ? 'linear-gradient(90deg, #6366f1, #a855f7, #ec4899)'
-                    : 'linear-gradient(90deg, #10b981, #06b6d4)',
-                transition: 'background 0.5s ease',
-              }}
+                    : 'linear-gradient(90deg, #10b981, #06b6d4)' }}
             />
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.85rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div className="interview-room-s24" >
+              <div className="interview-room-s11" >
                 <Badge variant="primary">{currentQuestion?.topic || 'Core Architecture'}</Badge>
                 <Badge variant="warning">{currentQuestion?.difficulty || 'Medium'}</Badge>
               </div>
 
               {/* AI Voice State & Audio Controls */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div className="interview-room-s11" >
                 {conversationPhase === 'ai_asking' ? (
                   <button
                     type="button"
                     onClick={handleSkipToAnswer}
-                    style={{
-                      background: 'rgba(99, 102, 241, 0.15)',
-                      border: '1px solid rgba(99, 102, 241, 0.4)',
-                      borderRadius: 'var(--radius-full)',
-                      padding: '0.35rem 0.85rem',
-                      fontSize: '0.78rem',
-                      color: '#a5b4fc',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.35rem',
-                      cursor: 'pointer',
-                      fontWeight: 600,
-                    }}
+                    className="interview-room-s25" 
                   >
                     <span>Skip to Answer</span>
                     <ArrowRight size={13} />
@@ -870,18 +779,7 @@ const InterviewRoom = ({
                   <button
                     type="button"
                     onClick={handleReplayQuestion}
-                    style={{
-                      background: 'rgba(255, 255, 255, 0.06)',
-                      border: '1px solid var(--border-subtle)',
-                      borderRadius: 'var(--radius-full)',
-                      padding: '0.35rem 0.85rem',
-                      fontSize: '0.78rem',
-                      color: 'var(--text-secondary)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.35rem',
-                      cursor: 'pointer',
-                    }}
+                    className="interview-room-s26" 
                   >
                     <Volume2 size={13} color="#818cf8" />
                     <span>Replay Voice Question</span>
@@ -893,24 +791,15 @@ const InterviewRoom = ({
             {/* AI Agent Speaking Banner with Soundwave */}
             {conversationPhase === 'ai_asking' && (
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.75rem',
-                  padding: '0.6rem 0.9rem',
-                  background: 'rgba(99, 102, 241, 0.09)',
-                  borderRadius: 'var(--radius-md)',
-                  border: '1px solid rgba(99, 102, 241, 0.25)',
-                  marginBottom: '1rem',
-                }}
+                className="interview-room-s27" 
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '3px', height: '18px' }}>
-                  <span style={{ width: '3px', height: '100%', background: '#818cf8', borderRadius: '2px', animation: 'pulse 0.8s infinite alternate' }} />
-                  <span style={{ width: '3px', height: '60%', background: '#a855f7', borderRadius: '2px', animation: 'pulse 1.1s infinite alternate' }} />
-                  <span style={{ width: '3px', height: '85%', background: '#818cf8', borderRadius: '2px', animation: 'pulse 0.9s infinite alternate' }} />
-                  <span style={{ width: '3px', height: '40%', background: '#a855f7', borderRadius: '2px', animation: 'pulse 1.2s infinite alternate' }} />
+                <div className="interview-room-s28" >
+                  <span className="interview-room-s29"  />
+                  <span className="interview-room-s30"  />
+                  <span className="interview-room-s31"  />
+                  <span className="interview-room-s32"  />
                 </div>
-                <span style={{ fontSize: '0.82rem', color: '#c7d2fe', fontWeight: 600 }}>
+                <span className="interview-room-s33" >
                   {isVoiceSpeaking
                     ? 'AI Agent is asking question aloud... Text is streaming in sync with voice.'
                     : 'AI Agent is starting voice synthesis...'}
@@ -920,12 +809,12 @@ const InterviewRoom = ({
 
             {/* Autoplay fallback button */}
             {audioAutoplayBlocked && (
-              <div style={{ marginBottom: '1rem' }}>
+              <div className="interview-room-s34" >
                 <button
                   type="button"
                   onClick={() => speakQuestion(currentQuestion?.question_text)}
-                  className="btn btn-secondary"
-                  style={{ fontSize: '0.85rem', padding: '0.45rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                  className="btn btn-secondary interview-room-s35"
+                 
                 >
                   <Volume2 size={15} color="#818cf8" />
                   <span>Click to Listen to AI Agent Question</span>
@@ -936,30 +825,20 @@ const InterviewRoom = ({
             {/* Question Text Area:
                 "before voice text not come" - Before voice starts, text is hidden.
                 "text also voice through come" - Text streams word-by-word with voice! */}
-            <div style={{ minHeight: '90px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+            <div className="interview-room-s36" >
               {!displayedQuestionText && !isVoiceSpeaking && (
                 <div
-                  style={{
-                    padding: '1.5rem',
-                    borderRadius: 'var(--radius-md)',
-                    background: 'rgba(99, 102, 241, 0.04)',
-                    border: '1px dashed rgba(99, 102, 241, 0.25)',
-                    textAlign: 'center',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: '0.5rem',
-                  }}
+                  className="interview-room-s37" 
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <span style={{ width: '3px', height: '12px', background: '#818cf8', borderRadius: '2px', animation: 'pulse 0.7s infinite alternate' }} />
-                    <span style={{ width: '3px', height: '20px', background: '#a855f7', borderRadius: '2px', animation: 'pulse 0.9s infinite alternate' }} />
-                    <span style={{ width: '3px', height: '10px', background: '#818cf8', borderRadius: '2px', animation: 'pulse 1.1s infinite alternate' }} />
+                  <div className="interview-room-s38" >
+                    <span className="interview-room-s39"  />
+                    <span className="interview-room-s40"  />
+                    <span className="interview-room-s41"  />
                   </div>
-                  <span style={{ fontSize: '0.9rem', color: '#c7d2fe', fontWeight: 600 }}>
+                  <span className="interview-room-s42" >
                     AI Interviewer is preparing the question...
                   </span>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                  <span className="interview-room-s43" >
                     Question text will stream as the voice speaks.
                   </span>
                 </div>
@@ -967,29 +846,12 @@ const InterviewRoom = ({
 
               {displayedQuestionText && (
                 <h3
-                  style={{
-                    fontSize: '1.35rem',
-                    fontWeight: 800,
-                    color: '#fff',
-                    lineHeight: 1.55,
-                    marginBottom: '0.85rem',
-                    transition: 'all 0.1s ease',
-                  }}
+                  className="interview-room-s44" 
                 >
                   {displayedQuestionText}
                   {isVoiceSpeaking && (
                     <span
-                      style={{
-                        display: 'inline-block',
-                        width: '3px',
-                        height: '1.15em',
-                        background: '#818cf8',
-                        marginLeft: '5px',
-                        verticalAlign: 'text-bottom',
-                        borderRadius: '1px',
-                        boxShadow: '0 0 8px #818cf8',
-                        animation: 'pulse 0.7s infinite',
-                      }}
+                      className="interview-room-s45" 
                     />
                   )}
                 </h3>
@@ -998,15 +860,7 @@ const InterviewRoom = ({
               {/* Key Focus hint: Only reveal AFTER voice completes speaking */}
               {voiceCompleted && currentQuestion?.context_hint && (
                 <p
-                  style={{
-                    fontSize: '0.85rem',
-                    color: '#93c5fd',
-                    background: 'rgba(56, 189, 248, 0.08)',
-                    padding: '0.6rem 0.85rem',
-                    borderRadius: 'var(--radius-md)',
-                    border: '1px solid rgba(56, 189, 248, 0.25)',
-                    margin: 0,
-                  }}
+                  className="interview-room-s46" 
                 >
                   💡 <strong>Key Focus:</strong> {currentQuestion.context_hint}
                 </p>
@@ -1017,29 +871,14 @@ const InterviewRoom = ({
           {/* Candidate Voice Response Console (Text is HIDDEN from candidate) */}
           <Card
             elevated
-            style={{
-              position: 'relative',
-              overflow: 'hidden',
-              background: 'radial-gradient(ellipse at top, rgba(17, 24, 39, 0.95), rgba(15, 23, 42, 0.95))',
-              border: conversationPhase === 'candidate_turn' ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid var(--border-medium)',
-              boxShadow: conversationPhase === 'candidate_turn' ? '0 0 25px rgba(16, 185, 129, 0.15)' : 'none',
-              transition: 'all 0.3s ease',
-            }}
+            className="interview-room-s47" style={{ border: conversationPhase === 'candidate_turn' ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid var(--border-medium)', boxShadow: conversationPhase === 'candidate_turn' ? '0 0 25px rgba(16, 185, 129, 0.15)' : 'none' }}
           >
             {/* Header / Mode Indicator */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span style={{ fontWeight: 800, fontSize: '1rem', color: '#fff' }}>Candidate Voice Response</span>
+            <div className="interview-room-s48" >
+              <div className="interview-room-s11" >
+                <span className="interview-room-s49" >Candidate Voice Response</span>
                 <span
-                  style={{
-                    fontSize: '0.72rem',
-                    padding: '0.18rem 0.55rem',
-                    borderRadius: 'var(--radius-full)',
-                    background: 'rgba(255, 255, 255, 0.08)',
-                    color: '#94a3b8',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.5px',
-                  }}
+                  className="interview-room-s50" 
                 >
                   Direct Voice Mode
                 </span>
@@ -1047,14 +886,7 @@ const InterviewRoom = ({
 
               {/* Live duration timer */}
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  fontSize: '0.82rem',
-                  color: conversationPhase === 'candidate_turn' ? '#6ee7b7' : 'var(--text-muted)',
-                  fontWeight: 700,
-                }}
+                className="interview-room-s51" style={{ color: conversationPhase === 'candidate_turn' ? '#6ee7b7' : 'var(--text-muted)' }}
               >
                 <Clock size={14} />
                 <span>Recorded: {formatTimer(answerDuration)}</span>
@@ -1063,54 +895,26 @@ const InterviewRoom = ({
 
             {/* Central Animated Voice Recording Interface */}
             <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '2rem 1rem',
-                background: 'rgba(0, 0, 0, 0.3)',
-                borderRadius: 'var(--radius-lg)',
-                border: '1px solid rgba(255, 255, 255, 0.05)',
-                position: 'relative',
-              }}
+              className="interview-room-s52" 
             >
               {/* Pulsing Voice Orb / Microphone Aura */}
               <div
-                style={{
-                  width: '96px',
-                  height: '96px',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  position: 'relative',
-                  background:
+                className="interview-room-s53" style={{ background:
                     conversationPhase === 'candidate_turn'
                       ? 'radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, rgba(16, 185, 129, 0.05) 75%)'
                       : conversationPhase === 'ai_asking'
                       ? 'radial-gradient(circle, rgba(99, 102, 241, 0.35) 0%, rgba(99, 102, 241, 0.05) 75%)'
-                      : 'rgba(255, 255, 255, 0.05)',
-                  boxShadow:
+                      : 'rgba(255, 255, 255, 0.05)', boxShadow:
                     conversationPhase === 'candidate_turn' && audioLevel > 15
                       ? '0 0 35px rgba(16, 185, 129, 0.6)'
                       : conversationPhase === 'ai_asking'
                       ? '0 0 30px rgba(99, 102, 241, 0.4)'
-                      : 'none',
-                  transition: 'all 0.2s ease',
-                  marginBottom: '1.25rem',
-                }}
+                      : 'none' }}
               >
                 {/* Concentric ripple wave rings */}
                 {conversationPhase === 'candidate_turn' && (
                   <div
-                    style={{
-                      position: 'absolute',
-                      inset: '-8px',
-                      borderRadius: '50%',
-                      border: `2px solid ${audioLevel > 15 ? 'rgba(16, 185, 129, 0.6)' : 'rgba(16, 185, 129, 0.25)'}`,
-                      animation: 'pulse 1.8s infinite',
-                    }}
+                    className="interview-room-s54" style={{ border: `2px solid ${audioLevel > 15 ? 'rgba(16, 185, 129, 0.6)' : 'rgba(16, 185, 129, 0.25)'}` }}
                   />
                 )}
 
@@ -1124,13 +928,13 @@ const InterviewRoom = ({
               </div>
 
               {/* Status Message */}
-              <div style={{ textAlign: 'center', marginBottom: '1.25rem' }}>
+              <div className="interview-room-s55" >
                 {conversationPhase === 'ai_asking' && (
                   <>
-                    <h4 style={{ margin: '0 0 0.3rem 0', fontSize: '1.1rem', fontWeight: 800, color: '#c7d2fe' }}>
+                    <h4 className="interview-room-s56" >
                       {isVoiceSpeaking ? 'AI Agent Asking Question...' : 'Preparing Question Voice...'}
                     </h4>
-                    <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                    <p className="interview-room-s57" >
                       Listen to the voice question. As the AI speaks, words will stream on screen. Your turn begins once the AI finishes.
                     </p>
                   </>
@@ -1138,10 +942,10 @@ const InterviewRoom = ({
 
                 {conversationPhase === 'candidate_turn' && (
                   <>
-                    <h4 style={{ margin: '0 0 0.3rem 0', fontSize: '1.15rem', fontWeight: 800, color: '#6ee7b7' }}>
+                    <h4 className="interview-room-s58" >
                       {audioLevel > 15 ? 'Active Speech Detected • Recording...' : 'AI is Listening to You • Speak Your Answer'}
                     </h4>
-                    <p style={{ margin: 0, fontSize: '0.82rem', color: '#94a3b8' }}>
+                    <p className="interview-room-s59" >
                       Speak naturally facing your camera. Your explanation is being captured and transcribed for Gemini AI analysis.
                     </p>
                   </>
@@ -1149,10 +953,10 @@ const InterviewRoom = ({
 
                 {conversationPhase === 'candidate_paused' && (
                   <>
-                    <h4 style={{ margin: '0 0 0.3rem 0', fontSize: '1.1rem', fontWeight: 800, color: '#fda4af' }}>
+                    <h4 className="interview-room-s60" >
                       Microphone Paused
                     </h4>
-                    <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                    <p className="interview-room-s57" >
                       Click "Resume Mic" whenever you are ready to continue your response.
                     </p>
                   </>
@@ -1160,10 +964,10 @@ const InterviewRoom = ({
 
                 {conversationPhase === 'evaluating' && (
                   <>
-                    <h4 style={{ margin: '0 0 0.3rem 0', fontSize: '1.1rem', fontWeight: 800, color: '#a5b4fc' }}>
+                    <h4 className="interview-room-s61" >
                       Gemini AI Analyzing Your Answer...
                     </h4>
-                    <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                    <p className="interview-room-s57" >
                       Evaluating technical correctness, architectural depth, and communication clarity.
                     </p>
                   </>
@@ -1172,17 +976,7 @@ const InterviewRoom = ({
 
               {/* Real-time Dynamic Equalizer Frequency Waveform (16 frequency bars) */}
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '4px',
-                  height: '42px',
-                  width: '100%',
-                  maxWidth: '340px',
-                  padding: '0 1rem',
-                  marginBottom: '1rem',
-                }}
+                className="interview-room-s62" 
               >
                 {[0.4, 0.7, 1.0, 0.6, 0.9, 1.2, 0.8, 1.1, 1.3, 0.7, 1.0, 0.5, 0.8, 1.1, 0.6, 0.4].map((multiplier, idx) => {
                   const baseLevel = conversationPhase === 'candidate_turn' ? Math.max(4, Math.round(audioLevel * multiplier * 0.38)) : 3;
@@ -1190,20 +984,14 @@ const InterviewRoom = ({
                   return (
                     <div
                       key={idx}
-                      style={{
-                        flex: 1,
-                        height: `${barHeight}px`,
-                        background:
+                      className="interview-room-s63" style={{ height: `${barHeight}px`, background:
                           conversationPhase === 'candidate_turn'
                             ? audioLevel > 15
                               ? 'linear-gradient(180deg, #34d399, #059669)'
                               : 'rgba(16, 185, 129, 0.35)'
                             : conversationPhase === 'ai_asking'
                             ? 'linear-gradient(180deg, #818cf8, #4f46e5)'
-                            : 'rgba(255, 255, 255, 0.1)',
-                        borderRadius: '3px',
-                        transition: 'height 0.08s ease',
-                      }}
+                            : 'rgba(255, 255, 255, 0.1)' }}
                     />
                   );
                 })}
@@ -1211,17 +999,7 @@ const InterviewRoom = ({
 
               {/* Confidentiality / No-Text Confirmation Banner */}
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.45rem',
-                  padding: '0.4rem 0.9rem',
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  border: '1px solid rgba(255, 255, 255, 0.07)',
-                  borderRadius: 'var(--radius-full)',
-                  fontSize: '0.74rem',
-                  color: 'var(--text-secondary)',
-                }}
+                className="interview-room-s64" 
               >
                 <ShieldCheck size={13} color="#10b981" />
                 <span>
@@ -1233,19 +1011,13 @@ const InterviewRoom = ({
             {/* Optional Text Response Input for Unlimited / Mic-Optional Accounts */}
             {isMicOptional && (
               <div
-                style={{
-                  marginTop: '1rem',
-                  padding: '0.85rem 1rem',
-                  borderRadius: 'var(--radius-md)',
-                  background: 'rgba(56, 189, 248, 0.05)',
-                  border: '1px solid rgba(56, 189, 248, 0.25)',
-                }}
+                className="interview-room-s65" 
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.45rem', flexWrap: 'wrap', gap: '0.3rem' }}>
-                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#38bdf8' }}>
+                <div className="interview-room-s66" >
+                  <span className="interview-room-s67" >
                     Type Response (Microphone is Optional for this account)
                   </span>
-                  <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+                  <span className="interview-room-s68" >
                     Speak into mic or type your technical answer below
                   </span>
                 </div>
@@ -1258,54 +1030,22 @@ const InterviewRoom = ({
                   disabled={conversationPhase === 'ai_asking' || isSubmitting}
                   placeholder="Type your technical response here if your microphone is muted or unavailable..."
                   rows={3}
-                  style={{
-                    width: '100%',
-                    padding: '0.65rem 0.85rem',
-                    borderRadius: '8px',
-                    background: 'rgba(15, 23, 42, 0.85)',
-                    border: '1px solid rgba(255, 255, 255, 0.12)',
-                    color: '#fff',
-                    fontSize: '0.88rem',
-                    lineHeight: 1.5,
-                    resize: 'vertical',
-                    boxSizing: 'border-box',
-                  }}
+                  className="interview-room-s69" 
                 />
               </div>
             )}
 
             {/* Candidate Voice Controls Deck */}
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                flexWrap: 'wrap',
-                gap: '0.75rem',
-                marginTop: '1.25rem',
-                paddingTop: '1rem',
-                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-              }}
+              className="interview-room-s70" 
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div className="interview-room-s11" >
                 {/* Pause / Resume Mic Toggle */}
                 {conversationPhase === 'candidate_turn' ? (
                   <button
                     type="button"
                     onClick={pauseCandidateTurn}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.4rem',
-                      padding: '0.5rem 0.9rem',
-                      borderRadius: 'var(--radius-md)',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid var(--border-subtle)',
-                      color: '#e5e7eb',
-                      fontSize: '0.8rem',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                    }}
+                    className="interview-room-s71" 
                   >
                     <Pause size={14} />
                     <span>Pause Mic</span>
@@ -1314,19 +1054,7 @@ const InterviewRoom = ({
                   <button
                     type="button"
                     onClick={resumeCandidateTurn}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.4rem',
-                      padding: '0.5rem 0.9rem',
-                      borderRadius: 'var(--radius-md)',
-                      background: 'rgba(16, 185, 129, 0.15)',
-                      border: '1px solid rgba(16, 185, 129, 0.4)',
-                      color: '#6ee7b7',
-                      fontSize: '0.8rem',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                    }}
+                    className="interview-room-s72" 
                   >
                     <Play size={14} />
                     <span>Resume Mic</span>
@@ -1339,18 +1067,7 @@ const InterviewRoom = ({
                     type="button"
                     onClick={handleRespeak}
                     title="Clear current recording and speak fresh from the start"
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.4rem',
-                      padding: '0.5rem 0.9rem',
-                      borderRadius: 'var(--radius-md)',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid var(--border-subtle)',
-                      color: 'var(--text-secondary)',
-                      fontSize: '0.8rem',
-                      cursor: 'pointer',
-                    }}
+                    className="interview-room-s73" 
                   >
                     <RotateCcw size={13} />
                     <span>Re-speak Answer</span>
@@ -1363,24 +1080,14 @@ const InterviewRoom = ({
                 type="button"
                 onClick={handleSubmitAnswer}
                 disabled={isSubmitting || conversationPhase === 'ai_asking'}
-                className="btn btn-primary"
-                style={{
-                  background:
+                className="btn btn-primary interview-room-s74"
+                style={{ background:
                     conversationPhase === 'ai_asking'
                       ? 'rgba(255, 255, 255, 0.08)'
-                      : 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                  boxShadow:
+                      : 'linear-gradient(135deg, #10b981 0%, #059669 100%)', boxShadow:
                     conversationPhase === 'ai_asking'
                       ? 'none'
-                      : '0 4px 14px rgba(16, 185, 129, 0.4)',
-                  padding: '0.7rem 1.5rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  fontWeight: 700,
-                  fontSize: '0.9rem',
-                  cursor: conversationPhase === 'ai_asking' ? 'not-allowed' : 'pointer',
-                }}
+                      : '0 4px 14px rgba(16, 185, 129, 0.4)', cursor: conversationPhase === 'ai_asking' ? 'not-allowed' : 'pointer' }}
               >
                 {isSubmitting ? (
                   <>
@@ -1401,75 +1108,41 @@ const InterviewRoom = ({
         </div>
 
         {/* Right Column: Live Candidate Camera & Proctor Telemetry */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <Card elevated style={{ padding: '0.85rem' }}>
+        <div className="interview-room-s75" >
+          <Card elevated className="interview-room-s76" >
             <div
-              style={{
-                width: '100%',
-                aspectRatio: '4/3',
-                background: '#070b14',
-                borderRadius: 'var(--radius-md)',
-                overflow: 'hidden',
-                position: 'relative',
-                border: mobileDetected || multipleFacesDetected
+              className="interview-room-s77" style={{ border: mobileDetected || multipleFacesDetected
                   ? '2px solid #ef4444'
                   : secondPersonSoundDetected
                   ? '2px solid #f59e0b'
-                  : '1px solid var(--border-subtle)',
-                transition: 'border 0.25s ease',
-              }}
+                  : '1px solid var(--border-subtle)' }}
             >
               <video
                 ref={videoRef}
                 autoPlay
                 playsInline
                 muted
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  transform: 'scaleX(-1)',
-                }}
+                className="interview-room-s78" 
               />
 
               {/* Dynamic Live Proctoring Overlay Status */}
               <div
-                style={{
-                  position: 'absolute',
-                  top: '8px',
-                  left: '8px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  padding: '0.2rem 0.55rem',
-                  background: 'rgba(0, 0, 0, 0.85)',
-                  borderRadius: 'var(--radius-full)',
-                  fontSize: '0.7rem',
-                  fontWeight: 800,
-                  color: mobileDetected || multipleFacesDetected
+                className="interview-room-s79" style={{ color: mobileDetected || multipleFacesDetected
                     ? '#fca5a5'
                     : secondPersonSoundDetected
                     ? '#fcd34d'
-                    : '#6ee7b7',
-                  border: mobileDetected || multipleFacesDetected
+                    : '#6ee7b7', border: mobileDetected || multipleFacesDetected
                     ? '1px solid #ef4444'
                     : secondPersonSoundDetected
                     ? '1px solid #f59e0b'
-                    : '1px solid rgba(16, 185, 129, 0.4)',
-                }}
+                    : '1px solid rgba(16, 185, 129, 0.4)' }}
               >
                 <span
-                  style={{
-                    width: '7px',
-                    height: '7px',
-                    borderRadius: '50%',
-                    background: mobileDetected || multipleFacesDetected
+                  className="interview-room-s80" style={{ background: mobileDetected || multipleFacesDetected
                       ? '#ef4444'
                       : secondPersonSoundDetected
                       ? '#f59e0b'
-                      : '#10b981',
-                    animation: (mobileDetected || multipleFacesDetected || secondPersonSoundDetected) ? 'pulse 0.8s infinite' : 'none',
-                  }}
+                      : '#10b981', animation: (mobileDetected || multipleFacesDetected || secondPersonSoundDetected) ? 'pulse 0.8s infinite' : 'none' }}
                 />
                 <span>
                   {mobileDetected
@@ -1486,19 +1159,12 @@ const InterviewRoom = ({
             </div>
 
             {/* Real-Time AI Proctor Telemetry Monitors (Mobile, Faces, Sound) */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.4rem', marginTop: '0.75rem' }}>
+            <div className="interview-room-s81" >
               {/* 1. Mobile Detection Monitor */}
               <div
-                style={{
-                  padding: '0.45rem 0.3rem',
-                  borderRadius: 'var(--radius-sm)',
-                  background: mobileDetected ? 'rgba(239, 68, 68, 0.25)' : 'rgba(16, 185, 129, 0.12)',
-                  border: `1px solid ${mobileDetected ? '#ef4444' : 'rgba(16, 185, 129, 0.3)'}`,
-                  textAlign: 'center',
-                  transition: 'all 0.2s ease',
-                }}
+                className="interview-room-s82" style={{ background: mobileDetected ? 'rgba(239, 68, 68, 0.25)' : 'rgba(16, 185, 129, 0.12)', border: `1px solid ${mobileDetected ? '#ef4444' : 'rgba(16, 185, 129, 0.3)'}` }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.2rem', fontSize: '0.68rem', fontWeight: 800, color: mobileDetected ? '#fca5a5' : '#6ee7b7' }}>
+                <div className="interview-room-s83" style={{ color: mobileDetected ? '#fca5a5' : '#6ee7b7' }}>
                   <Smartphone size={12} />
                   <span>{mobileDetected ? 'Phone!' : 'Phone: OK'}</span>
                 </div>
@@ -1506,20 +1172,13 @@ const InterviewRoom = ({
 
               {/* 2. Multi-Faces Monitor */}
               <div
-                style={{
-                  padding: '0.45rem 0.3rem',
-                  borderRadius: 'var(--radius-sm)',
-                  background: multipleFacesDetected
+                className="interview-room-s82" style={{ background: multipleFacesDetected
                     ? 'rgba(239, 68, 68, 0.25)'
                     : noFaceDetected
                     ? 'rgba(245, 158, 11, 0.2)'
-                    : 'rgba(16, 185, 129, 0.12)',
-                  border: `1px solid ${multipleFacesDetected ? '#ef4444' : noFaceDetected ? '#f59e0b' : 'rgba(16, 185, 129, 0.3)'}`,
-                  textAlign: 'center',
-                  transition: 'all 0.2s ease',
-                }}
+                    : 'rgba(16, 185, 129, 0.12)', border: `1px solid ${multipleFacesDetected ? '#ef4444' : noFaceDetected ? '#f59e0b' : 'rgba(16, 185, 129, 0.3)'}` }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.2rem', fontSize: '0.68rem', fontWeight: 800, color: multipleFacesDetected ? '#fca5a5' : noFaceDetected ? '#fcd34d' : '#6ee7b7' }}>
+                <div className="interview-room-s83" style={{ color: multipleFacesDetected ? '#fca5a5' : noFaceDetected ? '#fcd34d' : '#6ee7b7' }}>
                   <Users size={12} />
                   <span>{multipleFacesDetected ? 'Multi-Faces!' : noFaceDetected ? 'No Face' : '1 Face: OK'}</span>
                 </div>
@@ -1527,16 +1186,9 @@ const InterviewRoom = ({
 
               {/* 3. Second Person Sound Monitor */}
               <div
-                style={{
-                  padding: '0.45rem 0.3rem',
-                  borderRadius: 'var(--radius-sm)',
-                  background: secondPersonSoundDetected ? 'rgba(245, 158, 11, 0.25)' : 'rgba(16, 185, 129, 0.12)',
-                  border: `1px solid ${secondPersonSoundDetected ? '#f59e0b' : 'rgba(16, 185, 129, 0.3)'}`,
-                  textAlign: 'center',
-                  transition: 'all 0.2s ease',
-                }}
+                className="interview-room-s82" style={{ background: secondPersonSoundDetected ? 'rgba(245, 158, 11, 0.25)' : 'rgba(16, 185, 129, 0.12)', border: `1px solid ${secondPersonSoundDetected ? '#f59e0b' : 'rgba(16, 185, 129, 0.3)'}` }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.2rem', fontSize: '0.68rem', fontWeight: 800, color: secondPersonSoundDetected ? '#fcd34d' : '#6ee7b7' }}>
+                <div className="interview-room-s83" style={{ color: secondPersonSoundDetected ? '#fcd34d' : '#6ee7b7' }}>
                   <Volume2 size={12} />
                   <span>{secondPersonSoundDetected ? '2nd Voice!' : 'Sound: OK'}</span>
                 </div>
@@ -1544,34 +1196,28 @@ const InterviewRoom = ({
             </div>
 
             {/* Audio Voice Input Meter */}
-            <div style={{ marginTop: '0.75rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', marginBottom: '0.3rem' }}>
-                <span style={{ color: 'var(--text-muted)' }}>Mic Volume</span>
-                <span style={{ color: audioLevel > 15 ? '#10b981' : 'var(--text-muted)', fontWeight: 600 }}>
+            <div className="interview-room-s84" >
+              <div className="interview-room-s85" >
+                <span className="interview-room-s86" >Mic Volume</span>
+                <span className="interview-room-s87" style={{ color: audioLevel > 15 ? '#10b981' : 'var(--text-muted)' }}>
                   {audioLevel > 15 ? 'Active Speech' : 'Silent'}
                 </span>
               </div>
-              <div style={{ height: '6px', width: '100%', background: 'rgba(255, 255, 255, 0.08)', borderRadius: '999px', overflow: 'hidden' }}>
+              <div className="interview-room-s88" >
                 <div
-                  style={{
-                    height: '100%',
-                    width: `${audioLevel}%`,
-                    background: audioLevel > 15 ? '#10b981' : 'rgba(255, 255, 255, 0.2)',
-                    borderRadius: '999px',
-                    transition: 'width 0.08s ease',
-                  }}
+                  className="interview-room-s89" style={{ width: `${audioLevel}%`, background: audioLevel > 15 ? '#10b981' : 'rgba(255, 255, 255, 0.2)' }}
                 />
               </div>
             </div>
           </Card>
 
           {/* Voice & Proctoring Rules Card */}
-          <Card style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '1rem' }}>
-            <h4 style={{ fontSize: '0.85rem', fontWeight: 700, color: '#fff', margin: '0 0 0.5rem 0', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <Card className="interview-room-s90" >
+            <h4 className="interview-room-s91" >
               <ShieldCheck size={15} color="#10b981" />
               <span>AI Proctoring Rules</span>
             </h4>
-            <ul style={{ paddingLeft: '1.1rem', margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className="interview-room-s92" >
               <li><strong>Mobile Detection:</strong> Keep cell phones outside camera view.</li>
               <li><strong>Multi-Faces:</strong> Only the candidate is allowed in the room.</li>
               <li><strong>Audio Isolation:</strong> External / secondary voices are flagged.</li>
@@ -1584,60 +1230,31 @@ const InterviewRoom = ({
       {/* Live Gemini Question Evaluation Modal */}
       {showEvaluationModal && lastEvaluation && (
         <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(0, 0, 0, 0.78)',
-            backdropFilter: 'blur(8px)',
-            zIndex: 100,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '1rem',
-          }}
+          className="interview-room-s93" 
         >
           <div
-            style={{
-              width: '100%',
-              maxWidth: '560px',
-              background: '#0f172a',
-              borderRadius: 'var(--radius-xl)',
-              border: '1px solid var(--border-accent)',
-              padding: '2rem',
-              boxShadow: 'var(--shadow-lg)',
-              textAlign: 'center',
-            }}
+            className="interview-room-s94" 
           >
             <div
-              style={{
-                width: '64px',
-                height: '64px',
-                borderRadius: '50%',
-                background: 'rgba(16, 185, 129, 0.15)',
-                color: '#10b981',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto 1rem auto',
-              }}
+              className="interview-room-s95" 
             >
               <Award size={32} />
             </div>
 
-            <Badge variant="success" style={{ marginBottom: '0.5rem' }}>
+            <Badge variant="success" className="interview-room-s96" >
               {lastEvaluation.verdict || 'Voice Answer Evaluated'}
             </Badge>
 
-            <h3 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 0.5rem 0', color: '#fff' }}>
+            <h3 className="interview-room-s97" >
               Score: {lastEvaluation.score}%
             </h3>
 
-            <p style={{ fontSize: '0.9rem', color: '#e2e8f0', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            <p className="interview-room-s98" >
               {lastEvaluation.feedback}
             </p>
 
             {lastEvaluation.is_interview_complete ? (
-              <div style={{ color: '#6ee7b7', fontWeight: 700, fontSize: '0.95rem' }}>
+              <div className="interview-room-s99" >
                 🎉 Final Question Completed! Compiling Your Executive Scorecard...
               </div>
             ) : (

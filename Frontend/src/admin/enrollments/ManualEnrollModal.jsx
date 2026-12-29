@@ -2,6 +2,7 @@ import React from 'react';
 import Modal from '../../components/common/Modal';
 import Input from '../../components/common/Input';
 import Button from '../../components/common/Button';
+import './ManualEnrollModal.css';
 
 const ManualEnrollModal = ({
   isOpen,
@@ -19,23 +20,15 @@ const ManualEnrollModal = ({
       title="Manual Candidate Course Enrollment"
     >
       <form onSubmit={handleManualEnrollSubmit}>
-        <div style={{ marginBottom: '1rem' }}>
-          <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.35rem' }}>
+        <div className="manual-enroll-modal-s1" >
+          <label className="manual-enroll-modal-s2" >
             Select Course *
           </label>
           <select
             value={enrollFormData.course_id}
             onChange={(e) => setEnrollFormData({ ...enrollFormData, course_id: e.target.value })}
             required
-            style={{
-              width: '100%',
-              padding: '0.65rem 0.85rem',
-              background: 'var(--bg-surface-elevated)',
-              border: '1px solid var(--border-medium)',
-              borderRadius: 'var(--radius-md)',
-              color: '#fff',
-              fontSize: '0.9rem',
-            }}
+            className="manual-enroll-modal-s3" 
           >
             {courses.map((c) => (
               <option key={c.id} value={c.id}>
@@ -64,7 +57,7 @@ const ManualEnrollModal = ({
           required
         />
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
+        <div className="manual-enroll-modal-s4" >
           <Input
             id="college"
             label="College / University"
@@ -82,7 +75,7 @@ const ManualEnrollModal = ({
           />
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
+        <div className="manual-enroll-modal-s4" >
           <Input
             id="ats_score"
             type="number"
@@ -93,22 +86,14 @@ const ManualEnrollModal = ({
             max="100"
           />
 
-          <div style={{ marginBottom: '1rem' }}>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.35rem' }}>
+          <div className="manual-enroll-modal-s1" >
+            <label className="manual-enroll-modal-s2" >
               Shortlist Status *
             </label>
             <select
               value={enrollFormData.application_status}
               onChange={(e) => setEnrollFormData({ ...enrollFormData, application_status: e.target.value })}
-              style={{
-                width: '100%',
-                padding: '0.65rem 0.85rem',
-                background: 'var(--bg-surface-elevated)',
-                border: '1px solid var(--border-medium)',
-                borderRadius: 'var(--radius-md)',
-                color: '#fff',
-                fontSize: '0.9rem',
-              }}
+              className="manual-enroll-modal-s3" 
             >
               <option value="shortlisted">Shortlisted (Qualified)</option>
               <option value="rejected">Not Shortlisted (Rejected)</option>
@@ -117,7 +102,7 @@ const ManualEnrollModal = ({
           </div>
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1.5rem' }}>
+        <div className="manual-enroll-modal-s5" >
           <Button type="button" variant="secondary" onClick={onClose}>
             Cancel
           </Button>

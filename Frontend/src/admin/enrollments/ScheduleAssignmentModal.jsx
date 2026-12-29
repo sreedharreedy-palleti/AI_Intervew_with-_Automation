@@ -2,6 +2,7 @@ import React from 'react';
 import Modal from '../../components/common/Modal';
 import Button from '../../components/common/Button';
 import { Send } from 'lucide-react';
+import './ScheduleAssignmentModal.css';
 
 const ScheduleAssignmentModal = ({
   isOpen,
@@ -28,62 +29,34 @@ const ScheduleAssignmentModal = ({
     >
       <form onSubmit={handleScheduleSubmit}>
         {/* Step Stepper Header */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '0.65rem 0.85rem',
-          background: 'rgba(56, 189, 248, 0.08)',
-          border: '1px solid rgba(56, 189, 248, 0.25)',
-          borderRadius: 'var(--radius-md)',
-          marginBottom: '1rem',
-          fontSize: '0.82rem',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#38bdf8', fontWeight: 700 }}>
-            <span style={{
-              width: '20px',
-              height: '20px',
-              borderRadius: '50%',
-              background: '#38bdf8',
-              color: '#0b0f19',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '0.75rem',
-              fontWeight: 800,
-            }}>2</span>
+        <div className="schedule-assignment-modal-s1" >
+          <div className="schedule-assignment-modal-s2" >
+            <span className="schedule-assignment-modal-s3" >2</span>
             <span>Step 2: Assignment Date, Time & Gmail Invitation</span>
           </div>
-          <div style={{ color: '#10b981', fontSize: '0.75rem', fontWeight: 600 }}>
+          <div className="schedule-assignment-modal-s4" >
             ✓ Step 1 Verified
           </div>
         </div>
         {/* Target summary banner */}
         <div
-          style={{
-            padding: '0.85rem 1rem',
-            borderRadius: 'var(--radius-md)',
-            background: 'rgba(56, 189, 248, 0.1)',
-            border: '1px solid rgba(56, 189, 248, 0.25)',
-            marginBottom: '1.25rem',
-            fontSize: '0.85rem',
-          }}
+          className="schedule-assignment-modal-s5" 
         >
           {scheduleTarget ? (
             <div>
-              <div style={{ fontWeight: 700, color: '#f0f9ff' }}>
+              <div className="schedule-assignment-modal-s6" >
                 Candidate: {scheduleTarget.name} ({scheduleTarget.email})
               </div>
-              <div style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', marginTop: '2px' }}>
-                Course Track: <strong style={{ color: '#fff' }}>{scheduleTarget.course_title}</strong>
+              <div className="schedule-assignment-modal-s7" >
+                Course Track: <strong className="schedule-assignment-modal-s8" >{scheduleTarget.course_title}</strong>
               </div>
             </div>
           ) : (
             <div>
-              <div style={{ fontWeight: 700, color: '#f0f9ff' }}>
+              <div className="schedule-assignment-modal-s6" >
                 Broadcast to Shortlisted Candidates
               </div>
-              <div style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', marginTop: '2px' }}>
+              <div className="schedule-assignment-modal-s7" >
                 The assignment link, scheduled date & time, and policy rules will be emailed via Gmail to all shortlisted candidates.
               </div>
             </div>
@@ -92,23 +65,15 @@ const ScheduleAssignmentModal = ({
 
         {/* Course select if batch */}
         {!scheduleTarget && (
-          <div style={{ marginBottom: '1.25rem' }}>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
+          <div className="schedule-assignment-modal-s9" >
+            <label className="schedule-assignment-modal-s10" >
               Select Course Cohort *
             </label>
             <select
               value={scheduleTargetCourseId}
               onChange={(e) => setScheduleTargetCourseId(e.target.value)}
               required
-              style={{
-                width: '100%',
-                padding: '0.65rem 0.85rem',
-                background: 'var(--bg-surface-elevated)',
-                border: '1px solid var(--border-medium)',
-                borderRadius: 'var(--radius-md)',
-                color: '#fff',
-                fontSize: '0.9rem',
-              }}
+              className="schedule-assignment-modal-s11" 
             >
               {courses.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -120,9 +85,9 @@ const ScheduleAssignmentModal = ({
         )}
 
         {/* Date and Time + Duration */}
-        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
+        <div className="schedule-assignment-modal-s12" >
           <div>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
+            <label className="schedule-assignment-modal-s10" >
               Assignment Date & Time *
             </label>
             <input
@@ -132,21 +97,12 @@ const ScheduleAssignmentModal = ({
               onChange={(e) =>
                 setScheduleFormData({ ...scheduleFormData, assignment_datetime: e.target.value })
               }
-              style={{
-                width: '100%',
-                padding: '0.65rem 0.85rem',
-                background: 'var(--bg-surface-elevated)',
-                border: '1px solid var(--border-medium)',
-                borderRadius: 'var(--radius-md)',
-                color: '#fff',
-                fontSize: '0.9rem',
-                colorScheme: 'dark',
-              }}
+              className="schedule-assignment-modal-s13" 
             />
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
+            <label className="schedule-assignment-modal-s10" >
               Duration (Minutes)
             </label>
             <input
@@ -174,22 +130,14 @@ const ScheduleAssignmentModal = ({
                   setScheduleFormData({ ...scheduleFormData, duration_minutes: 60 });
                 }
               }}
-              style={{
-                width: '100%',
-                padding: '0.65rem 0.85rem',
-                background: 'var(--bg-surface-elevated)',
-                border: '1px solid var(--border-medium)',
-                borderRadius: 'var(--radius-md)',
-                color: '#fff',
-                fontSize: '0.9rem',
-              }}
+              className="schedule-assignment-modal-s11" 
             />
           </div>
         </div>
 
         {/* Assignment Policy & Guidelines */}
-        <div style={{ marginBottom: '1.25rem' }}>
-          <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
+        <div className="schedule-assignment-modal-s9" >
+          <label className="schedule-assignment-modal-s10" >
             Assignment Policy & Proctoring Guidelines *
           </label>
           <textarea
@@ -199,35 +147,16 @@ const ScheduleAssignmentModal = ({
             onChange={(e) =>
               setScheduleFormData({ ...scheduleFormData, assignment_policy: e.target.value })
             }
-            style={{
-              width: '100%',
-              padding: '0.65rem 0.85rem',
-              background: 'var(--bg-surface-elevated)',
-              border: '1px solid var(--border-medium)',
-              borderRadius: 'var(--radius-md)',
-              color: '#fff',
-              fontSize: '0.85rem',
-              lineHeight: 1.5,
-              resize: 'vertical',
-            }}
+            className="schedule-assignment-modal-s14" 
           />
-          <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}>
+          <p className="schedule-assignment-modal-s15" >
             Included in the email and candidate portal before launching the assessment simulation.
           </p>
         </div>
 
         {/* Gmail Notification Checkbox */}
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: '0.75rem',
-            padding: '0.85rem 1rem',
-            borderRadius: 'var(--radius-md)',
-            background: 'rgba(16, 185, 129, 0.08)',
-            border: '1px solid rgba(16, 185, 129, 0.25)',
-            marginBottom: '1.5rem',
-          }}
+          className="schedule-assignment-modal-s16" 
         >
           <input
             type="checkbox"
@@ -236,18 +165,18 @@ const ScheduleAssignmentModal = ({
             onChange={(e) =>
               setScheduleFormData({ ...scheduleFormData, send_email: e.target.checked })
             }
-            style={{ marginTop: '0.2rem', accentColor: '#10b981', cursor: 'pointer' }}
+            className="schedule-assignment-modal-s17" 
           />
-          <label htmlFor="sendGmailCheck" style={{ fontSize: '0.82rem', color: '#e5e7eb', cursor: 'pointer' }}>
-            <strong style={{ color: '#34d399' }}>Dispatch Gmail Notification Automatically</strong>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.75rem', marginTop: '2px' }}>
+          <label htmlFor="sendGmailCheck" className="schedule-assignment-modal-s18" >
+            <strong className="schedule-assignment-modal-s19" >Dispatch Gmail Notification Automatically</strong>
+            <p className="schedule-assignment-modal-s20" >
               Sends an official email to the candidate(s) with scheduled date & time, policy rules, and test simulation link.
             </p>
           </label>
         </div>
 
         {/* Actions */}
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+        <div className="schedule-assignment-modal-s21" >
           <Button type="button" variant="secondary" onClick={onClose}>
             Cancel
           </Button>

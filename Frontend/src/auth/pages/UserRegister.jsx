@@ -7,6 +7,7 @@ import AuthLayout from '../../components/layout/AuthLayout';
 import Input from '../../components/common/Input';
 import Button from '../../components/common/Button';
 import { Mail, KeyRound, User, Lock, ArrowRight, CheckCircle2, RotateCw } from 'lucide-react';
+import './UserRegister.css';
 
 const UserRegister = () => {
   // Step 1: Email, Step 2: OTP, Step 3: Name & Password
@@ -142,39 +143,19 @@ const UserRegister = () => {
     >
       {/* Progress Dots */}
       <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '0.6rem',
-          marginBottom: '1.75rem',
-        }}
+        className="user-register-s1" 
       >
         {[1, 2, 3].map((s) => (
           <div
             key={s}
-            style={{
-              width: s === step ? '28px' : '10px',
-              height: '8px',
-              borderRadius: 'var(--radius-full)',
-              background: s <= step ? 'var(--primary)' : 'var(--border-subtle)',
-              transition: 'all 0.3s ease',
-            }}
+            className="user-register-s2" style={{ width: s === step ? '28px' : '10px', background: s <= step ? 'var(--primary)' : 'var(--border-subtle)' }}
           />
         ))}
       </div>
 
       {error && (
         <div
-          style={{
-            padding: '0.75rem 1rem',
-            borderRadius: 'var(--radius-md)',
-            background: 'rgba(244, 63, 94, 0.12)',
-            border: '1px solid rgba(244, 63, 94, 0.3)',
-            color: '#fda4af',
-            fontSize: '0.85rem',
-            marginBottom: '1.25rem',
-          }}
+          className="user-register-s3" 
         >
           {error}
         </div>
@@ -215,20 +196,12 @@ const UserRegister = () => {
       {step === 2 && (
         <form onSubmit={handleVerifyOtp}>
           <div
-            style={{
-              padding: '0.75rem',
-              borderRadius: 'var(--radius-md)',
-              background: 'rgba(99, 102, 241, 0.08)',
-              border: '1px solid var(--border-accent)',
-              marginBottom: '1.25rem',
-              fontSize: '0.85rem',
-              color: '#a5b4fc',
-            }}
+            className="user-register-s4" 
           >
             <div>Verification code sent to <strong>{email}</strong></div>
             {otp && (
-              <div style={{ marginTop: '6px', color: '#34d399', fontWeight: 600 }}>
-                🔑 Verification Code: <span style={{ letterSpacing: '4px', fontSize: '1.05rem', color: '#6ee7b7' }}>{otp}</span>
+              <div className="user-register-s5" >
+                🔑 Verification Code: <span className="user-register-s6" >{otp}</span>
               </div>
             )}
           </div>
@@ -249,7 +222,7 @@ const UserRegister = () => {
             helperText="Check your inbox or spam folder."
           />
 
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div className="user-register-s7" >
             <Button
               type="button"
               variant="secondary"
@@ -265,18 +238,14 @@ const UserRegister = () => {
               isLoading={isResending}
               disabled={resendCountdown > 0}
               icon={<RotateCw size={15} />}
-              style={{
-                borderColor: 'rgba(99, 102, 241, 0.4)',
-                color: '#c7d2fe',
-                fontWeight: 600,
-              }}
+              className="user-register-s8" 
             >
               {resendCountdown > 0 ? `Send OTP (${resendCountdown}s)` : 'Send OTP'}
             </Button>
             <Button
               type="submit"
               variant="primary"
-              style={{ flex: 1 }}
+              className="user-register-s9" 
               isLoading={isLoading}
               icon={<CheckCircle2 size={18} />}
             >
@@ -284,21 +253,13 @@ const UserRegister = () => {
             </Button>
           </div>
 
-          <div style={{ textAlign: 'center', marginTop: '1rem', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+          <div className="user-register-s10" >
             Didn't receive code?{' '}
             <button
               type="button"
               onClick={handleResendOtp}
               disabled={isResending || resendCountdown > 0}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: resendCountdown > 0 ? 'var(--text-muted)' : 'var(--primary)',
-                fontWeight: 600,
-                cursor: resendCountdown > 0 ? 'not-allowed' : 'pointer',
-                textDecoration: 'underline',
-                padding: 0,
-              }}
+              className="user-register-s11" style={{ color: resendCountdown > 0 ? 'var(--text-muted)' : 'var(--primary)', cursor: resendCountdown > 0 ? 'not-allowed' : 'pointer' }}
             >
               {isResending ? 'Sending...' : resendCountdown > 0 ? `Resend in ${resendCountdown}s` : 'Send OTP again'}
             </button>
@@ -310,18 +271,7 @@ const UserRegister = () => {
       {step === 3 && (
         <form onSubmit={handleCompleteRegistration}>
           <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.65rem 0.85rem',
-              borderRadius: 'var(--radius-md)',
-              background: 'rgba(16, 185, 129, 0.1)',
-              border: '1px solid rgba(16, 185, 129, 0.3)',
-              marginBottom: '1.25rem',
-              fontSize: '0.85rem',
-              color: '#6ee7b7',
-            }}
+            className="user-register-s12" 
           >
             <CheckCircle2 size={16} />
             <span>Email <strong>{email}</strong> verified successfully!</span>

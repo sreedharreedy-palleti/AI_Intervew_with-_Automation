@@ -1,4 +1,5 @@
 import React from 'react';
+import './Input.css';
 
 const Input = ({
   label,
@@ -20,24 +21,15 @@ const Input = ({
       {label && (
         <label htmlFor={id} className="form-label">
           <span>
-            {label} {required && <span style={{ color: 'var(--accent-rose)' }}>*</span>}
+            {label} {required && <span className="input-s1" >*</span>}
           </span>
         </label>
       )}
 
-      <div style={{ position: 'relative' }}>
+      <div className="input-s2" >
         {icon && (
           <div
-            style={{
-              position: 'absolute',
-              left: '0.9rem',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              color: 'var(--text-muted)',
-              display: 'flex',
-              alignItems: 'center',
-              pointerEvents: 'none',
-            }}
+            className="input-s3" 
           >
             {icon}
           </div>
@@ -62,7 +54,7 @@ const Input = ({
 
       {error && <div className="form-error">{error}</div>}
       {helperText && !error && (
-        <div style={{ color: 'var(--text-muted)', fontSize: '0.78rem', marginTop: '0.3rem' }}>
+        <div className="input-s4" >
           {helperText}
         </div>
       )}

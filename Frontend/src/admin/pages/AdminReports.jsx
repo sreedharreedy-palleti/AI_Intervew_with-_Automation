@@ -28,6 +28,7 @@ import Loader from '../../components/common/Loader';
 import Modal from '../../components/common/Modal';
 import { useToast } from '../../hooks/useToast';
 import { adminApi } from '../../api/adminApi';
+import './AdminReports.css';
 
 const AdminReports = () => {
   const [activeTab, setActiveTab] = useState('ASSIGNMENTS'); // 'ASSIGNMENTS' | 'INTERVIEWS'
@@ -299,95 +300,38 @@ const AdminReports = () => {
   }, [interviewReports]);
 
   return (
-    <div style={{ padding: '0.25rem', maxWidth: '100%', margin: '0 auto', color: '#fff' }}>
-      <style>{`
-        .filter-pill-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.45rem;
-          padding: 0.42rem 0.85rem;
-          border-radius: 9999px;
-          font-size: 0.82rem;
-          font-weight: 600;
-          cursor: pointer;
-          transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-          border: 1px solid transparent;
-          user-select: none;
-        }
-        .filter-pill-btn:hover {
-          transform: translateY(-1px);
-        }
-        .filter-pill-btn:active {
-          transform: translateY(0);
-        }
-        select.custom-filter-select {
-          color-scheme: dark !important;
-          background-color: #0f172a !important;
-          color: #f8fafc !important;
-        }
-        select.custom-filter-select option {
-          background-color: #0f172a !important;
-          color: #f8fafc !important;
-          padding: 8px 12px !important;
-        }
-        select.custom-filter-select option:checked,
-        select.custom-filter-select option:hover {
-          background-color: #1e293b !important;
-          color: #38bdf8 !important;
-        }
-      `}</style>
+    <div className="admin-reports-s1" >
+      
       {/* Page Header */}
       <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'flex-start',
-          marginBottom: '0.9rem',
-          flexWrap: 'wrap',
-          gap: '0.75rem',
-        }}
+        className="admin-reports-s2" 
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.35rem' }}>
+          <div className="admin-reports-s3" >
             <div
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: '8px',
-                background: 'rgba(56, 189, 248, 0.15)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#38bdf8',
-              }}
+              className="admin-reports-s4" 
             >
               <FileBarChart size={20} />
             </div>
-            <h1 style={{ fontSize: '1.5rem', fontWeight: 800, margin: 0, color: '#f8fafc' }}>
+            <h1 className="admin-reports-s5" >
               AI Evaluation & Performance Reports
             </h1>
           </div>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', margin: 0 }}>
+          <p className="admin-reports-s6" >
             Live assessment scoring, interview shortlist controls, and AI voice telemetry with Excel export.
           </p>
         </div>
 
         {/* Global Action Buttons */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div className="admin-reports-s7" >
           <button
             type="button"
             onClick={() => {
               fetchAssignmentReports();
               fetchInterviewReports();
             }}
-            className="btn btn-secondary btn-sm"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              color: '#38bdf8',
-              borderColor: 'rgba(56, 189, 248, 0.4)',
-            }}
+            className="btn btn-secondary btn-sm admin-reports-s8"
+           
             title="Refresh reports from MongoDB"
           >
             <RefreshCw size={14} className={assignmentsLoading || interviewsLoading ? 'animate-spin' : ''} />
@@ -398,47 +342,17 @@ const AdminReports = () => {
 
       {/* Main Tab Navigation */}
       <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          padding: '0.35rem',
-          background: 'rgba(15, 23, 42, 0.6)',
-          border: '1px solid var(--border-subtle)',
-          borderRadius: 'var(--radius-lg)',
-          marginBottom: '0.65rem',
-          flexWrap: 'wrap',
-        }}
+        className="admin-reports-s9" 
       >
         <button
           type="button"
           onClick={() => setActiveTab('ASSIGNMENTS')}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            padding: '0.65rem 1.25rem',
-            borderRadius: 'var(--radius-md)',
-            background: activeTab === 'ASSIGNMENTS' ? 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)' : 'transparent',
-            color: activeTab === 'ASSIGNMENTS' ? '#ffffff' : 'var(--text-secondary)',
-            fontWeight: 700,
-            fontSize: '0.9rem',
-            border: 'none',
-            cursor: 'pointer',
-            transition: 'all 0.2s ease',
-          }}
+          className="admin-reports-s10" style={{ background: activeTab === 'ASSIGNMENTS' ? 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)' : 'transparent', color: activeTab === 'ASSIGNMENTS' ? '#ffffff' : 'var(--text-secondary)' }}
         >
           <Code2 size={16} />
           <span>AI Assignment Reports</span>
           <span
-            style={{
-              padding: '0.15rem 0.5rem',
-              borderRadius: '9999px',
-              fontSize: '0.72rem',
-              fontWeight: 800,
-              background: activeTab === 'ASSIGNMENTS' ? 'rgba(255, 255, 255, 0.2)' : 'rgba(255, 255, 255, 0.08)',
-              color: '#fff',
-            }}
+            className="admin-reports-s11" style={{ background: activeTab === 'ASSIGNMENTS' ? 'rgba(255, 255, 255, 0.2)' : 'rgba(255, 255, 255, 0.08)' }}
           >
             {assignmentReports.length}
           </span>
@@ -447,32 +361,12 @@ const AdminReports = () => {
         <button
           type="button"
           onClick={() => setActiveTab('INTERVIEWS')}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            padding: '0.65rem 1.25rem',
-            borderRadius: 'var(--radius-md)',
-            background: activeTab === 'INTERVIEWS' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 'transparent',
-            color: activeTab === 'INTERVIEWS' ? '#ffffff' : 'var(--text-secondary)',
-            fontWeight: 700,
-            fontSize: '0.9rem',
-            border: 'none',
-            cursor: 'pointer',
-            transition: 'all 0.2s ease',
-          }}
+          className="admin-reports-s10" style={{ background: activeTab === 'INTERVIEWS' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 'transparent', color: activeTab === 'INTERVIEWS' ? '#ffffff' : 'var(--text-secondary)' }}
         >
           <Mic size={16} />
           <span>AI Interview Reports</span>
           <span
-            style={{
-              padding: '0.15rem 0.5rem',
-              borderRadius: '9999px',
-              fontSize: '0.72rem',
-              fontWeight: 800,
-              background: activeTab === 'INTERVIEWS' ? 'rgba(255, 255, 255, 0.2)' : 'rgba(255, 255, 255, 0.08)',
-              color: '#fff',
-            }}
+            className="admin-reports-s11" style={{ background: activeTab === 'INTERVIEWS' ? 'rgba(255, 255, 255, 0.2)' : 'rgba(255, 255, 255, 0.08)' }}
           >
             {interviewReports.length}
           </span>
@@ -486,114 +380,82 @@ const AdminReports = () => {
         <div>
           {/* Summary Metric Cards */}
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: '0.65rem',
-              marginBottom: '0.75rem',
-            }}
+            className="admin-reports-s12" 
           >
-            <Card style={{ padding: '0.85rem 1rem', background: '#0e1626' }}>
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>Total Assignments</div>
-              <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f8fafc', marginTop: '0.25rem' }}>
+            <Card className="admin-reports-s13" >
+              <div className="admin-reports-s14" >Total Assignments</div>
+              <div className="admin-reports-s15" >
                 {assignmentStats.total}
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>Monitored candidate exams</div>
+              <div className="admin-reports-s16" >Monitored candidate exams</div>
             </Card>
 
-            <Card style={{ padding: '1rem 1.25rem', background: '#0e1626' }}>
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>Qualified Candidates</div>
-              <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#10b981', marginTop: '0.25rem' }}>
+            <Card className="admin-reports-s17" >
+              <div className="admin-reports-s14" >Qualified Candidates</div>
+              <div className="admin-reports-s18" >
                 {assignmentStats.qualified}
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#10b981', marginTop: '0.25rem' }}>
+              <div className="admin-reports-s19" >
                 Score ≥ 50% benchmark
               </div>
             </Card>
 
-            <Card style={{ padding: '1rem 1.25rem', background: '#0e1626' }}>
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>Interview Shortlisted</div>
-              <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#38bdf8', marginTop: '0.25rem' }}>
+            <Card className="admin-reports-s17" >
+              <div className="admin-reports-s14" >Interview Shortlisted</div>
+              <div className="admin-reports-s20" >
                 {assignmentStats.shortlisted}
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#38bdf8', marginTop: '0.25rem' }}>Ready for Voice Interview</div>
+              <div className="admin-reports-s21" >Ready for Voice Interview</div>
             </Card>
 
-            <Card style={{ padding: '1rem 1.25rem', background: '#0e1626' }}>
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>Not Shortlisted</div>
-              <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f43f5e', marginTop: '0.25rem' }}>
+            <Card className="admin-reports-s17" >
+              <div className="admin-reports-s14" >Not Shortlisted</div>
+              <div className="admin-reports-s22" >
                 {assignmentStats.notShortlisted}
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#f43f5e', marginTop: '0.25rem' }}>Disqualified / score below 50%</div>
+              <div className="admin-reports-s23" >Disqualified / score below 50%</div>
             </Card>
           </div>
 
           {/* Search, Filter & Export Bar */}
           <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginBottom: '1rem',
-              gap: '1rem',
-              flexWrap: 'wrap',
-            }}
+            className="admin-reports-s24" 
           >
-            <div style={{ position: 'relative', flex: '1 1 360px', minWidth: '280px', maxWidth: '640px' }}>
+            <div className="admin-reports-s25" >
               <Search
                 size={16}
-                style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }}
+                className="admin-reports-s26" 
               />
               <input
                 type="text"
                 placeholder="Search candidate name, gmail, or course..."
                 value={assignmentSearch}
                 onChange={(e) => setAssignmentSearch(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '0.62rem 0.9rem 0.62rem 2.35rem',
-                  background: '#0f172a',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  borderRadius: '8px',
-                  color: '#ffffff',
-                  fontSize: '0.88rem',
-                  boxSizing: 'border-box',
-                }}
+                className="admin-reports-s27" 
               />
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <div className="admin-reports-s28" >
               {/* Dropdown Select with explicit high-contrast colors and dark color-scheme */}
               <select
                 value={assignmentFilter}
                 onChange={(e) => setAssignmentFilter(e.target.value)}
-                className="custom-filter-select"
-                style={{
-                  padding: '0.55rem 0.85rem',
-                  background: '#0f172a',
-                  color: '#f8fafc',
-                  colorScheme: 'dark',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
-                  borderRadius: '8px',
-                  fontSize: '0.84rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  outline: 'none',
-                }}
+                className="custom-filter-select admin-reports-s29"
+               
               >
-                <option style={{ background: '#0f172a', color: '#f8fafc' }} value="ALL">
+                <option className="admin-reports-s30"  value="ALL">
                   All Statuses ({assignmentReports.length})
                 </option>
-                <option style={{ background: '#0f172a', color: '#34d399', fontWeight: 600 }} value="QUALIFIED">
+                <option className="admin-reports-s31"  value="QUALIFIED">
                   ✓ Qualified Only (≥ 50%)
                 </option>
-                <option style={{ background: '#0f172a', color: '#fb7185', fontWeight: 600 }} value="DISQUALIFIED">
+                <option className="admin-reports-s32"  value="DISQUALIFIED">
                   ✗ Not Qualified (&lt; 50%)
                 </option>
-                <option style={{ background: '#0f172a', color: '#38bdf8', fontWeight: 600 }} value="SHORTLISTED">
+                <option className="admin-reports-s33"  value="SHORTLISTED">
                   ★ Interview Shortlisted
                 </option>
-                <option style={{ background: '#0f172a', color: '#fb923c', fontWeight: 600 }} value="NOT_SHORTLISTED">
+                <option className="admin-reports-s34"  value="NOT_SHORTLISTED">
                   ⊘ Not Shortlisted
                 </option>
               </select>
@@ -601,19 +463,8 @@ const AdminReports = () => {
               <button
                 type="button"
                 onClick={handleExportAssignmentsToExcel}
-                className="btn btn-secondary btn-sm"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.45rem',
-                  color: '#38bdf8',
-                  borderColor: 'rgba(56, 189, 248, 0.4)',
-                  background: 'rgba(56, 189, 248, 0.08)',
-                  padding: '0.55rem 1rem',
-                  borderRadius: '8px',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                }}
+                className="btn btn-secondary btn-sm admin-reports-s35"
+               
               >
                 <FileSpreadsheet size={15} color="#38bdf8" />
                 <span>Export Assignment Excel (.xlsx)</span>
@@ -622,39 +473,32 @@ const AdminReports = () => {
           </div>
 
           {/* Assignment Table */}
-          <Card style={{ overflow: 'hidden', padding: 0 }}>
+          <Card className="admin-reports-s36" >
             {assignmentsLoading ? (
-              <div style={{ padding: '3.5rem 1rem' }}>
+              <div className="admin-reports-s37" >
                 <Loader text="Loading AI assignment candidate reports..." />
               </div>
             ) : filteredAssignments.length === 0 ? (
-              <div style={{ padding: '3.5rem 1rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
-                <Code2 size={42} style={{ margin: '0 auto 1rem', opacity: 0.3, color: '#38bdf8' }} />
-                <h3 style={{ fontSize: '1.15rem', color: '#fff', marginBottom: '0.35rem' }}>No Assignment Reports Found</h3>
-                <p style={{ fontSize: '0.85rem', maxWidth: '440px', margin: '0 auto' }}>
+              <div className="admin-reports-s38" >
+                <Code2 size={42} className="admin-reports-s39"  />
+                <h3 className="admin-reports-s40" >No Assignment Reports Found</h3>
+                <p className="admin-reports-s41" >
                   No candidate submissions match your current search or filter criteria.
                 </p>
               </div>
             ) : (
-              <div style={{ overflowX: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.86rem' }}>
+              <div className="admin-reports-s42" >
+                <table className="admin-reports-s43" >
                   <thead>
                     <tr
-                      style={{
-                        borderBottom: '1px solid var(--border-subtle)',
-                        background: 'rgba(255, 255, 255, 0.02)',
-                        color: 'var(--text-muted)',
-                        fontSize: '0.78rem',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.05em',
-                      }}
+                      className="admin-reports-s44" 
                     >
-                      <th style={{ padding: '0.85rem 1rem' }}>Candidate</th>
-                      <th style={{ padding: '0.85rem 1rem' }}>Course Track</th>
-                      <th style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>Final Score</th>
-                      <th style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>Qualifies for Next Round</th>
-                      <th style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>Interview Status</th>
-                      <th style={{ padding: '0.85rem 1rem', textAlign: 'center', minWidth: '220px' }}>
+                      <th className="admin-reports-s45" >Candidate</th>
+                      <th className="admin-reports-s45" >Course Track</th>
+                      <th className="admin-reports-s46" >Final Score</th>
+                      <th className="admin-reports-s46" >Qualifies for Next Round</th>
+                      <th className="admin-reports-s46" >Interview Status</th>
+                      <th className="admin-reports-s47" >
                         Shortlist Actions
                       </th>
                     </tr>
@@ -668,86 +512,50 @@ const AdminReports = () => {
                       return (
                         <tr
                           key={actionKey}
-                          style={{
-                            borderBottom: '1px solid var(--border-subtle)',
-                            transition: 'background 0.15s ease',
-                          }}
+                          className="admin-reports-s48" 
                         >
                           {/* Candidate Username & Gmail */}
-                          <td style={{ padding: '0.85rem 1rem' }}>
-                            <div style={{ fontWeight: 700, color: '#f8fafc' }}>{report.candidate_name}</div>
-                            <div style={{ color: '#38bdf8', fontSize: '0.78rem', marginTop: '2px' }}>
+                          <td className="admin-reports-s45" >
+                            <div className="admin-reports-s49" >{report.candidate_name}</div>
+                            <div className="admin-reports-s50" >
                               {report.candidate_email}
                             </div>
                             {report.unique_code && (
-                              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                              <div className="admin-reports-s51" >
                                 Passcode: <code>{report.unique_code}</code>
                               </div>
                             )}
                           </td>
 
                           {/* Course Track */}
-                          <td style={{ padding: '0.85rem 1rem', color: '#cbd5e1' }}>
-                            <div style={{ fontWeight: 600 }}>{report.course_title}</div>
-                            <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '2px' }}>
-                              Status: <span style={{ textTransform: 'capitalize' }}>{report.status}</span>
+                          <td className="admin-reports-s52" >
+                            <div className="admin-reports-s53" >{report.course_title}</div>
+                            <div className="admin-reports-s54" >
+                              Status: <span className="admin-reports-s55" >{report.status}</span>
                             </div>
                           </td>
 
                           {/* Final Score */}
-                          <td style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>
+                          <td className="admin-reports-s46" >
                             <div
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '0.35rem',
-                                padding: '0.25rem 0.65rem',
-                                borderRadius: '9999px',
-                                fontSize: '0.85rem',
-                                fontWeight: 800,
-                                background: isPassed ? 'rgba(16, 185, 129, 0.12)' : 'rgba(244, 63, 94, 0.12)',
-                                color: isPassed ? '#10b981' : '#f43f5e',
-                                border: isPassed ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(244, 63, 94, 0.3)',
-                              }}
+                              className="admin-reports-s56" style={{ background: isPassed ? 'rgba(16, 185, 129, 0.12)' : 'rgba(244, 63, 94, 0.12)', color: isPassed ? '#10b981' : '#f43f5e', border: isPassed ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(244, 63, 94, 0.3)' }}
                             >
                               <span>{report.final_score}%</span>
                             </div>
                           </td>
 
                           {/* Qualifies for Next Round */}
-                          <td style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>
+                          <td className="admin-reports-s46" >
                             {isPassed ? (
                               <span
-                                style={{
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '0.35rem',
-                                  padding: '0.3rem 0.75rem',
-                                  borderRadius: '9999px',
-                                  fontSize: '0.78rem',
-                                  fontWeight: 700,
-                                  background: 'rgba(16, 185, 129, 0.15)',
-                                  color: '#34d399',
-                                  border: '1px solid rgba(16, 185, 129, 0.4)',
-                                }}
+                                className="admin-reports-s57" 
                               >
                                 <CheckCircle size={13} color="#34d399" />
                                 <span>Qualifies (Score ≥ 50%)</span>
                               </span>
                             ) : (
                               <span
-                                style={{
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '0.35rem',
-                                  padding: '0.3rem 0.75rem',
-                                  borderRadius: '9999px',
-                                  fontSize: '0.78rem',
-                                  fontWeight: 700,
-                                  background: 'rgba(244, 63, 94, 0.15)',
-                                  color: '#fb7185',
-                                  border: '1px solid rgba(244, 63, 94, 0.4)',
-                                }}
+                                className="admin-reports-s58" 
                               >
                                 <XCircle size={13} color="#fb7185" />
                                 <span>Not Qualified (&lt; 50%)</span>
@@ -756,57 +564,24 @@ const AdminReports = () => {
                           </td>
 
                           {/* Current Interview Decision Status */}
-                          <td style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>
+                          <td className="admin-reports-s46" >
                             {report.interview_shortlisted === true ? (
                               <span
-                                style={{
-                                  padding: '0.3rem 0.75rem',
-                                  borderRadius: '9999px',
-                                  fontSize: '0.78rem',
-                                  fontWeight: 700,
-                                  background: 'rgba(56, 189, 248, 0.15)',
-                                  color: '#38bdf8',
-                                  border: '1px solid rgba(56, 189, 248, 0.4)',
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '0.35rem',
-                                }}
+                                className="admin-reports-s59" 
                               >
                                 <Sparkles size={12} color="#38bdf8" />
                                 <span>Shortlisted for Interview</span>
                               </span>
                             ) : report.interview_shortlisted === false ? (
                               <span
-                                style={{
-                                  padding: '0.3rem 0.75rem',
-                                  borderRadius: '9999px',
-                                  fontSize: '0.78rem',
-                                  fontWeight: 700,
-                                  background: 'rgba(251, 146, 60, 0.15)',
-                                  color: '#fb923c',
-                                  border: '1px solid rgba(251, 146, 60, 0.4)',
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '0.35rem',
-                                }}
+                                className="admin-reports-s60" 
                               >
                                 <UserX size={12} color="#fb923c" />
                                 <span>Not Shortlisted</span>
                               </span>
                             ) : (
                               <span
-                                style={{
-                                  padding: '0.3rem 0.75rem',
-                                  borderRadius: '9999px',
-                                  fontSize: '0.78rem',
-                                  fontWeight: 600,
-                                  background: 'rgba(245, 158, 11, 0.15)',
-                                  color: '#fcd34d',
-                                  border: '1px solid rgba(245, 158, 11, 0.4)',
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '0.35rem',
-                                }}
+                                className="admin-reports-s61" 
                               >
                                 <Clock size={12} color="#fcd34d" />
                                 <span>Pending Decision</span>
@@ -815,37 +590,22 @@ const AdminReports = () => {
                           </td>
 
                           {/* The Two Requested Action Buttons: Interview Shortlisted & Not Shortlisted (Stacked) */}
-                          <td style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>
-                            <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'stretch', gap: '0.4rem', minWidth: '165px' }}>
+                          <td className="admin-reports-s46" >
+                            <div className="admin-reports-s62" >
                               {/* 1) Interview Shortlisted Button */}
                               <button
                                 type="button"
                                 disabled={isRowBusy}
                                 onClick={() => handleUpdateDecision(report, 'shortlisted')}
                                 title="Mark candidate as shortlisted for next AI Interview round"
-                                className="btn btn-sm"
-                                style={{
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  gap: '0.35rem',
-                                  width: '100%',
-                                  padding: '0.34rem 0.75rem',
-                                  fontSize: '0.78rem',
-                                  fontWeight: 700,
-                                  color: report.interview_shortlisted === true ? '#ffffff' : '#34d399',
-                                  background:
+                                className="btn btn-sm admin-reports-s63"
+                                style={{ color: report.interview_shortlisted === true ? '#ffffff' : '#34d399', background:
                                     report.interview_shortlisted === true
                                       ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
-                                      : 'rgba(16, 185, 129, 0.12)',
-                                  borderColor:
+                                      : 'rgba(16, 185, 129, 0.12)', borderColor:
                                     report.interview_shortlisted === true
                                       ? '#10b981'
-                                      : 'rgba(16, 185, 129, 0.4)',
-                                  border: '1px solid',
-                                  borderRadius: '6px',
-                                  cursor: 'pointer',
-                                }}
+                                      : 'rgba(16, 185, 129, 0.4)' }}
                               >
                                 <UserCheck size={13} color={report.interview_shortlisted === true ? '#fff' : '#34d399'} />
                                 <span>Interview Shortlisted</span>
@@ -857,29 +617,14 @@ const AdminReports = () => {
                                 disabled={isRowBusy}
                                 onClick={() => handleUpdateDecision(report, 'not_shortlisted')}
                                 title="Mark candidate as not shortlisted for the interview round"
-                                className="btn btn-sm"
-                                style={{
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  gap: '0.35rem',
-                                  width: '100%',
-                                  padding: '0.34rem 0.75rem',
-                                  fontSize: '0.78rem',
-                                  fontWeight: 700,
-                                  color: report.interview_shortlisted === false ? '#ffffff' : '#fb7185',
-                                  background:
+                                className="btn btn-sm admin-reports-s63"
+                                style={{ color: report.interview_shortlisted === false ? '#ffffff' : '#fb7185', background:
                                     report.interview_shortlisted === false
                                       ? 'linear-gradient(135deg, #f43f5e 0%, #e11d48 100%)'
-                                      : 'rgba(244, 63, 94, 0.12)',
-                                  borderColor:
+                                      : 'rgba(244, 63, 94, 0.12)', borderColor:
                                     report.interview_shortlisted === false
                                       ? '#f43f5e'
-                                      : 'rgba(244, 63, 94, 0.4)',
-                                  border: '1px solid',
-                                  borderRadius: '6px',
-                                  cursor: 'pointer',
-                                }}
+                                      : 'rgba(244, 63, 94, 0.4)' }}
                               >
                                 <UserX size={13} color={report.interview_shortlisted === false ? '#fff' : '#fb7185'} />
                                 <span>Not Shortlisted</span>
@@ -904,45 +649,40 @@ const AdminReports = () => {
         <div>
           {/* Summary Metric Cards */}
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: '0.65rem',
-              marginBottom: '0.75rem',
-            }}
+            className="admin-reports-s12" 
           >
-            <Card style={{ padding: '0.85rem 1rem', background: '#0e1626' }}>
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>Total Interviews</div>
-              <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f8fafc', marginTop: '0.25rem' }}>
+            <Card className="admin-reports-s13" >
+              <div className="admin-reports-s14" >Total Interviews</div>
+              <div className="admin-reports-s15" >
                 {interviewStats.total}
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>
+              <div className="admin-reports-s16" >
                 {interviewStats.completed} completed sessions
               </div>
             </Card>
 
-            <Card style={{ padding: '1rem 1.25rem', background: '#0e1626' }}>
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>Avg Completion Time</div>
-              <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#38bdf8', marginTop: '0.25rem' }}>
-                {interviewStats.avgMins} <span style={{ fontSize: '1rem', fontWeight: 600 }}>mins</span>
+            <Card className="admin-reports-s17" >
+              <div className="admin-reports-s14" >Avg Completion Time</div>
+              <div className="admin-reports-s20" >
+                {interviewStats.avgMins} <span className="admin-reports-s64" >mins</span>
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#38bdf8', marginTop: '0.25rem' }}>Per completed interview</div>
+              <div className="admin-reports-s21" >Per completed interview</div>
             </Card>
 
-            <Card style={{ padding: '1rem 1.25rem', background: '#0e1626' }}>
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>Average Interview Score</div>
-              <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#10b981', marginTop: '0.25rem' }}>
+            <Card className="admin-reports-s17" >
+              <div className="admin-reports-s14" >Average Interview Score</div>
+              <div className="admin-reports-s18" >
                 {interviewStats.avgScore}%
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#10b981', marginTop: '0.25rem' }}>AI voice & technical rating</div>
+              <div className="admin-reports-s19" >AI voice & technical rating</div>
             </Card>
 
-            <Card style={{ padding: '1rem 1.25rem', background: '#0e1626' }}>
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>Excel Telemetry Export</div>
-              <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#cbd5e1', marginTop: '0.5rem' }}>
+            <Card className="admin-reports-s17" >
+              <div className="admin-reports-s14" >Excel Telemetry Export</div>
+              <div className="admin-reports-s65" >
                 One-Click Export
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>
+              <div className="admin-reports-s16" >
                 Full candidate spreadsheet (.xlsx)
               </div>
             </Card>
@@ -950,34 +690,19 @@ const AdminReports = () => {
 
           {/* Search & THE REQUESTED EXCEL DOWNLOAD BUTTON */}
           <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginBottom: '1rem',
-              gap: '1rem',
-              flexWrap: 'wrap',
-            }}
+            className="admin-reports-s24" 
           >
-            <div style={{ position: 'relative', flex: '1 1 360px', minWidth: '280px', maxWidth: '640px' }}>
+            <div className="admin-reports-s25" >
               <Search
                 size={16}
-                style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }}
+                className="admin-reports-s26" 
               />
               <input
                 type="text"
                 placeholder="Search candidate name, email, or course..."
                 value={interviewSearch}
                 onChange={(e) => setInterviewSearch(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '0.55rem 0.85rem 0.55rem 2.25rem',
-                  background: '#0f172a',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  borderRadius: '8px',
-                  color: '#ffffff',
-                  fontSize: '0.85rem',
-                }}
+                className="admin-reports-s66" 
               />
             </div>
 
@@ -985,19 +710,8 @@ const AdminReports = () => {
             <button
               type="button"
               onClick={handleExportInterviewsToExcel}
-              className="btn btn-primary btn-sm"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                padding: '0.55rem 1.25rem',
-                fontSize: '0.88rem',
-                fontWeight: 700,
-                background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                borderColor: '#10b981',
-                boxShadow: '0 4px 12px rgba(16, 185, 129, 0.25)',
-                cursor: 'pointer',
-              }}
+              className="btn btn-primary btn-sm admin-reports-s67"
+             
               title="Download all interview candidate records as an Excel file (.xlsx)"
             >
               <Download size={16} />
@@ -1006,40 +720,33 @@ const AdminReports = () => {
           </div>
 
           {/* Interview Table */}
-          <Card style={{ overflow: 'hidden', padding: 0 }}>
+          <Card className="admin-reports-s36" >
             {interviewsLoading ? (
-              <div style={{ padding: '3.5rem 1rem' }}>
+              <div className="admin-reports-s37" >
                 <Loader text="Loading AI interview candidate reports..." />
               </div>
             ) : filteredInterviews.length === 0 ? (
-              <div style={{ padding: '3.5rem 1rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
-                <Mic size={42} style={{ margin: '0 auto 1rem', opacity: 0.3, color: '#10b981' }} />
-                <h3 style={{ fontSize: '1.15rem', color: '#fff', marginBottom: '0.35rem' }}>No Interview Reports Found</h3>
-                <p style={{ fontSize: '0.85rem', maxWidth: '440px', margin: '0 auto' }}>
+              <div className="admin-reports-s38" >
+                <Mic size={42} className="admin-reports-s68"  />
+                <h3 className="admin-reports-s40" >No Interview Reports Found</h3>
+                <p className="admin-reports-s41" >
                   Candidate AI voice interviews will appear here once candidates attend their scheduled interview.
                 </p>
               </div>
             ) : (
-              <div style={{ overflowX: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.86rem' }}>
+              <div className="admin-reports-s42" >
+                <table className="admin-reports-s43" >
                   <thead>
                     <tr
-                      style={{
-                        borderBottom: '1px solid var(--border-subtle)',
-                        background: 'rgba(255, 255, 255, 0.02)',
-                        color: 'var(--text-muted)',
-                        fontSize: '0.78rem',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.05em',
-                      }}
+                      className="admin-reports-s44" 
                     >
-                      <th style={{ padding: '0.85rem 1rem' }}>Candidate</th>
-                      <th style={{ padding: '0.85rem 1rem' }}>Course Track</th>
-                      <th style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>Duration (Minutes)</th>
-                      <th style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>Interview Score</th>
-                      <th style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>Hiring Verdict</th>
-                      <th style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>Status</th>
-                      <th style={{ padding: '0.85rem 1rem', textAlign: 'right' }}>Scorecard</th>
+                      <th className="admin-reports-s45" >Candidate</th>
+                      <th className="admin-reports-s45" >Course Track</th>
+                      <th className="admin-reports-s46" >Duration (Minutes)</th>
+                      <th className="admin-reports-s46" >Interview Score</th>
+                      <th className="admin-reports-s46" >Hiring Verdict</th>
+                      <th className="admin-reports-s46" >Status</th>
+                      <th className="admin-reports-s69" >Scorecard</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1048,38 +755,25 @@ const AdminReports = () => {
                       return (
                         <tr
                           key={intv.id || intv.interview_token}
-                          style={{
-                            borderBottom: '1px solid var(--border-subtle)',
-                            transition: 'background 0.15s ease',
-                          }}
+                          className="admin-reports-s48" 
                         >
                           {/* Candidate Username & Email */}
-                          <td style={{ padding: '0.85rem 1rem' }}>
-                            <div style={{ fontWeight: 700, color: '#f8fafc' }}>{intv.candidate_name}</div>
-                            <div style={{ color: '#38bdf8', fontSize: '0.78rem', marginTop: '2px' }}>
+                          <td className="admin-reports-s45" >
+                            <div className="admin-reports-s49" >{intv.candidate_name}</div>
+                            <div className="admin-reports-s50" >
                               {intv.candidate_email}
                             </div>
                           </td>
 
                           {/* Course Track */}
-                          <td style={{ padding: '0.85rem 1rem', color: '#cbd5e1' }}>
-                            <div style={{ fontWeight: 600 }}>{intv.course_title}</div>
+                          <td className="admin-reports-s52" >
+                            <div className="admin-reports-s53" >{intv.course_title}</div>
                           </td>
 
                           {/* How many minutes to complete the interview */}
-                          <td style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>
+                          <td className="admin-reports-s46" >
                             <div
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '0.35rem',
-                                color: '#e2e8f0',
-                                fontWeight: 700,
-                                background: 'rgba(255, 255, 255, 0.05)',
-                                padding: '0.25rem 0.65rem',
-                                borderRadius: 'var(--radius-md)',
-                                fontSize: '0.82rem',
-                              }}
+                              className="admin-reports-s70" 
                             >
                               <Clock size={13} color="#38bdf8" />
                               <span>{intv.duration_minutes || 0} mins</span>
@@ -1087,76 +781,45 @@ const AdminReports = () => {
                           </td>
 
                           {/* Interview Score */}
-                          <td style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>
+                          <td className="admin-reports-s46" >
                             <div
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '0.35rem',
-                                padding: '0.25rem 0.65rem',
-                                borderRadius: '9999px',
-                                fontSize: '0.85rem',
-                                fontWeight: 800,
-                                background: isHigh ? 'rgba(16, 185, 129, 0.12)' : 'rgba(244, 63, 94, 0.12)',
-                                color: isHigh ? '#10b981' : '#f43f5e',
-                                border: isHigh ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(244, 63, 94, 0.3)',
-                              }}
+                              className="admin-reports-s56" style={{ background: isHigh ? 'rgba(16, 185, 129, 0.12)' : 'rgba(244, 63, 94, 0.12)', color: isHigh ? '#10b981' : '#f43f5e', border: isHigh ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(244, 63, 94, 0.3)' }}
                             >
                               <span>{intv.interview_score}%</span>
                             </div>
                           </td>
 
                           {/* Hiring Verdict */}
-                          <td style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>
+                          <td className="admin-reports-s46" >
                             <span
-                              style={{
-                                padding: '0.25rem 0.65rem',
-                                borderRadius: 'var(--radius-md)',
-                                fontSize: '0.78rem',
-                                fontWeight: 700,
-                                background:
+                              className="admin-reports-s71" style={{ background:
                                   intv.hiring_verdict?.toLowerCase().includes('hire') || intv.hiring_verdict?.toLowerCase().includes('strong') || isHigh
                                     ? 'rgba(16, 185, 129, 0.15)'
-                                    : 'rgba(245, 158, 11, 0.15)',
-                                color:
+                                    : 'rgba(245, 158, 11, 0.15)', color:
                                   intv.hiring_verdict?.toLowerCase().includes('hire') || intv.hiring_verdict?.toLowerCase().includes('strong') || isHigh
                                     ? '#10b981'
-                                    : '#fcd34d',
-                                border: '1px solid rgba(255, 255, 255, 0.08)',
-                              }}
+                                    : '#fcd34d' }}
                             >
                               {intv.hiring_verdict || 'Evaluation Complete'}
                             </span>
                           </td>
 
                           {/* Status */}
-                          <td style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>
+                          <td className="admin-reports-s46" >
                             <span
-                              style={{
-                                textTransform: 'capitalize',
-                                fontSize: '0.78rem',
-                                color: intv.status === 'completed' ? '#38bdf8' : '#fcd34d',
-                                fontWeight: 600,
-                              }}
+                              className="admin-reports-s72" style={{ color: intv.status === 'completed' ? '#38bdf8' : '#fcd34d' }}
                             >
                               {intv.status}
                             </span>
                           </td>
 
                           {/* View Detailed Scorecard */}
-                          <td style={{ padding: '0.85rem 1rem', textAlign: 'right' }}>
+                          <td className="admin-reports-s69" >
                             <button
                               type="button"
                               onClick={() => setSelectedInterviewModal(intv)}
-                              className="btn btn-secondary btn-sm"
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '0.35rem',
-                                fontSize: '0.78rem',
-                                color: '#38bdf8',
-                                borderColor: 'rgba(56, 189, 248, 0.4)',
-                              }}
+                              className="btn btn-secondary btn-sm admin-reports-s73"
+                             
                             >
                               <span>View Report</span>
                               <ChevronRight size={13} />
@@ -1184,31 +847,22 @@ const AdminReports = () => {
           <div>
             {/* Header Banner */}
             <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                padding: '1rem',
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(16, 185, 129, 0.1)',
-                border: '1px solid rgba(16, 185, 129, 0.25)',
-                marginBottom: '1.25rem',
-              }}
+              className="admin-reports-s74" 
             >
               <div>
-                <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#fff' }}>
+                <div className="admin-reports-s75" >
                   {selectedInterviewModal.candidate_name}
                 </div>
-                <div style={{ color: '#38bdf8', fontSize: '0.85rem' }}>{selectedInterviewModal.candidate_email}</div>
-                <div style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', marginTop: '2px' }}>
-                  Course: <strong style={{ color: '#fff' }}>{selectedInterviewModal.course_title}</strong>
+                <div className="admin-reports-s76" >{selectedInterviewModal.candidate_email}</div>
+                <div className="admin-reports-s77" >
+                  Course: <strong className="admin-reports-s78" >{selectedInterviewModal.course_title}</strong>
                 </div>
               </div>
-              <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#10b981' }}>
+              <div className="admin-reports-s79" >
+                <div className="admin-reports-s80" >
                   {selectedInterviewModal.interview_score}%
                 </div>
-                <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                <div className="admin-reports-s81" >
                   Duration: {selectedInterviewModal.duration_minutes} mins
                 </div>
               </div>
@@ -1216,30 +870,25 @@ const AdminReports = () => {
 
             {/* Scorecard Competencies */}
             <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(3, 1fr)',
-                gap: '0.75rem',
-                marginBottom: '1.25rem',
-              }}
+              className="admin-reports-s82" 
             >
-              <div style={{ background: 'var(--bg-surface-elevated)', padding: '0.85rem', borderRadius: 'var(--radius-md)', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Technical</div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#38bdf8', marginTop: '4px' }}>
+              <div className="admin-reports-s83" >
+                <div className="admin-reports-s84" >Technical</div>
+                <div className="admin-reports-s85" >
                   {selectedInterviewModal.technical_score}%
                 </div>
               </div>
 
-              <div style={{ background: 'var(--bg-surface-elevated)', padding: '0.85rem', borderRadius: 'var(--radius-md)', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Communication</div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#c084fc', marginTop: '4px' }}>
+              <div className="admin-reports-s83" >
+                <div className="admin-reports-s84" >Communication</div>
+                <div className="admin-reports-s86" >
                   {selectedInterviewModal.communication_score}%
                 </div>
               </div>
 
-              <div style={{ background: 'var(--bg-surface-elevated)', padding: '0.85rem', borderRadius: 'var(--radius-md)', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Problem Solving</div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#10b981', marginTop: '4px' }}>
+              <div className="admin-reports-s83" >
+                <div className="admin-reports-s84" >Problem Solving</div>
+                <div className="admin-reports-s87" >
                   {selectedInterviewModal.problem_solving_score}%
                 </div>
               </div>
@@ -1247,19 +896,12 @@ const AdminReports = () => {
 
             {/* Executive Summary */}
             {selectedInterviewModal.executive_summary && (
-              <div style={{ marginBottom: '1.25rem' }}>
-                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#f8fafc', marginBottom: '0.35rem' }}>
+              <div className="admin-reports-s88" >
+                <div className="admin-reports-s89" >
                   AI Executive Evaluation Summary:
                 </div>
                 <div
-                  style={{
-                    padding: '0.85rem',
-                    background: 'var(--bg-surface-elevated)',
-                    borderRadius: 'var(--radius-md)',
-                    color: '#cbd5e1',
-                    fontSize: '0.85rem',
-                    lineHeight: 1.5,
-                  }}
+                  className="admin-reports-s90" 
                 >
                   {selectedInterviewModal.executive_summary}
                 </div>
@@ -1267,14 +909,14 @@ const AdminReports = () => {
             )}
 
             {/* Key Strengths & Growth Areas */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
+            <div className="admin-reports-s91" >
               <div>
-                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#10b981', marginBottom: '0.35rem' }}>
+                <div className="admin-reports-s92" >
                   Key Strengths:
                 </div>
-                <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.8rem', color: '#cbd5e1' }}>
+                <ul className="admin-reports-s93" >
                   {(selectedInterviewModal.key_strengths || []).map((s, idx) => (
-                    <li key={idx} style={{ marginBottom: '3px' }}>{s}</li>
+                    <li key={idx} className="admin-reports-s94" >{s}</li>
                   ))}
                   {(!selectedInterviewModal.key_strengths || selectedInterviewModal.key_strengths.length === 0) && (
                     <li>Demonstrated foundational readiness.</li>
@@ -1283,12 +925,12 @@ const AdminReports = () => {
               </div>
 
               <div>
-                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#f59e0b', marginBottom: '0.35rem' }}>
+                <div className="admin-reports-s95" >
                   Growth Recommendations:
                 </div>
-                <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.8rem', color: '#cbd5e1' }}>
+                <ul className="admin-reports-s93" >
                   {(selectedInterviewModal.growth_recommendations || []).map((r, idx) => (
-                    <li key={idx} style={{ marginBottom: '3px' }}>{r}</li>
+                    <li key={idx} className="admin-reports-s94" >{r}</li>
                   ))}
                   {(!selectedInterviewModal.growth_recommendations || selectedInterviewModal.growth_recommendations.length === 0) && (
                     <li>Deepen real-time system architecture articulation.</li>
@@ -1297,7 +939,7 @@ const AdminReports = () => {
               </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1rem' }}>
+            <div className="admin-reports-s96" >
               <Button variant="secondary" onClick={() => setSelectedInterviewModal(null)}>
                 Close
               </Button>

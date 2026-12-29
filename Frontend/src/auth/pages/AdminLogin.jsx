@@ -6,6 +6,7 @@ import AuthLayout from '../../components/layout/AuthLayout';
 import Input from '../../components/common/Input';
 import Button from '../../components/common/Button';
 import { Mail, Lock, ShieldCheck, AlertCircle } from 'lucide-react';
+import './AdminLogin.css';
 
 const AdminLogin = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -55,18 +56,7 @@ const AdminLogin = () => {
       <form onSubmit={handleSubmit}>
         {error && (
           <div
-            style={{
-              padding: '0.75rem 1rem',
-              borderRadius: 'var(--radius-md)',
-              background: 'rgba(244, 63, 94, 0.12)',
-              border: '1px solid rgba(244, 63, 94, 0.3)',
-              color: '#fda4af',
-              fontSize: '0.85rem',
-              marginBottom: '1.25rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-            }}
+            className="admin-login-s1" 
           >
             <AlertCircle size={16} />
             <span>{error}</span>
@@ -102,9 +92,7 @@ const AdminLogin = () => {
           size="lg"
           isLoading={isLoading}
           icon={<ShieldCheck size={18} />}
-          style={{
-            background: 'linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)',
-          }}
+          className="admin-login-s2" 
         >
           Sign In as Administrator
         </Button>

@@ -4,6 +4,7 @@ import Card from '../../components/common/Card';
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import { CheckCircle, User, Clock, ArrowRight, Sparkles } from 'lucide-react';
+import './CourseCard.css';
 
 const CourseCard = ({ course, onOpenEnroll }) => {
   const getLevelVariant = (level) => {
@@ -18,21 +19,11 @@ const CourseCard = ({ course, onOpenEnroll }) => {
     <Card
       key={course.id}
       hoverable
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        height: '100%',
-      }}
+      className="course-card-s1" 
     >
       <div>
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            marginBottom: '1rem',
-          }}
+          className="course-card-s2" 
         >
           <Badge variant={getLevelVariant(course.level)}>{course.level}</Badge>
           {course.is_enrolled ? (
@@ -41,27 +32,18 @@ const CourseCard = ({ course, onOpenEnroll }) => {
               <span>Enrolled</span>
             </Badge>
           ) : (
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+            <span className="course-card-s3" >
               Open Enrollment
             </span>
           )}
         </div>
 
-        <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.65rem' }}>
+        <h3 className="course-card-s4" >
           {course.title}
         </h3>
 
         <p
-          style={{
-            fontSize: '0.88rem',
-            color: 'var(--text-secondary)',
-            lineHeight: 1.5,
-            marginBottom: '1.5rem',
-            display: '-webkit-box',
-            WebkitLineClamp: 3,
-            WebkitBoxOrient: 'vertical',
-            overflow: 'hidden',
-          }}
+          className="course-card-s5" 
         >
           {course.description}
         </p>
@@ -69,34 +51,24 @@ const CourseCard = ({ course, onOpenEnroll }) => {
 
       <div>
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '1.25rem',
-            padding: '0.75rem 0',
-            borderTop: '1px solid var(--border-subtle)',
-            borderBottom: '1px solid var(--border-subtle)',
-            marginBottom: '1.25rem',
-            fontSize: '0.82rem',
-            color: 'var(--text-muted)',
-          }}
+          className="course-card-s6" 
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+          <div className="course-card-s7" >
             <User size={14} color="var(--primary)" />
             <span>{course.instructor}</span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+          <div className="course-card-s7" >
             <Clock size={14} color="#06b6d4" />
             <span>{course.duration_weeks} Weeks</span>
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
+        <div className="course-card-s8" >
           <Link
             to={`/courses/${course.id}`}
-            className="btn btn-secondary btn-sm"
-            style={{ flex: 1, textDecoration: 'none' }}
+            className="btn btn-secondary btn-sm course-card-s9"
+           
           >
             <span>Overview</span>
             <ArrowRight size={14} />
@@ -105,8 +77,8 @@ const CourseCard = ({ course, onOpenEnroll }) => {
           {course.is_enrolled ? (
             <Link
               to="/my-enrollments"
-              className="btn btn-primary btn-sm"
-              style={{ flex: 1.2, textDecoration: 'none' }}
+              className="btn btn-primary btn-sm course-card-s10"
+             
             >
               <span>View Status</span>
             </Link>
@@ -116,7 +88,7 @@ const CourseCard = ({ course, onOpenEnroll }) => {
               size="sm"
               icon={<Sparkles size={14} />}
               onClick={() => onOpenEnroll(course)}
-              style={{ flex: 1.2 }}
+              className="course-card-s11" 
             >
               Apply (ATS)
             </Button>

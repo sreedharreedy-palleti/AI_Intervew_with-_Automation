@@ -1,0 +1,128 @@
+.security-lock-modal-s1 {
+  max-width: 680px;
+  margin-top: 2.5rem;
+}
+
+.security-lock-modal-s2 {
+  padding: 2.5rem;
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.security-lock-modal-s3 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.security-lock-modal-s4 {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1.25rem;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.security-lock-modal-s5 {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.security-lock-modal-s6 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  color: #f8fafc;
+}
+
+.security-lock-modal-s7 {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.security-lock-modal-s8 {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.75rem;
+}
+
+.security-lock-modal-s9 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.security-lock-modal-s10 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  color: #f3f4f6;
+}
+
+.security-lock-modal-s11 {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.security-lock-modal-s12 {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin-bottom: 1.25rem;
+}
+
+.security-lock-modal-s13 {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.security-lock-modal-s14 {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 0.35rem;
+}
+
+.security-lock-modal-s15 {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #f8fafc;
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.security-lock-modal-s16 {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #f8fafc;
+  font-family: monospace;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  outline: none;
+}
+
+.security-lock-modal-s17 {
+  margin-top: 0.5rem;
+  width: 100%;
+  padding: 0.85rem;
+}

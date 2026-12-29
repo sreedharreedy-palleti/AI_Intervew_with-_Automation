@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { formatDate, getResumeUrl } from '../../utils/formatters';
 import { API_BASE_URL } from '../../utils/constants';
+import './AdminCourseRoster.css';
 
 const AdminCourseRoster = () => {
   const { courseId } = useParams();
@@ -244,9 +245,9 @@ const AdminCourseRoster = () => {
 
   if (!rosterData) {
     return (
-      <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
+      <div className="admin-course-roster-s1" >
         <h3>Course Roster Not Found</h3>
-        <Link to="/admin/courses" className="btn btn-primary" style={{ marginTop: '1rem' }}>
+        <Link to="/admin/courses" className="btn btn-primary admin-course-roster-s2">
           Back to Courses
         </Link>
       </div>
@@ -286,35 +287,21 @@ const AdminCourseRoster = () => {
       {/* Navigation & Header */}
       <Link
         to="/admin/courses"
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          color: 'var(--text-muted)',
-          fontSize: '0.9rem',
-          marginBottom: '1.5rem',
-        }}
+        className="admin-course-roster-s3" 
       >
         <ArrowLeft size={16} />
         <span>Back to Courses List</span>
       </Link>
 
       <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '1rem',
-          marginBottom: '1.75rem',
-        }}
+        className="admin-course-roster-s4" 
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.35rem' }}>
-            <h2 style={{ fontSize: '1.75rem', fontWeight: 800 }}>{course_title}</h2>
+          <div className="admin-course-roster-s5" >
+            <h2 className="admin-course-roster-s6" >{course_title}</h2>
             <Badge variant="primary">{total_enrolled_count} Total Enrolled</Badge>
           </div>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+          <p className="admin-course-roster-s7" >
             Candidate profiles, ATS scores, and shortlisting status for this course.
           </p>
         </div>
@@ -325,10 +312,7 @@ const AdminCourseRoster = () => {
             size="sm"
             icon={<Calendar size={14} />}
             onClick={openScheduleModalBroadcast}
-            style={{
-              borderColor: 'rgba(56, 189, 248, 0.4)',
-              color: '#38bdf8',
-            }}
+            className="admin-course-roster-s8" 
           >
             Schedule Course Assignment ({shortlistedCount})
           </Button>
@@ -337,62 +321,57 @@ const AdminCourseRoster = () => {
 
       {/* Summary KPI Cards */}
       <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-          gap: '1rem',
-          marginBottom: '1.75rem',
-        }}
+        className="admin-course-roster-s9" 
       >
-        <Card style={{ padding: '1.15rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 600 }}>
+        <Card className="admin-course-roster-s10" >
+          <div className="admin-course-roster-s11" >
             <span>Total Enrolled</span>
             <Users size={16} color="var(--primary)" />
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.4rem' }}>
+          <div className="admin-course-roster-s12" >
             {total_enrolled_count}
           </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
+          <div className="admin-course-roster-s13" >
             All candidate applications
           </div>
         </Card>
 
-        <Card style={{ padding: '1.15rem', borderLeft: '3px solid #10b981' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 600 }}>
+        <Card className="admin-course-roster-s14" >
+          <div className="admin-course-roster-s11" >
             <span>Shortlisted</span>
             <CheckCircle size={16} color="#10b981" />
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.4rem', color: '#10b981' }}>
+          <div className="admin-course-roster-s15" >
             {shortlistedCount}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#10b981', marginTop: '0.2rem' }}>
+          <div className="admin-course-roster-s16" >
             ATS Match ≥ 70% (Qualified)
           </div>
         </Card>
 
-        <Card style={{ padding: '1.15rem', borderLeft: '3px solid #f43f5e' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 600 }}>
+        <Card className="admin-course-roster-s17" >
+          <div className="admin-course-roster-s11" >
             <span>Not Shortlisted</span>
             <XCircle size={16} color="#f43f5e" />
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.4rem', color: '#f43f5e' }}>
+          <div className="admin-course-roster-s18" >
             {rejectedCount}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#f43f5e', marginTop: '0.2rem' }}>
+          <div className="admin-course-roster-s19" >
             ATS Match &lt; 70% (Below threshold)
           </div>
         </Card>
 
         {pendingCount > 0 && (
-          <Card style={{ padding: '1.15rem', borderLeft: '3px solid #f59e0b' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--text-muted)', fontSize: '0.82rem', fontWeight: 600 }}>
+          <Card className="admin-course-roster-s20" >
+            <div className="admin-course-roster-s11" >
               <span>Under Review</span>
               <Clock size={16} color="#f59e0b" />
             </div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, marginTop: '0.4rem', color: '#f59e0b' }}>
+            <div className="admin-course-roster-s21" >
               {pendingCount}
             </div>
-            <div style={{ fontSize: '0.75rem', color: '#f59e0b', marginTop: '0.2rem' }}>
+            <div className="admin-course-roster-s22" >
               Pending ATS evaluation
             </div>
           </Card>
@@ -401,37 +380,21 @@ const AdminCourseRoster = () => {
 
       {/* Filter and Search Bar */}
       <div
-        className="glass-panel"
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '1rem',
-          padding: '0.85rem 1.25rem',
-          borderRadius: 'var(--radius-lg)',
-          marginBottom: '1.25rem',
-        }}
+        className="glass-panel admin-course-roster-s23"
+       
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: '1 1 260px' }}>
+        <div className="admin-course-roster-s24" >
           <Search size={16} color="var(--text-muted)" />
           <input
             type="text"
             placeholder="Search by candidate name, email, college..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: '#fff',
-              fontSize: '0.88rem',
-              width: '100%',
-              outline: 'none',
-            }}
+            className="admin-course-roster-s25" 
           />
         </div>
 
-        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+        <div className="admin-course-roster-s26" >
           {[
             { id: 'ALL', label: `All (${total_enrolled_count})` },
             { id: 'SHORTLISTED', label: `Shortlisted (${shortlistedCount})` },
@@ -440,17 +403,7 @@ const AdminCourseRoster = () => {
             <button
               key={tab.id}
               onClick={() => setStatusFilter(tab.id)}
-              style={{
-                padding: '0.35rem 0.75rem',
-                borderRadius: 'var(--radius-md)',
-                fontSize: '0.8rem',
-                fontWeight: 600,
-                background: statusFilter === tab.id ? 'var(--primary)' : 'rgba(255, 255, 255, 0.05)',
-                color: statusFilter === tab.id ? '#fff' : 'var(--text-secondary)',
-                border: 'none',
-                cursor: 'pointer',
-                transition: 'all var(--transition-fast)',
-              }}
+              className="admin-course-roster-s27" style={{ background: statusFilter === tab.id ? 'var(--primary)' : 'rgba(255, 255, 255, 0.05)', color: statusFilter === tab.id ? '#fff' : 'var(--text-secondary)' }}
             >
               {tab.label}
             </button>
@@ -461,27 +414,27 @@ const AdminCourseRoster = () => {
       {/* Roster Table */}
       <Card>
         {filteredUsers.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '3.5rem 1rem' }}>
-            <Users size={48} color="var(--text-muted)" style={{ margin: '0 auto 1rem' }} />
-            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>No Candidates Found</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+          <div className="admin-course-roster-s28" >
+            <Users size={48} color="var(--text-muted)" className="admin-course-roster-s29"  />
+            <h3 className="admin-course-roster-s30" >No Candidates Found</h3>
+            <p className="admin-course-roster-s7" >
               {searchQuery || statusFilter !== 'ALL'
                 ? 'No enrolled candidates match the current filter or search criteria.'
                 : 'Candidates who apply and submit their resumes from the catalog will appear here.'}
             </p>
           </div>
         ) : (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
+          <div className="admin-course-roster-s31" >
+            <table className="admin-course-roster-s32" >
               <thead>
-                <tr style={{ borderBottom: '1px solid var(--border-subtle)', textAlign: 'left', color: 'var(--text-muted)' }}>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>Candidate</th>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>College & Year</th>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>ATS Match</th>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>Shortlist Status</th>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>Enrolled On</th>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>Resume File</th>
-                  <th style={{ padding: '0.85rem 0.75rem', textAlign: 'right' }}>Actions</th>
+                <tr className="admin-course-roster-s33" >
+                  <th className="admin-course-roster-s34" >Candidate</th>
+                  <th className="admin-course-roster-s34" >College & Year</th>
+                  <th className="admin-course-roster-s34" >ATS Match</th>
+                  <th className="admin-course-roster-s34" >Shortlist Status</th>
+                  <th className="admin-course-roster-s34" >Enrolled On</th>
+                  <th className="admin-course-roster-s34" >Resume File</th>
+                  <th className="admin-course-roster-s35" >Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -491,108 +444,82 @@ const AdminCourseRoster = () => {
                   const isBusy = actionLoadingId === (student.user_id || student.email);
 
                   return (
-                    <tr key={student.user_id || idx} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
+                    <tr key={student.user_id || idx} className="admin-course-roster-s36" >
                       {/* Candidate Name & Email */}
-                      <td style={{ padding: '0.85rem 0.75rem' }}>
-                        <div style={{ fontWeight: 700, color: '#f9fafb', fontSize: '0.92rem' }}>
+                      <td className="admin-course-roster-s34" >
+                        <div className="admin-course-roster-s37" >
                           {student.name}
                         </div>
-                        <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                        <div className="admin-course-roster-s38" >
                           {student.email}
                         </div>
                       </td>
 
                       {/* College & Year */}
-                      <td style={{ padding: '0.85rem 0.75rem', color: 'var(--text-secondary)' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <td className="admin-course-roster-s39" >
+                        <div className="admin-course-roster-s40" >
                           <GraduationCap size={15} color="#818cf8" />
                           <span>{student.college || 'N/A'}</span>
                         </div>
                         {student.year && (
-                          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginLeft: '1.25rem' }}>
+                          <div className="admin-course-roster-s41" >
                             Graduation: {student.year}
                           </div>
                         )}
                       </td>
 
                       {/* ATS Score */}
-                      <td style={{ padding: '0.85rem 0.75rem' }}>
+                      <td className="admin-course-roster-s34" >
                         {student.ats_score != null ? (
                           <div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                            <div className="admin-course-roster-s42" >
                               <span
-                                style={{
-                                  fontWeight: 800,
-                                  fontSize: '0.95rem',
-                                  color: student.ats_score >= 70 ? '#10b981' : '#f43f5e',
-                                }}
+                                className="admin-course-roster-s43" style={{ color: student.ats_score >= 70 ? '#10b981' : '#f43f5e' }}
                               >
                                 {student.ats_score}%
                               </span>
-                              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                              <span className="admin-course-roster-s44" >
                                 {student.ats_score >= 70 ? 'Pass' : 'Low'}
                               </span>
                             </div>
                             <div
-                              style={{
-                                width: '70px',
-                                height: '5px',
-                                background: 'rgba(255, 255, 255, 0.1)',
-                                borderRadius: '4px',
-                                overflow: 'hidden',
-                                marginTop: '4px',
-                              }}
+                              className="admin-course-roster-s45" 
                             >
                               <div
-                                style={{
-                                  width: `${Math.min(100, student.ats_score)}%`,
-                                  height: '100%',
-                                  background: student.ats_score >= 70 ? '#10b981' : '#f43f5e',
-                                }}
+                                className="admin-course-roster-s46" style={{ width: `${Math.min(100, student.ats_score)}%`, background: student.ats_score >= 70 ? '#10b981' : '#f43f5e' }}
                               />
                             </div>
                           </div>
                         ) : (
-                          <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>Pending</span>
+                          <span className="admin-course-roster-s47" >Pending</span>
                         )}
                       </td>
 
                       {/* Shortlist Status */}
-                      <td style={{ padding: '0.85rem 0.75rem' }}>
+                      <td className="admin-course-roster-s34" >
                         {shortlisted ? (
                           <div>
                             <div
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '0.35rem',
-                                padding: '0.3rem 0.65rem',
-                                background: 'rgba(16, 185, 129, 0.15)',
-                                border: '1px solid rgba(16, 185, 129, 0.35)',
-                                borderRadius: 'var(--radius-full)',
-                                color: '#6ee7b7',
-                                fontSize: '0.8rem',
-                                fontWeight: 700,
-                              }}
+                              className="admin-course-roster-s48" 
                             >
                               <CheckCircle size={14} color="#10b981" />
                               <span>Shortlisted</span>
                             </div>
 
                             {student.interview_status === 'completed' ? (
-                              <div style={{ marginTop: '0.35rem' }}>
-                                <Badge variant="success" style={{ fontSize: '0.72rem', padding: '0.15rem 0.5rem' }}>
+                              <div className="admin-course-roster-s49" >
+                                <Badge variant="success" className="admin-course-roster-s50" >
                                   ★ Interview: {student.interview_verdict || 'Completed'} ({Math.round(student.interview_score || 0)}%)
                                 </Badge>
                               </div>
                             ) : student.assignment_status === 'submitted' ? (
-                              <div style={{ marginTop: '0.35rem' }}>
+                              <div className="admin-course-roster-s49" >
                                 {(student.assignment_score ?? 0) >= 50 ? (
-                                  <Badge variant="success" style={{ fontSize: '0.72rem', padding: '0.15rem 0.5rem' }}>
+                                  <Badge variant="success" className="admin-course-roster-s50" >
                                     ★ AI Interview Qualified ({Math.round(student.assignment_score ?? 0)}%)
                                   </Badge>
                                 ) : (
-                                  <Badge variant="warning" style={{ fontSize: '0.72rem', padding: '0.15rem 0.5rem' }}>
+                                  <Badge variant="warning" className="admin-course-roster-s50" >
                                     Score: {Math.round(student.assignment_score ?? 0)}% (&lt;50%)
                                   </Badge>
                                 )}
@@ -600,30 +527,23 @@ const AdminCourseRoster = () => {
                             ) : student.assignment_datetime ? (
                               <>
                                 <div
-                                  style={{
-                                    marginTop: '0.35rem',
-                                    fontSize: '0.73rem',
-                                    color: '#38bdf8',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: '0.35rem',
-                                  }}
+                                  className="admin-course-roster-s51" 
                                 >
                                   <Calendar size={11} color="#38bdf8" />
                                   <span>{student.assignment_datetime.replace('T', ' ')} ({student.duration_minutes || 60}m)</span>
                                   {student.assignment_email_sent_at && (
                                     <span
                                       title="Gmail notification sent"
-                                      style={{ display: 'inline-flex', alignItems: 'center', color: '#34d399' }}
+                                      className="admin-course-roster-s52" 
                                     >
                                       <Mail size={11} />
                                     </span>
                                   )}
                                 </div>
                                 {student.unique_code && (
-                                  <div style={{ fontSize: '0.72rem', color: '#a5b4fc', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                  <div className="admin-course-roster-s53" >
                                     <span>Passcode:</span>
-                                    <code style={{ color: '#38bdf8', background: 'rgba(56, 189, 248, 0.1)', padding: '1px 4px', borderRadius: '3px', fontWeight: 600 }}>{student.unique_code}</code>
+                                    <code className="admin-course-roster-s54" >{student.unique_code}</code>
                                     <button
                                       type="button"
                                       onClick={() => {
@@ -631,7 +551,7 @@ const AdminCourseRoster = () => {
                                         navigator.clipboard.writeText(`Candidate: ${student.name}\nExam Link: ${link}\nExam Passcode: ${student.unique_code}\nRegistered Email: ${student.email}`);
                                         toast.success(`Copied Exam Link & Passcode for ${student.name}!`);
                                       }}
-                                      style={{ background: 'none', border: 'none', color: '#38bdf8', cursor: 'pointer', padding: '0 2px', fontSize: '0.72rem', fontWeight: 600 }}
+                                      className="admin-course-roster-s55" 
                                       title="Copy Exam Link & Passcode"
                                     >
                                       📋 Copy
@@ -641,14 +561,7 @@ const AdminCourseRoster = () => {
                               </>
                             ) : (
                               <div
-                                style={{
-                                  marginTop: '0.35rem',
-                                  fontSize: '0.73rem',
-                                  color: '#f59e0b',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  gap: '0.35rem',
-                                }}
+                                className="admin-course-roster-s56" 
                               >
                                 <Clock size={11} color="#f59e0b" />
                                 <span>Schedule Pending</span>
@@ -657,36 +570,14 @@ const AdminCourseRoster = () => {
                           </div>
                         ) : rejected ? (
                           <div
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '0.35rem',
-                              padding: '0.3rem 0.65rem',
-                              background: 'rgba(244, 63, 94, 0.12)',
-                              border: '1px solid rgba(244, 63, 94, 0.3)',
-                              borderRadius: 'var(--radius-full)',
-                              color: '#fda4af',
-                              fontSize: '0.8rem',
-                              fontWeight: 700,
-                            }}
+                            className="admin-course-roster-s57" 
                           >
                             <XCircle size={14} color="#f43f5e" />
                             <span>Not Shortlisted</span>
                           </div>
                         ) : (
                           <div
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '0.35rem',
-                              padding: '0.3rem 0.65rem',
-                              background: 'rgba(245, 158, 11, 0.12)',
-                              border: '1px solid rgba(245, 158, 11, 0.3)',
-                              borderRadius: 'var(--radius-full)',
-                              color: '#fcd34d',
-                              fontSize: '0.8rem',
-                              fontWeight: 600,
-                            }}
+                            className="admin-course-roster-s58" 
                           >
                             <Clock size={14} color="#f59e0b" />
                             <span>Under Review</span>
@@ -695,56 +586,38 @@ const AdminCourseRoster = () => {
                       </td>
 
                       {/* Enrolled At Date */}
-                      <td style={{ padding: '0.85rem 0.75rem', color: 'var(--text-secondary)', fontSize: '0.82rem' }}>
+                      <td className="admin-course-roster-s59" >
                         {formatDate(student.enrolled_at)}
                       </td>
 
                       {/* Resume Document Link */}
-                      <td style={{ padding: '0.85rem 0.75rem' }}>
+                      <td className="admin-course-roster-s34" >
                         {student.resume_path ? (
                           <a
                             href={getResumeUrl(student.resume_path)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn btn-secondary btn-sm"
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '0.4rem',
-                              color: '#818cf8',
-                              borderColor: 'rgba(99, 102, 241, 0.4)',
-                              fontSize: '0.78rem',
-                            }}
+                            className="btn btn-secondary btn-sm admin-course-roster-s60"
+                           
                           >
                             <FileText size={14} />
                             <span>Resume</span>
                             <ExternalLink size={12} />
                           </a>
                         ) : (
-                          <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>No file</span>
+                          <span className="admin-course-roster-s47" >No file</span>
                         )}
                       </td>
 
                       {/* Action buttons (Schedule & Delete) */}
-                      <td style={{ padding: '0.65rem 0.75rem', textAlign: 'center', verticalAlign: 'middle' }}>
-                        <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'stretch', gap: '0.35rem', minWidth: '108px' }}>
+                      <td className="admin-course-roster-s61" >
+                        <div className="admin-course-roster-s62" >
                           {/* 1) Schedule / Reschedule */}
                           {shortlisted && (
                             <button
                               onClick={() => openScheduleModalSingle(student)}
-                              className="btn btn-secondary btn-sm"
-                              style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                gap: '0.35rem',
-                                padding: '0.28rem 0.55rem',
-                                fontSize: '0.78rem',
-                                color: '#38bdf8',
-                                borderColor: 'rgba(56, 189, 248, 0.4)',
-                                background: student.assignment_datetime ? 'rgba(56, 189, 248, 0.15)' : 'rgba(56, 189, 248, 0.08)',
-                                width: '100%',
-                              }}
+                              className="btn btn-secondary btn-sm admin-course-roster-s63"
+                              style={{ background: student.assignment_datetime ? 'rgba(56, 189, 248, 0.15)' : 'rgba(56, 189, 248, 0.08)' }}
                               title="Schedule Assignment Date & Time + Send Gmail"
                             >
                               <Calendar size={13} />
@@ -759,19 +632,8 @@ const AdminCourseRoster = () => {
                               disabled={sendingEmailUserId === (student.user_id || student.email)}
                               onClick={() => handleSendAssignmentEmail(student)}
                               title="Send official assignment invitation email automatically to candidate"
-                              className="btn btn-secondary btn-sm"
-                              style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                gap: '0.35rem',
-                                padding: '0.28rem 0.55rem',
-                                fontSize: '0.78rem',
-                                color: '#10b981',
-                                borderColor: 'rgba(16, 185, 129, 0.4)',
-                                background: 'rgba(16, 185, 129, 0.08)',
-                                width: '100%',
-                              }}
+                              className="btn btn-secondary btn-sm admin-course-roster-s64"
+                             
                             >
                               <Send size={12} />
                               <span>{sendingEmailUserId === (student.user_id || student.email) ? 'Sending...' : 'Send Email'}</span>
@@ -781,19 +643,8 @@ const AdminCourseRoster = () => {
                           {/* 2) Edit */}
                           <button
                             onClick={() => openEditModal(student)}
-                            className="btn btn-secondary btn-sm"
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              gap: '0.35rem',
-                              padding: '0.28rem 0.55rem',
-                              fontSize: '0.78rem',
-                              color: '#c084fc',
-                              borderColor: 'rgba(192, 132, 252, 0.4)',
-                              background: 'rgba(192, 132, 252, 0.08)',
-                              width: '100%',
-                            }}
+                            className="btn btn-secondary btn-sm admin-course-roster-s65"
+                           
                             title="Edit candidate details in database"
                           >
                             <Edit2 size={13} />
@@ -804,19 +655,8 @@ const AdminCourseRoster = () => {
                           <button
                             onClick={() => handleDeleteEnrollment(student.user_id, student.name)}
                             disabled={isBusy}
-                            className="btn btn-secondary btn-sm"
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              gap: '0.35rem',
-                              padding: '0.25rem 0.55rem',
-                              fontSize: '0.75rem',
-                              color: '#fda4af',
-                              borderColor: 'rgba(244, 63, 94, 0.3)',
-                              background: 'rgba(244, 63, 94, 0.06)',
-                              width: '100%',
-                            }}
+                            className="btn btn-secondary btn-sm admin-course-roster-s66"
+                           
                             title="Delete enrollment"
                           >
                             <Trash2 size={13} />
@@ -847,39 +687,32 @@ const AdminCourseRoster = () => {
         >
           <form onSubmit={handleScheduleSubmit}>
             <div
-              style={{
-                padding: '0.85rem 1rem',
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(56, 189, 248, 0.1)',
-                border: '1px solid rgba(56, 189, 248, 0.25)',
-                marginBottom: '1.25rem',
-                fontSize: '0.85rem',
-              }}
+              className="admin-course-roster-s67" 
             >
               {scheduleTarget ? (
                 <div>
-                  <div style={{ fontWeight: 700, color: '#f0f9ff' }}>
+                  <div className="admin-course-roster-s68" >
                     Candidate: {scheduleTarget.name} ({scheduleTarget.email})
                   </div>
-                  <div style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', marginTop: '2px' }}>
-                    Course Track: <strong style={{ color: '#fff' }}>{course_title}</strong>
+                  <div className="admin-course-roster-s69" >
+                    Course Track: <strong className="admin-course-roster-s70" >{course_title}</strong>
                   </div>
                 </div>
               ) : (
                 <div>
-                  <div style={{ fontWeight: 700, color: '#f0f9ff' }}>
+                  <div className="admin-course-roster-s68" >
                     Broadcast to All Shortlisted Candidates ({shortlistedCount})
                   </div>
-                  <div style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', marginTop: '2px' }}>
+                  <div className="admin-course-roster-s69" >
                     An official Gmail will be dispatched to each shortlisted student with the scheduled date, time, policy rules, and test link.
                   </div>
                 </div>
               )}
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
+            <div className="admin-course-roster-s71" >
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
+                <label className="admin-course-roster-s72" >
                   Assignment Date & Time *
                 </label>
                 <input
@@ -889,21 +722,12 @@ const AdminCourseRoster = () => {
                   onChange={(e) =>
                     setScheduleFormData({ ...scheduleFormData, assignment_datetime: e.target.value })
                   }
-                  style={{
-                    width: '100%',
-                    padding: '0.65rem 0.85rem',
-                    background: 'var(--bg-surface-elevated)',
-                    border: '1px solid var(--border-medium)',
-                    borderRadius: 'var(--radius-md)',
-                    color: '#fff',
-                    fontSize: '0.9rem',
-                    colorScheme: 'dark',
-                  }}
+                  className="admin-course-roster-s73" 
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
+                <label className="admin-course-roster-s72" >
                   Duration (Minutes)
                 </label>
                 <input
@@ -931,21 +755,13 @@ const AdminCourseRoster = () => {
                       setScheduleFormData({ ...scheduleFormData, duration_minutes: 60 });
                     }
                   }}
-                  style={{
-                    width: '100%',
-                    padding: '0.65rem 0.85rem',
-                    background: 'var(--bg-surface-elevated)',
-                    border: '1px solid var(--border-medium)',
-                    borderRadius: 'var(--radius-md)',
-                    color: '#fff',
-                    fontSize: '0.9rem',
-                  }}
+                  className="admin-course-roster-s74" 
                 />
               </div>
             </div>
 
-            <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
+            <div className="admin-course-roster-s75" >
+              <label className="admin-course-roster-s72" >
                 Assignment Policy & Proctoring Guidelines *
               </label>
               <textarea
@@ -955,34 +771,15 @@ const AdminCourseRoster = () => {
                 onChange={(e) =>
                   setScheduleFormData({ ...scheduleFormData, assignment_policy: e.target.value })
                 }
-                style={{
-                  width: '100%',
-                  padding: '0.65rem 0.85rem',
-                  background: 'var(--bg-surface-elevated)',
-                  border: '1px solid var(--border-medium)',
-                  borderRadius: 'var(--radius-md)',
-                  color: '#fff',
-                  fontSize: '0.85rem',
-                  lineHeight: 1.5,
-                  resize: 'vertical',
-                }}
+                className="admin-course-roster-s76" 
               />
-              <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}>
+              <p className="admin-course-roster-s77" >
                 Included in the email and candidate portal before launching the assessment simulation.
               </p>
             </div>
 
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: '0.75rem',
-                padding: '0.85rem 1rem',
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(16, 185, 129, 0.08)',
-                border: '1px solid rgba(16, 185, 129, 0.25)',
-                marginBottom: '1.5rem',
-              }}
+              className="admin-course-roster-s78" 
             >
               <input
                 type="checkbox"
@@ -991,17 +788,17 @@ const AdminCourseRoster = () => {
                 onChange={(e) =>
                   setScheduleFormData({ ...scheduleFormData, send_email: e.target.checked })
                 }
-                style={{ marginTop: '0.2rem', accentColor: '#10b981', cursor: 'pointer' }}
+                className="admin-course-roster-s79" 
               />
-              <label htmlFor="rosterSendGmailCheck" style={{ fontSize: '0.82rem', color: '#e5e7eb', cursor: 'pointer' }}>
-                <strong style={{ color: '#34d399' }}>Dispatch Gmail Notification Automatically</strong>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.75rem', marginTop: '2px' }}>
+              <label htmlFor="rosterSendGmailCheck" className="admin-course-roster-s80" >
+                <strong className="admin-course-roster-s81" >Dispatch Gmail Notification Automatically</strong>
+                <p className="admin-course-roster-s82" >
                   Sends an official email with scheduled date & time, policy guidelines, and test link.
                 </p>
               </label>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+            <div className="admin-course-roster-s83" >
               <Button type="button" variant="secondary" onClick={() => setIsScheduleModalOpen(false)}>
                 Cancel
               </Button>
@@ -1024,12 +821,12 @@ const AdminCourseRoster = () => {
           onClose={() => setEditingStudent(null)}
           title={`Edit Candidate: ${editingStudent.name}`}
         >
-          <form onSubmit={handleEditSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', margin: 0 }}>
-              Course: <strong style={{ color: '#fff' }}>{rosterData?.course_title}</strong>
+          <form onSubmit={handleEditSubmit} className="admin-course-roster-s84" >
+            <p className="admin-course-roster-s85" >
+              Course: <strong className="admin-course-roster-s70" >{rosterData?.course_title}</strong>
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+            <div className="admin-course-roster-s86" >
               <Input
                 id="editName"
                 label="Candidate Full Name *"
@@ -1047,7 +844,7 @@ const AdminCourseRoster = () => {
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+            <div className="admin-course-roster-s86" >
               <Input
                 id="editCollege"
                 label="College / Institute"
@@ -1064,23 +861,15 @@ const AdminCourseRoster = () => {
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+            <div className="admin-course-roster-s86" >
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
+                <label className="admin-course-roster-s72" >
                   Application Status *
                 </label>
                 <select
                   value={editFormData.application_status}
                   onChange={(e) => setEditFormData({ ...editFormData, application_status: e.target.value })}
-                  style={{
-                    width: '100%',
-                    padding: '0.65rem 0.85rem',
-                    background: 'var(--bg-surface-elevated)',
-                    border: '1px solid var(--border-medium)',
-                    borderRadius: 'var(--radius-md)',
-                    color: '#fff',
-                    fontSize: '0.9rem',
-                  }}
+                  className="admin-course-roster-s74" 
                 >
                   <option value="shortlisted">Shortlisted (Passed threshold)</option>
                   <option value="rejected">Not Shortlisted (Rejected)</option>
@@ -1108,7 +897,7 @@ const AdminCourseRoster = () => {
               placeholder="e.g. 482910"
             />
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>
+            <div className="admin-course-roster-s87" >
               <Button type="button" variant="secondary" onClick={() => setEditingStudent(null)}>
                 Cancel
               </Button>

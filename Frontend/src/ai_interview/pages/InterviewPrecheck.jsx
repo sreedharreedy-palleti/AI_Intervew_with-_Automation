@@ -19,6 +19,7 @@ import Badge from '@/components/common/Badge';
 import Button from '@/components/common/Button';
 import interviewApi from '@/api/interviewApi';
 import { useAuth } from '@/hooks/useAuth';
+import './InterviewPrecheck.css';
 
 const InterviewPrecheck = ({
   interviewToken,
@@ -224,105 +225,73 @@ const InterviewPrecheck = ({
   const isReadyToProceed = cameraStatus === 'active' && (isMicOptional || audioStatus === 'active');
 
   return (
-    <div style={{ maxWidth: '820px', margin: '1.5rem auto', padding: '0 1rem' }}>
-      <Card elevated style={{ position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '4px', background: 'linear-gradient(90deg, #10b981, #06b6d4, #6366f1)' }} />
+    <div className="interview-precheck-s1" >
+      <Card elevated className="interview-precheck-s2" >
+        <div className="interview-precheck-s3"  />
 
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '1.75rem', marginTop: '0.5rem' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.25rem 0.75rem', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: 'var(--radius-full)', color: '#6ee7b7', fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.75rem' }}>
+        <div className="interview-precheck-s4" >
+          <div className="interview-precheck-s5" >
             <ShieldCheck size={14} />
             <span>STAGE 2: AI TECHNICAL INTERVIEW PRECHECK</span>
           </div>
-          <h2 style={{ fontSize: '1.85rem', fontWeight: 800, margin: '0 0 0.4rem 0' }}>
+          <h2 className="interview-precheck-s6" >
             Camera & Microphone Verification
           </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', maxWidth: '600px', margin: '0 auto', lineHeight: 1.5 }}>
-            Before launching the live AI interview for <strong style={{ color: '#fff' }}>{courseTitle}</strong>, verify that your webcam video and microphone audio stream are active.
+          <p className="interview-precheck-s7" >
+            Before launching the live AI interview for <strong className="interview-precheck-s8" >{courseTitle}</strong>, verify that your webcam video and microphone audio stream are active.
           </p>
         </div>
 
         {/* Grid Preview & Controls */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem', marginBottom: '1.75rem' }}>
+        <div className="interview-precheck-s9" >
           {/* Live Video Preview Tile */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div className="interview-precheck-s10" >
             <div
-              style={{
-                width: '100%',
-                aspectRatio: '4/3',
-                background: '#090d16',
-                borderRadius: 'var(--radius-lg)',
-                border: cameraStatus === 'active' ? '2px solid rgba(16, 185, 129, 0.6)' : '2px dashed var(--border-medium)',
-                overflow: 'hidden',
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: cameraStatus === 'active' ? '0 0 25px rgba(16, 185, 129, 0.15)' : 'none',
-              }}
+              className="interview-precheck-s11" style={{ border: cameraStatus === 'active' ? '2px solid rgba(16, 185, 129, 0.6)' : '2px dashed var(--border-medium)', boxShadow: cameraStatus === 'active' ? '0 0 25px rgba(16, 185, 129, 0.15)' : 'none' }}
             >
               <video
                 ref={videoRef}
                 autoPlay
                 playsInline
                 muted
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  display: cameraStatus === 'active' ? 'block' : 'none',
-                  transform: 'scaleX(-1)', // Mirror effect for natural preview
-                }}
+                className="interview-precheck-s12" style={{ display: cameraStatus === 'active' ? 'block' : 'none' }}
               />
-              <canvas ref={canvasRef} style={{ display: 'none' }} />
+              <canvas ref={canvasRef} className="interview-precheck-s13"  />
 
               {cameraStatus === 'checking' && (
-                <div style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
-                  <RefreshCw size={28} className="animate-spin" style={{ margin: '0 auto 0.5rem auto' }} />
-                  <p style={{ fontSize: '0.85rem', margin: 0 }}>Accessing camera feed...</p>
+                <div className="interview-precheck-s14" >
+                  <RefreshCw size={28} className="animate-spin interview-precheck-s15" />
+                  <p className="interview-precheck-s16" >Accessing camera feed...</p>
                 </div>
               )}
 
               {cameraStatus === 'error' && (
-                <div style={{ textAlign: 'center', padding: '1rem', color: '#f87171' }}>
-                  <CameraOff size={32} style={{ margin: '0 auto 0.5rem auto' }} />
-                  <p style={{ fontSize: '0.82rem', margin: 0 }}>{cameraError || 'Camera unavailable'}</p>
+                <div className="interview-precheck-s17" >
+                  <CameraOff size={32} className="interview-precheck-s15"  />
+                  <p className="interview-precheck-s18" >{cameraError || 'Camera unavailable'}</p>
                 </div>
               )}
 
               {/* Status Badge overlay */}
               {cameraStatus === 'active' && (
                 <div
-                  style={{
-                    position: 'absolute',
-                    top: '10px',
-                    left: '10px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.35rem',
-                    padding: '0.25rem 0.6rem',
-                    background: 'rgba(0, 0, 0, 0.75)',
-                    backdropFilter: 'blur(6px)',
-                    borderRadius: 'var(--radius-full)',
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    color: '#6ee7b7',
-                  }}
+                  className="interview-precheck-s19" 
                 >
-                  <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#10b981', boxShadow: '0 0 6px #10b981' }} />
+                  <span className="interview-precheck-s20"  />
                   <span>Webcam Active</span>
                 </div>
               )}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', marginTop: '0.65rem' }}>
-              <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                Candidate: <strong style={{ color: '#fff' }}>{candidateName || 'Candidate'}</strong>
+            <div className="interview-precheck-s21" >
+              <span className="interview-precheck-s22" >
+                Candidate: <strong className="interview-precheck-s8" >{candidateName || 'Candidate'}</strong>
               </span>
               <button
                 type="button"
                 onClick={initMedia}
-                style={{ background: 'transparent', border: 'none', color: 'var(--primary)', fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem' }}
+                className="interview-precheck-s23" 
               >
                 <RefreshCw size={12} />
                 <span>Retry Devices</span>
@@ -331,20 +300,20 @@ const InterviewPrecheck = ({
           </div>
 
           {/* Device Checklist & Audio Meter Tile */}
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <div className="interview-precheck-s24" >
+            <div className="interview-precheck-s25" >
               {/* Item 1: Camera */}
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', padding: '0.85rem', background: 'rgba(255, 255, 255, 0.03)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
+              <div className="interview-precheck-s26" >
                 {cameraStatus === 'active' ? (
-                  <CheckCircle2 size={20} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <CheckCircle2 size={20} color="#10b981" className="interview-precheck-s27"  />
                 ) : (
-                  <CameraOff size={20} color="#f43f5e" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <CameraOff size={20} color="#f43f5e" className="interview-precheck-s27"  />
                 )}
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#fff' }}>
+                  <div className="interview-precheck-s28" >
                     Camera Access Verified
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
+                  <div className="interview-precheck-s29" >
                     {cameraStatus === 'active'
                       ? 'HD Video stream active. Clear visibility confirmed.'
                       : 'Webcam not detected. Please grant browser camera access.'}
@@ -354,64 +323,43 @@ const InterviewPrecheck = ({
 
               {/* Item 2: Microphone & Decibel Meter */}
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '0.75rem',
-                  padding: '0.85rem',
-                  background: isMicOptional && audioStatus !== 'active'
+                className="interview-precheck-s30" style={{ background: isMicOptional && audioStatus !== 'active'
                     ? 'rgba(56, 189, 248, 0.06)'
-                    : 'rgba(255, 255, 255, 0.03)',
-                  borderRadius: 'var(--radius-md)',
-                  border: isMicOptional && audioStatus !== 'active'
+                    : 'rgba(255, 255, 255, 0.03)', border: isMicOptional && audioStatus !== 'active'
                     ? '1px solid rgba(56, 189, 248, 0.3)'
-                    : '1px solid var(--border-subtle)',
-                }}
+                    : '1px solid var(--border-subtle)' }}
               >
                 {audioStatus === 'active' ? (
-                  <CheckCircle2 size={20} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <CheckCircle2 size={20} color="#10b981" className="interview-precheck-s27"  />
                 ) : isMicOptional ? (
-                  <Volume2 size={20} color="#38bdf8" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <Volume2 size={20} color="#38bdf8" className="interview-precheck-s27"  />
                 ) : (
-                  <MicOff size={20} color="#f43f5e" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <MicOff size={20} color="#f43f5e" className="interview-precheck-s27"  />
                 )}
-                <div style={{ width: '100%' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem' }}>
-                    <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#fff' }}>
+                <div className="interview-precheck-s31" >
+                  <div className="interview-precheck-s32" >
+                    <span className="interview-precheck-s28" >
                       Microphone Access & Volume
                     </span>
                     {audioStatus === 'active' ? (
-                      <Badge variant={audioLevel > 15 ? 'success' : 'primary'} style={{ fontSize: '0.7rem' }}>
+                      <Badge variant={audioLevel > 15 ? 'success' : 'primary'} className="interview-precheck-s33" >
                         {audioLevel > 15 ? 'Sound Detected' : 'Listening...'}
                       </Badge>
                     ) : isMicOptional ? (
                       <span
-                        style={{
-                          fontSize: '0.7rem',
-                          fontWeight: 700,
-                          padding: '0.2rem 0.5rem',
-                          borderRadius: '12px',
-                          background: 'rgba(56, 189, 248, 0.15)',
-                          color: '#38bdf8',
-                          border: '1px solid rgba(56, 189, 248, 0.3)',
-                        }}
+                        className="interview-precheck-s34" 
                       >
                         Optional / Bypassable
                       </span>
                     ) : (
-                      <Badge variant="danger" style={{ fontSize: '0.7rem' }}>
+                      <Badge variant="danger" className="interview-precheck-s33" >
                         Required
                       </Badge>
                     )}
                   </div>
 
                   <p
-                    style={{
-                      fontSize: '0.8rem',
-                      color: isMicOptional && audioStatus !== 'active' ? '#7dd3fc' : 'var(--text-secondary)',
-                      margin: '0.3rem 0 0.6rem 0',
-                      lineHeight: 1.4,
-                    }}
+                    className="interview-precheck-s35" style={{ color: isMicOptional && audioStatus !== 'active' ? '#7dd3fc' : 'var(--text-secondary)' }}
                   >
                     {isMicOptional
                       ? (audioStatus === 'active'
@@ -421,28 +369,22 @@ const InterviewPrecheck = ({
                   </p>
 
                   {/* Volume Level Meter Bar */}
-                  <div style={{ height: '8px', width: '100%', background: 'rgba(255, 255, 255, 0.08)', borderRadius: '999px', overflow: 'hidden' }}>
+                  <div className="interview-precheck-s36" >
                     <div
-                      style={{
-                        height: '100%',
-                        width: `${audioLevel}%`,
-                        background: audioLevel > 50 ? '#10b981' : (audioLevel > 15 ? '#38bdf8' : '#6366f1'),
-                        borderRadius: '999px',
-                        transition: 'width 0.1s ease',
-                      }}
+                      className="interview-precheck-s37" style={{ width: `${audioLevel}%`, background: audioLevel > 50 ? '#10b981' : (audioLevel > 15 ? '#38bdf8' : '#6366f1') }}
                     />
                   </div>
                 </div>
               </div>
 
               {/* Item 3: Browser & System Compatibility */}
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', padding: '0.85rem', background: 'rgba(255, 255, 255, 0.03)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
-                <MonitorCheck size={20} color="#38bdf8" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <div className="interview-precheck-s26" >
+                <MonitorCheck size={20} color="#38bdf8" className="interview-precheck-s27"  />
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#fff' }}>
+                  <div className="interview-precheck-s28" >
                     Google Chrome Optimized
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
+                  <div className="interview-precheck-s29" >
                     Web Speech API, media recorder, and live AI streaming enabled.
                   </div>
                 </div>
@@ -451,33 +393,22 @@ const InterviewPrecheck = ({
 
             {/* Error banner if any */}
             {errorMessage && (
-              <div style={{ marginTop: '1rem', padding: '0.65rem 0.85rem', background: 'rgba(244, 63, 94, 0.1)', border: '1px solid rgba(244, 63, 94, 0.3)', borderRadius: 'var(--radius-md)', color: '#fda4af', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div className="interview-precheck-s38" >
                 <AlertTriangle size={15} color="#f43f5e" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
             {/* Start Button */}
-            <div style={{ marginTop: '1.25rem' }}>
+            <div className="interview-precheck-s39" >
               <button
                 type="button"
                 onClick={handleVerifyAndStart}
                 disabled={!isReadyToProceed || isVerifying}
-                className="btn btn-primary btn-block"
-                style={{
-                  padding: '0.85rem 1.25rem',
-                  fontSize: '1rem',
-                  fontWeight: 700,
-                  background: isReadyToProceed
+                className="btn btn-primary btn-block interview-precheck-s40"
+                style={{ background: isReadyToProceed
                     ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
-                    : 'rgba(255, 255, 255, 0.08)',
-                  cursor: isReadyToProceed ? 'pointer' : 'not-allowed',
-                  boxShadow: isReadyToProceed ? '0 4px 18px rgba(16, 185, 129, 0.35)' : 'none',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '0.5rem',
-                }}
+                    : 'rgba(255, 255, 255, 0.08)', cursor: isReadyToProceed ? 'pointer' : 'not-allowed', boxShadow: isReadyToProceed ? '0 4px 18px rgba(16, 185, 129, 0.35)' : 'none' }}
               >
                 {isVerifying ? (
                   <>

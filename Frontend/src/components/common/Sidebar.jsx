@@ -14,6 +14,7 @@ import {
   FileBarChart,
 } from 'lucide-react';
 import Badge from './Badge';
+import './Sidebar.css';
 
 const Sidebar = () => {
   const { user, logout } = useAuth();
@@ -59,68 +60,22 @@ const Sidebar = () => {
 
   return (
     <aside
-      style={{
-        width: '260px',
-        minWidth: '260px',
-        maxWidth: '260px',
-        height: '100vh',
-        maxHeight: '100vh',
-        background: '#0d131f',
-        borderRight: '1px solid var(--border-subtle)',
-        display: 'flex',
-        flexDirection: 'column',
-        flexShrink: 0,
-        position: 'sticky',
-        top: 0,
-        left: 0,
-        zIndex: 40,
-        overflow: 'hidden',
-      }}
+      className="sidebar-s1" 
     >
-      <style>{`
-        .sidebar-scrollable-nav::-webkit-scrollbar {
-          width: 4px;
-        }
-        .sidebar-scrollable-nav::-webkit-scrollbar-track {
-          background: transparent;
-        }
-        .sidebar-scrollable-nav::-webkit-scrollbar-thumb {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 4px;
-        }
-        .sidebar-scrollable-nav::-webkit-scrollbar-thumb:hover {
-          background: rgba(255, 255, 255, 0.25);
-        }
-      `}</style>
+      
 
       {/* Brand Header (Fixed at Top) */}
       <div
-        style={{
-          padding: '1.5rem',
-          borderBottom: '1px solid var(--border-subtle)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.75rem',
-          flexShrink: 0,
-        }}
+        className="sidebar-s2" 
       >
         <div
-          style={{
-            width: '38px',
-            height: '38px',
-            borderRadius: '10px',
-            background: 'linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 4px 14px rgba(139, 92, 246, 0.4)',
-          }}
+          className="sidebar-s3" 
         >
           <Sparkles size={20} color="#ffffff" />
         </div>
         <div>
-          <h2 style={{ fontSize: '1.05rem', fontWeight: 800 }}>Admin Portal</h2>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '2px' }}>
+          <h2 className="sidebar-s4" >Admin Portal</h2>
+          <div className="sidebar-s5" >
             <Badge variant="warning">Super Admin</Badge>
           </div>
         </div>
@@ -128,26 +83,11 @@ const Sidebar = () => {
 
       {/* Navigation List (Scrollable Area) */}
       <nav
-        className="sidebar-scrollable-nav"
-        style={{
-          padding: '1.25rem 0.85rem',
-          flex: 1,
-          overflowY: 'auto',
-          minHeight: 0,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '0.4rem',
-        }}
+        className="sidebar-scrollable-nav sidebar-s6"
+       
       >
         <div
-          style={{
-            fontSize: '0.75rem',
-            fontWeight: 700,
-            textTransform: 'uppercase',
-            color: 'var(--text-muted)',
-            padding: '0.4rem 0.75rem',
-            letterSpacing: '0.05em',
-          }}
+          className="sidebar-s7" 
         >
           Management
         </div>
@@ -176,30 +116,14 @@ const Sidebar = () => {
         ))}
 
         <div
-          style={{
-            fontSize: '0.75rem',
-            fontWeight: 700,
-            textTransform: 'uppercase',
-            color: 'var(--text-muted)',
-            padding: '0.8rem 0.75rem 0.4rem',
-            letterSpacing: '0.05em',
-          }}
+          className="sidebar-s8" 
         >
           Quick Links
         </div>
 
         <Link
           to="/courses"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.75rem',
-            padding: '0.75rem 0.85rem',
-            borderRadius: 'var(--radius-md)',
-            fontSize: '0.9rem',
-            color: 'var(--text-muted)',
-            transition: 'color var(--transition-fast)',
-          }}
+          className="sidebar-s9" 
         >
           <ArrowLeft size={16} />
           <span>Candidate Catalog</span>
@@ -208,36 +132,19 @@ const Sidebar = () => {
 
       {/* Footer User Info & Logout (Fixed at Bottom) */}
       <div
-        style={{
-          padding: '1.25rem',
-          borderTop: '1px solid var(--border-subtle)',
-          background: 'rgba(0, 0, 0, 0.25)',
-          flexShrink: 0,
-          marginTop: 'auto',
-        }}
+        className="sidebar-s10" 
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.85rem' }}>
+        <div className="sidebar-s11" >
           <div
-            style={{
-              width: '32px',
-              height: '32px',
-              borderRadius: '50%',
-              background: '#8b5cf6',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#fff',
-              fontWeight: 700,
-              fontSize: '0.85rem',
-            }}
+            className="sidebar-s12" 
           >
             {user?.name ? user.name[0].toUpperCase() : 'A'}
           </div>
-          <div style={{ overflow: 'hidden' }}>
-            <p style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
+          <div className="sidebar-s13" >
+            <p className="sidebar-s14" >
               {user?.name || 'Administrator'}
             </p>
-            <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
+            <p className="sidebar-s15" >
               {user?.email}
             </p>
           </div>
@@ -245,8 +152,8 @@ const Sidebar = () => {
 
         <button
           onClick={handleLogout}
-          className="btn btn-secondary btn-sm btn-block"
-          style={{ justifyContent: 'center' }}
+          className="btn btn-secondary btn-sm btn-block sidebar-s16"
+         
         >
           <LogOut size={15} />
           <span>Exit Admin Session</span>

@@ -1,0 +1,59 @@
+.course-syllabus-section-s1 {
+  margin-bottom: 2rem;
+}
+
+.course-syllabus-section-s2 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.course-syllabus-section-s3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.course-syllabus-section-s4 {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.course-syllabus-section-s5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.course-syllabus-section-s6 {
+  padding: 0.85rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-md);
+}
+
+.course-syllabus-section-s7 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 0.2rem;
+}
+
+.course-syllabus-section-s8 {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.course-syllabus-section-s9 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #10b981;
+  margin-bottom: 0.2rem;
+}
+
+.course-syllabus-section-s10 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #06b6d4;
+  margin-bottom: 0.2rem;
+}

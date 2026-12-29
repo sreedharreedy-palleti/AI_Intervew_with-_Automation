@@ -1,0 +1,85 @@
+.enrollment-metrics-bar-s1 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.enrollment-metrics-bar-s2 {
+  padding: 1.25rem;
+}
+
+.enrollment-metrics-bar-s3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.enrollment-metrics-bar-s4 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-top: 0.4rem;
+}
+
+.enrollment-metrics-bar-s5 {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.2rem;
+}
+
+.enrollment-metrics-bar-s6 {
+  padding: 1.25rem;
+  border-left: 3px solid #10b981;
+}
+
+.enrollment-metrics-bar-s7 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-top: 0.4rem;
+  color: #10b981;
+}
+
+.enrollment-metrics-bar-s8 {
+  font-size: 0.75rem;
+  color: #10b981;
+  margin-top: 0.2rem;
+}
+
+.enrollment-metrics-bar-s9 {
+  padding: 1.25rem;
+  border-left: 3px solid #f43f5e;
+}
+
+.enrollment-metrics-bar-s10 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-top: 0.4rem;
+  color: #f43f5e;
+}
+
+.enrollment-metrics-bar-s11 {
+  font-size: 0.75rem;
+  color: #f43f5e;
+  margin-top: 0.2rem;
+}
+
+.enrollment-metrics-bar-s12 {
+  padding: 1.25rem;
+  border-left: 3px solid #f59e0b;
+}
+
+.enrollment-metrics-bar-s13 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-top: 0.4rem;
+  color: #f59e0b;
+}
+
+.enrollment-metrics-bar-s14 {
+  font-size: 0.75rem;
+  color: #f59e0b;
+  margin-top: 0.2rem;
+}

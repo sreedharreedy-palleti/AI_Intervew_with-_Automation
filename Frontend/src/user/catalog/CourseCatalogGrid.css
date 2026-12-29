@@ -1,0 +1,21 @@
+.course-catalog-grid-s1 {
+  padding: 3rem 2rem;
+  text-align: center;
+  max-width: 500px;
+  margin: 2rem auto;
+}
+
+.course-catalog-grid-s2 {
+  margin: 0 auto 1rem;
+}
+
+.course-catalog-grid-s3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.course-catalog-grid-s4 {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}

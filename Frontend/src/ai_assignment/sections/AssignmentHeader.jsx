@@ -2,6 +2,7 @@ import React from 'react';
 import { BrainCircuit, Clock, Send } from 'lucide-react';
 import Badge from '@/components/common/Badge';
 import Button from '@/components/common/Button';
+import './AssignmentHeader.css';
 
 const AssignmentHeader = ({
   courseTitle,
@@ -17,14 +18,14 @@ const AssignmentHeader = ({
           <BrainCircuit size={24} />
         </div>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem' }}>
-            <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f9fafb' }}>
+          <div className="assignment-header-s1" >
+            <h2 className="assignment-header-s2" >
               {courseTitle || 'AI Technical Assessment'}
             </h2>
             <Badge variant="success">Shortlisted Candidate</Badge>
           </div>
-          <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-            Candidate: <strong style={{ color: '#e5e7eb' }}>{candidateName}</strong> • Powered by Gemini AI
+          <p className="assignment-header-s3" >
+            Candidate: <strong className="assignment-header-s4" >{candidateName}</strong> • Powered by Gemini AI
           </p>
         </div>
       </div>

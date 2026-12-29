@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Sparkles, ShieldCheck } from 'lucide-react';
+import './AuthLayout.css';
 
 const AuthLayout = ({
   children,
@@ -13,66 +14,36 @@ const AuthLayout = ({
 }) => {
   return (
     <div
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '1.25rem 1rem',
-        position: 'relative',
-      }}
+      className="auth-layout-s1" 
     >
       {/* Top Floating Logo */}
       <Link
         to="/"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.6rem',
-          marginBottom: '1.25rem',
-          textDecoration: 'none',
-        }}
+        className="auth-layout-s2" 
       >
         <div
-          style={{
-            width: '42px',
-            height: '42px',
-            borderRadius: '12px',
-            background: isAdminFlow
+          className="auth-layout-s3" style={{ background: isAdminFlow
               ? 'linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)'
-              : 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 8px 20px rgba(99, 102, 241, 0.4)',
-          }}
+              : 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)' }}
         >
           {isAdminFlow ? <ShieldCheck size={24} color="#fff" /> : <Sparkles size={24} color="#fff" />}
         </div>
-        <span style={{ fontSize: '1.4rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
+        <span className="auth-layout-s4" >
           HirePulse <span className="gradient-text">{isAdminFlow ? 'Admin' : 'AI'}</span>
         </span>
       </Link>
 
       {/* Main Glass Card */}
       <div
-        className="glass-panel animate-scale-up"
-        style={{
-          width: '100%',
-          maxWidth: '460px',
-          padding: '1.75rem',
-          borderRadius: 'var(--radius-xl)',
-          border: '1px solid var(--border-medium)',
-          boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.7)',
-        }}
+        className="glass-panel animate-scale-up auth-layout-s5"
+       
       >
-        <div style={{ marginBottom: '1.25rem', textAlign: 'center' }}>
-          <h2 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: '0.4rem' }}>
+        <div className="auth-layout-s6" >
+          <h2 className="auth-layout-s7" >
             {title}
           </h2>
           {subtitle && (
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+            <p className="auth-layout-s8" >
               {subtitle}
             </p>
           )}
@@ -82,24 +53,13 @@ const AuthLayout = ({
 
         {(footerText || footerLinkText) && (
           <div
-            style={{
-              marginTop: '1.75rem',
-              paddingTop: '1.25rem',
-              borderTop: '1px solid var(--border-subtle)',
-              textAlign: 'center',
-              fontSize: '0.88rem',
-              color: 'var(--text-secondary)',
-            }}
+            className="auth-layout-s9" 
           >
             {footerText}{' '}
             {footerLinkText && (
               <Link
                 to={footerLinkTo}
-                style={{
-                  color: 'var(--primary)',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                }}
+                className="auth-layout-s10" 
               >
                 {footerLinkText}
               </Link>

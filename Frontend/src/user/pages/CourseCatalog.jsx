@@ -18,6 +18,7 @@ import {
   CheckCircle,
   ArrowRight,
 } from 'lucide-react';
+import './CourseCatalog.css';
 
 const CourseCatalog = () => {
   const [courses, setCourses] = useState([]);
@@ -88,55 +89,28 @@ const CourseCatalog = () => {
   };
 
   return (
-    <div className="page-wrapper" style={{ paddingTop: '0.75rem' }}>
+    <div className="page-wrapper course-catalog-s1">
       <div className="app-container">
         {/* Hero Section */}
         <section
-          style={{
-            textAlign: 'center',
-            padding: '0.75rem 1rem 1.5rem',
-            position: 'relative',
-          }}
+          className="course-catalog-s2" 
         >
           <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.35rem 0.85rem',
-              background: 'rgba(99, 102, 241, 0.1)',
-              border: '1px solid var(--border-accent)',
-              borderRadius: 'var(--radius-full)',
-              color: '#a5b4fc',
-              fontSize: '0.82rem',
-              fontWeight: 600,
-              marginBottom: '1rem',
-            }}
+            className="course-catalog-s3" 
           >
             <Sparkles size={15} />
             <span>AI-Driven Technical Assessment & Interview Tracks</span>
           </div>
 
           <h1
-            style={{
-              fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
-              fontWeight: 800,
-              letterSpacing: '-0.03em',
-              marginBottom: '0.75rem',
-              lineHeight: 1.15,
-            }}
+            className="course-catalog-s4" 
           >
             Advance Your Career with{' '}
             <span className="gradient-text">Intelligent Tracks</span>
           </h1>
 
           <p
-            style={{
-              maxWidth: '680px',
-              margin: '0 auto 1.25rem',
-              fontSize: '1.05rem',
-              color: 'var(--text-secondary)',
-            }}
+            className="course-catalog-s5" 
           >
             Explore high-impact engineering courses. Upload your resume for real-time ATS scoring
             and unlock AI-powered interview evaluations.
@@ -144,46 +118,21 @@ const CourseCatalog = () => {
 
           {/* Search Bar */}
           <div
-            className="glass-panel"
-            style={{
-              maxWidth: '460px',
-              width: '100%',
-              margin: '0 auto',
-              padding: '0.5rem 0.75rem',
-              display: 'flex',
-              alignItems: 'center',
-              borderRadius: 'var(--radius-lg)',
-              boxShadow: '0 4px 16px rgba(0, 0, 0, 0.2)',
-            }}
+            className="glass-panel course-catalog-s6"
+           
           >
             {/* Search Input */}
             <div
-              style={{
-                width: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.65rem',
-                padding: '0.45rem 0.85rem',
-                background: 'rgba(0, 0, 0, 0.25)',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--border-subtle)',
-              }}
+              className="course-catalog-s7" 
             >
-              <Search size={18} color="var(--text-muted)" style={{ flexShrink: 0 }} />
+              <Search size={18} color="var(--text-muted)" className="course-catalog-s8"  />
               <input
                 type="text"
                 placeholder="Search courses, skills, or instructors..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleSearchKeyDown}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  outline: 'none',
-                  color: '#fff',
-                  width: '100%',
-                  fontSize: '0.9rem',
-                }}
+                className="course-catalog-s9" 
               />
             </div>
           </div>
@@ -194,17 +143,12 @@ const CourseCatalog = () => {
           <Loader text="Loading available courses..." />
         ) : filteredCourses.length === 0 ? (
           <div
-            className="glass-panel"
-            style={{
-              padding: '3rem',
-              textAlign: 'center',
-              maxWidth: '520px',
-              margin: '2rem auto',
-            }}
+            className="glass-panel course-catalog-s10"
+           
           >
-            <BookOpen size={48} color="var(--text-muted)" style={{ margin: '0 auto 1rem' }} />
-            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>No Courses Found</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+            <BookOpen size={48} color="var(--text-muted)" className="course-catalog-s11"  />
+            <h3 className="course-catalog-s12" >No Courses Found</h3>
+            <p className="course-catalog-s13" >
               {searchQuery
                 ? 'Try adjusting your search criteria.'
                 : 'No courses are currently available. Check back soon or create one in the Admin portal!'}
@@ -215,24 +159,12 @@ const CourseCatalog = () => {
             {filteredCourses.map((course) => (
               <Card
                 key={course.id}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  height: '100%',
-                  position: 'relative',
-                  overflow: 'hidden',
-                }}
+                className="course-catalog-s14" 
               >
                 {/* Course Header */}
                 <div>
                   <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      marginBottom: '0.85rem',
-                    }}
+                    className="course-catalog-s15" 
                   >
                     <Badge variant={getLevelVariant(course.level)}>{course.level}</Badge>
                     {course.is_enrolled && (
@@ -244,27 +176,13 @@ const CourseCatalog = () => {
                   </div>
 
                   <h3
-                    style={{
-                      fontSize: '1.25rem',
-                      fontWeight: 700,
-                      marginBottom: '0.65rem',
-                      lineHeight: 1.3,
-                    }}
+                    className="course-catalog-s16" 
                   >
                     {course.title}
                   </h3>
 
                   <p
-                    style={{
-                      fontSize: '0.88rem',
-                      color: 'var(--text-secondary)',
-                      lineHeight: 1.5,
-                      marginBottom: '1.25rem',
-                      display: '-webkit-box',
-                      WebkitLineClamp: 3,
-                      WebkitBoxOrient: 'vertical',
-                      overflow: 'hidden',
-                    }}
+                    className="course-catalog-s17" 
                   >
                     {course.description}
                   </p>
@@ -273,40 +191,30 @@ const CourseCatalog = () => {
                 {/* Course Meta Info */}
                 <div>
                   <div
-                    style={{
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      gap: '1rem',
-                      padding: '0.85rem 0',
-                      borderTop: '1px solid var(--border-subtle)',
-                      borderBottom: '1px solid var(--border-subtle)',
-                      marginBottom: '1.25rem',
-                      fontSize: '0.82rem',
-                      color: 'var(--text-muted)',
-                    }}
+                    className="course-catalog-s18" 
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <div className="course-catalog-s19" >
                       <User size={14} color="var(--primary)" />
                       <span>{course.instructor}</span>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <div className="course-catalog-s19" >
                       <Clock size={14} color="#06b6d4" />
                       <span>{course.duration_weeks} Weeks</span>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <div className="course-catalog-s19" >
                       <Users size={14} color="#10b981" />
                       <span>{course.enrolled_count} Enrolled</span>
                     </div>
                   </div>
 
                   {/* Actions */}
-                  <div style={{ display: 'flex', gap: '0.65rem' }}>
+                  <div className="course-catalog-s20" >
                     <Link
                       to={`/courses/${course.id}`}
-                      className="btn btn-secondary btn-sm"
-                      style={{ flex: 1, textDecoration: 'none' }}
+                      className="btn btn-secondary btn-sm course-catalog-s21"
+                     
                     >
                       <span>Details</span>
                     </Link>
@@ -314,8 +222,8 @@ const CourseCatalog = () => {
                     {course.is_enrolled ? (
                       <Link
                         to="/my-enrollments"
-                        className="btn btn-outline btn-sm"
-                        style={{ flex: 1.5, textDecoration: 'none' }}
+                        className="btn btn-outline btn-sm course-catalog-s22"
+                       
                       >
                         <CheckCircle size={14} />
                         <span>View Status</span>
@@ -324,7 +232,7 @@ const CourseCatalog = () => {
                       <Button
                         variant="primary"
                         size="sm"
-                        style={{ flex: 1.5 }}
+                        className="course-catalog-s23" 
                         onClick={() => setSelectedCourseForEnroll(course)}
                         icon={<Sparkles size={14} />}
                       >

@@ -6,6 +6,7 @@ import { useToast } from '../../hooks/useToast';
 import Loader from '../../components/common/Loader';
 import { Sparkles, BrainCircuit } from 'lucide-react';
 import MyEnrollmentsList from '../../user/enrollment/MyEnrollmentsList';
+import './MyEnrollments.css';
 
 const DEMO_EMAILS = ['23091a32j4@rgmcet.edu.in'];
 
@@ -40,23 +41,15 @@ const MyEnrollments = () => {
     <div className="page-wrapper">
       <div className="app-container">
         {/* Page Header */}
-        <div style={{ marginBottom: '1rem' }}>
+        <div className="my-enrollments-s1" >
           <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              color: 'var(--primary)',
-              fontSize: '0.85rem',
-              fontWeight: 600,
-              marginBottom: '0.5rem',
-            }}
+            className="my-enrollments-s2" 
           >
             <Sparkles size={16} />
             <span>Candidate Learning Dashboard</span>
           </div>
-          <h1 style={{ fontSize: '2.2rem', fontWeight: 800 }}>My Course Applications</h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', marginTop: '0.25rem' }}>
+          <h1 className="my-enrollments-s3" >My Course Applications</h1>
+          <p className="my-enrollments-s4" >
             Courses and tracks you have submitted candidate resumes for.
           </p>
         </div>
@@ -64,52 +57,24 @@ const MyEnrollments = () => {
         {/* Free AI Interview Demo Experiment Banner for Authorized Test Accounts */}
         {isDemoAccount && (
           <div
-            style={{
-              marginBottom: '0.9rem',
-              padding: '0.9rem 1.1rem',
-              background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.16) 0%, rgba(139, 92, 246, 0.16) 100%)',
-              border: '1px solid rgba(129, 140, 248, 0.45)',
-              borderRadius: 'var(--radius-lg)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '1rem',
-              boxShadow: '0 8px 24px rgba(99, 102, 241, 0.12)',
-            }}
+            className="my-enrollments-s5" 
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div className="my-enrollments-s6" >
               <div
-                style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: '12px',
-                  background: 'rgba(99, 102, 241, 0.25)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#a5b4fc',
-                }}
+                className="my-enrollments-s7" 
               >
                 <BrainCircuit size={26} />
               </div>
               <div>
-                <div style={{ fontWeight: 800, fontSize: '1.05rem', color: '#fff', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div className="my-enrollments-s8" >
                   <span>Unlimited Free Trial Active</span>
                   <span
-                    style={{
-                      fontSize: '0.72rem',
-                      background: '#10b981',
-                      color: '#fff',
-                      padding: '2px 8px',
-                      borderRadius: '10px',
-                      fontWeight: 700,
-                    }}
+                    className="my-enrollments-s9" 
                   >
                     UNLIMITED TRIAL
                   </span>
                 </div>
-                <div style={{ fontSize: '0.85rem', color: '#c7d2fe', marginTop: '3px' }}>
+                <div className="my-enrollments-s10" >
                   Account <strong>{user?.email}</strong> is granted unlimited free retries and test sessions for AI Interviews and Coding Assessments. Normal candidate accounts are strictly restricted to 1 attempt.
                 </div>
               </div>
@@ -117,17 +82,8 @@ const MyEnrollments = () => {
 
             <Link
               to="/interview/start"
-              className="btn btn-primary"
-              style={{
-                textDecoration: 'none',
-                background: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
-                boxShadow: '0 4px 16px rgba(99, 102, 241, 0.45)',
-                fontWeight: 700,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '0.65rem 1.25rem',
-              }}
+              className="btn btn-primary my-enrollments-s11"
+             
             >
               <Sparkles size={16} />
               <span>Launch Live AI Interview</span>

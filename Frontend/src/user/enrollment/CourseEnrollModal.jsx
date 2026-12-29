@@ -22,6 +22,7 @@ import {
   LogIn,
   Clock,
 } from 'lucide-react';
+import './CourseEnrollModal.css';
 
 const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
   const { user, isAuthenticated } = useAuth();
@@ -142,76 +143,49 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
         <div className="animate-fade-in">
           {/* Header Status Card */}
           <div
-            style={{
-              padding: '1.5rem',
-              borderRadius: 'var(--radius-lg)',
-              background:
+            className="course-enroll-modal-s1" style={{ background:
                 result.status === 'shortlisted'
                   ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%)'
-                  : 'linear-gradient(135deg, rgba(244, 63, 94, 0.15) 0%, rgba(245, 158, 11, 0.1) 100%)',
-              border:
+                  : 'linear-gradient(135deg, rgba(244, 63, 94, 0.15) 0%, rgba(245, 158, 11, 0.1) 100%)', border:
                 result.status === 'shortlisted'
                   ? '1px solid rgba(16, 185, 129, 0.4)'
-                  : '1px solid rgba(244, 63, 94, 0.4)',
-              textAlign: 'center',
-              marginBottom: '1.5rem',
-            }}
+                  : '1px solid rgba(244, 63, 94, 0.4)' }}
           >
             {/* Radial Score Indicator */}
             <div
-              style={{
-                width: '90px',
-                height: '90px',
-                borderRadius: '50%',
-                margin: '0 auto 1rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexDirection: 'column',
-                background: '#111827',
-                border: `4px solid ${result.status === 'shortlisted' ? '#10b981' : '#f43f5e'}`,
-                boxShadow:
+              className="course-enroll-modal-s2" style={{ border: `4px solid ${result.status === 'shortlisted' ? '#10b981' : '#f43f5e'}`, boxShadow:
                   result.status === 'shortlisted'
                     ? '0 0 25px rgba(16, 185, 129, 0.35)'
-                    : '0 0 20px rgba(244, 63, 94, 0.3)',
-              }}
+                    : '0 0 20px rgba(244, 63, 94, 0.3)' }}
             >
-              <span style={{ fontSize: '1.5rem', fontWeight: 800, lineHeight: 1 }}>
+              <span className="course-enroll-modal-s3" >
                 {result.ats_score}%
               </span>
-              <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+              <span className="course-enroll-modal-s4" >
                 ATS Match
               </span>
             </div>
 
-            <h4 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '0.35rem' }}>
+            <h4 className="course-enroll-modal-s5" >
               {result.status === 'shortlisted'
                 ? 'Candidate Shortlisted!'
                 : 'Application Needs Alignment'}
             </h4>
-            <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+            <p className="course-enroll-modal-s6" >
               {result.message}
             </p>
           </div>
 
           {/* AI Strengths */}
           {result.strengths && result.strengths.length > 0 && (
-            <div style={{ marginBottom: '1.25rem' }}>
+            <div className="course-enroll-modal-s7" >
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  fontSize: '0.85rem',
-                  fontWeight: 700,
-                  color: '#6ee7b7',
-                  marginBottom: '0.6rem',
-                }}
+                className="course-enroll-modal-s8" 
               >
                 <CheckCircle size={16} />
                 <span>Identified Strengths & Highlights</span>
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+              <div className="course-enroll-modal-s9" >
                 {result.strengths.map((str, idx) => (
                   <Badge key={idx} variant="success">
                     {str}
@@ -223,22 +197,14 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
 
           {/* Missing Skills */}
           {result.missing_skills && result.missing_skills.length > 0 && (
-            <div style={{ marginBottom: '1.5rem' }}>
+            <div className="course-enroll-modal-s10" >
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  fontSize: '0.85rem',
-                  fontWeight: 700,
-                  color: '#fcd34d',
-                  marginBottom: '0.6rem',
-                }}
+                className="course-enroll-modal-s11" 
               >
                 <AlertTriangle size={16} />
                 <span>Identified Skill Gaps to Focus On</span>
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+              <div className="course-enroll-modal-s9" >
                 {result.missing_skills.map((skill, idx) => (
                   <Badge key={idx} variant="warning">
                     {skill}
@@ -250,37 +216,28 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
 
           {/* Interview Scheduling Notice: Admin will assign interview date & time */}
           <div
-            style={{
-              marginTop: '1.25rem',
-              padding: '1.1rem 1.25rem',
-              background: 'rgba(56, 189, 248, 0.08)',
-              border: '1px solid rgba(56, 189, 248, 0.35)',
-              borderRadius: 'var(--radius-md)',
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: '12px',
-            }}
+            className="course-enroll-modal-s12" 
           >
-            <Clock size={22} color="#38bdf8" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <Clock size={22} color="#38bdf8" className="course-enroll-modal-s13"  />
             <div>
-              <div style={{ fontWeight: 700, color: '#f0f9ff', fontSize: '0.92rem', marginBottom: '4px' }}>
+              <div className="course-enroll-modal-s14" >
                 Technical Interview Scheduling Pending
               </div>
-              <p style={{ margin: 0, fontSize: '0.82rem', color: '#cbd5e1', lineHeight: 1.55 }}>
+              <p className="course-enroll-modal-s15" >
                 Your resume has been analyzed and shortlisted! The admissions administrator will review your profile and schedule your official interview date, time slot, and duration. You will receive an email routine once your slot is assigned.
               </p>
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div style={{ marginTop: '1.5rem' }}>
+          <div className="course-enroll-modal-s16" >
             <Button
               variant="primary"
               onClick={() => {
                 handleReset();
                 onClose();
               }}
-              style={{ width: '100%' }}
+              className="course-enroll-modal-s17" 
             >
               Close
             </Button>
@@ -292,21 +249,9 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
           {/* Not authenticated banner */}
           {!isAuthenticated && (
             <div
-              style={{
-                padding: '0.85rem 1rem',
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(99, 102, 241, 0.12)',
-                border: '1px solid rgba(99, 102, 241, 0.35)',
-                color: '#c7d2fe',
-                fontSize: '0.85rem',
-                marginBottom: '1.25rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '0.75rem',
-              }}
+              className="course-enroll-modal-s18" 
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div className="course-enroll-modal-s19" >
                 <LogIn size={16} color="var(--primary)" />
                 <span>You need to sign in as a candidate to submit your resume.</span>
               </div>
@@ -319,32 +264,21 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
           {/* Already Enrolled Banner */}
           {isAlreadyEnrolled && (
             <div
-              style={{
-                padding: '1rem',
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(16, 185, 129, 0.12)',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                color: '#6ee7b7',
-                fontSize: '0.88rem',
-                marginBottom: '1.25rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.75rem',
-              }}
+              className="course-enroll-modal-s20" 
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600 }}>
+              <div className="course-enroll-modal-s21" >
                 <CheckCircle size={18} color="#10b981" />
                 <span>Application Already Submitted</span>
               </div>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.82rem', margin: 0 }}>
+              <p className="course-enroll-modal-s22" >
                 You have already submitted an application with your resume for this course. You can view
                 your application status and access your tracks from your dashboard.
               </p>
               <Link
                 to="/my-enrollments"
-                className="btn btn-secondary btn-sm"
+                className="btn btn-secondary btn-sm course-enroll-modal-s23"
                 onClick={onClose}
-                style={{ alignSelf: 'flex-start' }}
+               
               >
                 <span>Go to My Applications</span>
                 <ArrowRight size={14} />
@@ -355,18 +289,7 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
           {/* Error Banner */}
           {error && !isAlreadyEnrolled && (
             <div
-              style={{
-                padding: '0.75rem 1rem',
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(244, 63, 94, 0.12)',
-                border: '1px solid rgba(244, 63, 94, 0.3)',
-                color: '#fda4af',
-                fontSize: '0.85rem',
-                marginBottom: '1.25rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-              }}
+              className="course-enroll-modal-s24" 
             >
               <AlertCircle size={16} />
               <span>{error}</span>
@@ -375,19 +298,10 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
 
           {!isAlreadyEnrolled && !isSubmitting && (
             <div
-              style={{
-                padding: '0.75rem 1rem',
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(99, 102, 241, 0.08)',
-                border: '1px solid var(--border-accent)',
-                marginBottom: '1.25rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.75rem',
-              }}
+              className="course-enroll-modal-s25" 
             >
               <Sparkles size={20} color="#818cf8" />
-              <div style={{ fontSize: '0.82rem', color: '#c7d2fe' }}>
+              <div className="course-enroll-modal-s26" >
                 Your resume will be parsed and evaluated using Gemini AI against{' '}
                 <strong>{course.title}</strong> prerequisites.
               </div>
@@ -396,30 +310,19 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
 
           {isSubmitting && (
             <div
-              style={{
-                padding: '0.85rem 1rem',
-                borderRadius: 'var(--radius-md)',
-                background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.12) 100%)',
-                border: '1px solid rgba(99, 102, 241, 0.45)',
-                marginBottom: '1.25rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.75rem',
-                color: '#c7d2fe',
-                fontSize: '0.84rem',
-              }}
+              className="course-enroll-modal-s27" 
             >
               <Sparkles size={20} color="#a5b4fc" className="animate-spin" />
               <div>
                 <strong>AI ATS Evaluation in Progress...</strong>
-                <p style={{ margin: '0.2rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                <p className="course-enroll-modal-s28" >
                   Parsing candidate qualifications against syllabus topics. Please keep this modal open.
                 </p>
               </div>
             </div>
           )}
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div className="course-enroll-modal-s29" >
             <Input
               id="fullName"
               label="Full Name"
@@ -443,7 +346,7 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div className="course-enroll-modal-s29" >
             <Input
               id="college"
               label="College / University"
@@ -471,7 +374,7 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
           <div className="form-group">
             <label className="form-label">
               <span>
-                Upload Resume (PDF / DOCX) <span style={{ color: 'var(--accent-rose)' }}>*</span>
+                Upload Resume (PDF / DOCX) <span className="course-enroll-modal-s30" >*</span>
               </span>
             </label>
 
@@ -491,30 +394,30 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
                 id="resumeFileInput"
                 type="file"
                 accept=".pdf,.docx,.doc"
-                style={{ display: 'none' }}
+                className="course-enroll-modal-s31" 
                 onChange={handleFileChange}
                 disabled={isAlreadyEnrolled || isSubmitting}
               />
 
               {resumeFile ? (
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.65rem' }}>
+                <div className="course-enroll-modal-s32" >
                   <FileText size={28} color="#6366f1" />
-                  <div style={{ textAlign: 'left' }}>
-                    <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                  <div className="course-enroll-modal-s33" >
+                    <p className="course-enroll-modal-s34" >
                       {resumeFile.name}
                     </p>
-                    <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                    <p className="course-enroll-modal-s35" >
                       {(resumeFile.size / (1024 * 1024)).toFixed(2)} MB • Ready for AI Parsing
                     </p>
                   </div>
                 </div>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4rem' }}>
+                <div className="course-enroll-modal-s36" >
                   <UploadCloud size={32} color="#818cf8" />
-                  <p style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                  <p className="course-enroll-modal-s34" >
                     Click or drag resume here
                   </p>
-                  <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                  <p className="course-enroll-modal-s35" >
                     Supports PDF, DOCX (Max 10MB)
                   </p>
                 </div>
@@ -522,7 +425,7 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
             </div>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1.5rem' }}>
+          <div className="course-enroll-modal-s37" >
             <Button variant="secondary" onClick={handleReset} disabled={isSubmitting}>
               Close
             </Button>

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
+import './Modal.css';
 
 const Modal = ({
   isOpen,
@@ -44,26 +45,14 @@ const Modal = ({
         aria-modal="true"
       >
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            borderBottom: '1px solid var(--border-subtle)',
-            paddingBottom: '0.85rem',
-            marginBottom: '1rem',
-          }}
+          className="modal-s1" 
         >
-          <h3 style={{ fontSize: '1.15rem', fontWeight: 700, margin: 0 }}>{title}</h3>
+          <h3 className="modal-s2" >{title}</h3>
           {showClose && (
             <button
               onClick={onClose}
-              className="btn-ghost"
-              style={{
-                borderRadius: '8px',
-                padding: '0.4rem',
-                display: 'flex',
-                alignItems: 'center',
-              }}
+              className="btn-ghost modal-s3"
+             
               aria-label="Close dialog"
             >
               <X size={20} />

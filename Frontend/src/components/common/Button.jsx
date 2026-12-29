@@ -1,5 +1,6 @@
 import React from 'react';
 import { Loader2 } from 'lucide-react';
+import './Button.css';
 
 const Button = ({
   children,
@@ -33,7 +34,7 @@ const Button = ({
         </>
       ) : (
         <>
-          {icon && <span style={{ display: 'inline-flex' }}>{icon}</span>}
+          {icon && <span className="button-s1" >{icon}</span>}
           {children}
         </>
       )}

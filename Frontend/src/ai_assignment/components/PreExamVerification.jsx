@@ -16,6 +16,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { assignmentApi } from '@/api/assignmentApi';
+import './PreExamVerification.css';
 
 const PreExamVerification = ({
   assignmentToken,
@@ -320,43 +321,20 @@ const PreExamVerification = ({
 
   return (
     <div
-      style={{
-        maxWidth: '880px',
-        margin: '2rem auto',
-        padding: '2rem',
-        background: 'linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9))',
-        borderRadius: '16px',
-        border: '1px solid rgba(99, 102, 241, 0.35)',
-        boxShadow: '0 20px 45px rgba(0,0,0,0.6)',
-        color: '#f8fafc',
-      }}
+      className="pre-exam-verification-s1" 
     >
       {/* Header */}
-      <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+      <div className="pre-exam-verification-s2" >
         <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            background: 'rgba(99, 102, 241, 0.15)',
-            border: '1px solid rgba(99, 102, 241, 0.4)',
-            color: '#a5b4fc',
-            padding: '4px 14px',
-            borderRadius: '20px',
-            fontSize: '0.8rem',
-            fontWeight: 700,
-            marginBottom: '0.75rem',
-            textTransform: 'uppercase',
-            letterSpacing: '0.5px',
-          }}
+          className="pre-exam-verification-s3" 
         >
           <ShieldCheck size={16} color="#818cf8" />
           Live AI Proctoring Security Pre-Check
         </div>
-        <h1 style={{ fontSize: '1.9rem', fontWeight: 800, margin: '0 0 0.5rem 0', color: '#f8fafc' }}>
+        <h1 className="pre-exam-verification-s4" >
           Face & Audio Verification
         </h1>
-        <p style={{ color: '#94a3b8', fontSize: '0.95rem', maxWidth: '620px', margin: '0 auto' }}>
+        <p className="pre-exam-verification-s5" >
           Before opening your coding environment, verify your camera and microphone.
           Your face snapshot and live audio status will be permanently registered in the database for integrity.
         </p>
@@ -364,15 +342,7 @@ const PreExamVerification = ({
 
       {submitError && (
         <div
-          style={{
-            background: 'rgba(239, 68, 68, 0.15)',
-            border: '1px solid #ef4444',
-            color: '#fca5a5',
-            padding: '0.75rem 1rem',
-            borderRadius: '8px',
-            marginBottom: '1.5rem',
-            fontSize: '0.9rem',
-          }}
+          className="pre-exam-verification-s6" 
         >
           {submitError}
         </div>
@@ -380,35 +350,23 @@ const PreExamVerification = ({
 
       {/* Two Column Grid: Camera & Microphone */}
       <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '1.75rem',
-          marginBottom: '2rem',
-        }}
+        className="pre-exam-verification-s7" 
       >
         {/* Step 1: Camera & Face Check */}
         <div
-          style={{
-            background: 'rgba(15, 23, 42, 0.8)',
-            border: `1px solid ${isFaceVerified ? '#10b981' : 'rgba(255, 255, 255, 0.12)'}`,
-            borderRadius: '12px',
-            padding: '1.25rem',
-            display: 'flex',
-            flexDirection: 'column',
-          }}
+          className="pre-exam-verification-s8" style={{ border: `1px solid ${isFaceVerified ? '#10b981' : 'rgba(255, 255, 255, 0.12)'}` }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="pre-exam-verification-s9" >
+            <div className="pre-exam-verification-s10" >
               <Camera size={20} color={isFaceVerified ? '#34d399' : '#38bdf8'} />
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0 }}>Step 1: Face Verification</h3>
+              <h3 className="pre-exam-verification-s11" >Step 1: Face Verification</h3>
             </div>
             {isFaceVerified ? (
-              <span style={{ fontSize: '0.78rem', background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', padding: '3px 8px', borderRadius: '4px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span className="pre-exam-verification-s12" >
                 <CheckCircle2 size={13} /> Face Verified
               </span>
             ) : (
-              <span style={{ fontSize: '0.78rem', background: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24', padding: '3px 8px', borderRadius: '4px', fontWeight: 600 }}>
+              <span className="pre-exam-verification-s13" >
                 Pending Face Capture
               </span>
             )}
@@ -416,57 +374,32 @@ const PreExamVerification = ({
 
           {/* Video Preview Container */}
           <div
-            style={{
-              position: 'relative',
-              width: '100%',
-              height: '210px',
-              background: '#020617',
-              borderRadius: '8px',
-              overflow: 'hidden',
-              display: 'grid',
-              placeItems: 'center',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              marginBottom: '1rem',
-            }}
+            className="pre-exam-verification-s14" 
           >
             <video
               ref={videoRef}
               autoPlay
               playsInline
               muted
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                transform: 'scaleX(-1)',
-                display: cameraStatus === 'active' || cameraStatus === 'virtual' ? 'block' : 'none',
-              }}
+              className="pre-exam-verification-s15" style={{ display: cameraStatus === 'active' || cameraStatus === 'virtual' ? 'block' : 'none' }}
             />
-            <canvas ref={canvasRef} style={{ display: 'none' }} />
+            <canvas ref={canvasRef} className="pre-exam-verification-s16"  />
 
             {/* Target Face Oval Guide */}
             {(cameraStatus === 'active' || cameraStatus === 'virtual') && (
               <div
-                style={{
-                  position: 'absolute',
-                  width: '130px',
-                  height: '160px',
-                  border: `2px dashed ${isFaceVerified ? '#10b981' : '#38bdf8'}`,
-                  borderRadius: '50%',
-                  pointerEvents: 'none',
-                  boxShadow: isFaceVerified ? '0 0 15px rgba(16, 185, 129, 0.4)' : 'none',
-                }}
+                className="pre-exam-verification-s17" style={{ border: `2px dashed ${isFaceVerified ? '#10b981' : '#38bdf8'}`, boxShadow: isFaceVerified ? '0 0 15px rgba(16, 185, 129, 0.4)' : 'none' }}
               />
             )}
 
             {/* Camera Error / Device Not Found Display */}
             {cameraStatus === 'error' && (
-              <div style={{ textAlign: 'center', padding: '1rem' }}>
-                <CameraOff size={40} color="#f87171" style={{ margin: '0 auto 0.75rem' }} />
-                <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#fca5a5', marginBottom: '0.35rem' }}>
+              <div className="pre-exam-verification-s18" >
+                <CameraOff size={40} color="#f87171" className="pre-exam-verification-s19"  />
+                <div className="pre-exam-verification-s20" >
                   {cameraError || 'Requested device not found'}
                 </div>
-                <p style={{ fontSize: '0.76rem', color: '#94a3b8', margin: 0, maxWidth: '240px' }}>
+                <p className="pre-exam-verification-s21" >
                   No webcam was detected or browser permission was denied.
                 </p>
               </div>
@@ -474,35 +407,21 @@ const PreExamVerification = ({
 
             {/* Camera Checking / Initializing */}
             {cameraStatus === 'checking' && (
-              <div style={{ textAlign: 'center' }}>
-                <RefreshCw size={28} className="spin" color="#818cf8" style={{ margin: '0 auto 0.5rem' }} />
-                <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>Detecting camera device...</span>
+              <div className="pre-exam-verification-s22" >
+                <RefreshCw size={28} className="spin pre-exam-verification-s23" color="#818cf8" />
+                <span className="pre-exam-verification-s24" >Detecting camera device...</span>
               </div>
             )}
           </div>
 
           {/* Camera Action Buttons & Diagnostics */}
-          <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
+          <div className="pre-exam-verification-s25" >
+            <div className="pre-exam-verification-s26" >
               <button
                 type="button"
                 onClick={captureSnapshot}
                 disabled={cameraStatus !== 'active' && cameraStatus !== 'virtual'}
-                style={{
-                  flex: 1,
-                  padding: '0.55rem',
-                  background: isFaceVerified ? '#047857' : '#3b82f6',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '6px',
-                  fontWeight: 600,
-                  fontSize: '0.85rem',
-                  cursor: cameraStatus === 'active' || cameraStatus === 'virtual' ? 'pointer' : 'not-allowed',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                }}
+                className="pre-exam-verification-s27" style={{ background: isFaceVerified ? '#047857' : '#3b82f6', cursor: cameraStatus === 'active' || cameraStatus === 'virtual' ? 'pointer' : 'not-allowed' }}
               >
                 <UserCheck size={16} />
                 {isFaceVerified ? 'Recapture Face' : 'Capture & Verify Face'}
@@ -512,15 +431,7 @@ const PreExamVerification = ({
                 type="button"
                 onClick={() => initMedia(false)}
                 title="Retry camera access"
-                style={{
-                  padding: '0.55rem 0.85rem',
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  color: '#cbd5e1',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  borderRadius: '6px',
-                  cursor: 'pointer',
-                  fontSize: '0.82rem',
-                }}
+                className="pre-exam-verification-s28" 
               >
                 <RefreshCw size={15} />
               </button>
@@ -531,16 +442,7 @@ const PreExamVerification = ({
               <button
                 type="button"
                 onClick={() => initMedia(true)}
-                style={{
-                  padding: '0.5rem',
-                  background: 'rgba(56, 189, 248, 0.15)',
-                  color: '#38bdf8',
-                  border: '1px solid rgba(56, 189, 248, 0.4)',
-                  borderRadius: '6px',
-                  fontSize: '0.78rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                }}
+                className="pre-exam-verification-s29" 
               >
                 Use Virtual / Demo Camera for Assessment
               </button>
@@ -550,26 +452,19 @@ const PreExamVerification = ({
 
         {/* Step 2: Audio & Microphone Check */}
         <div
-          style={{
-            background: 'rgba(15, 23, 42, 0.8)',
-            border: `1px solid ${isAudioVerified ? '#10b981' : 'rgba(255, 255, 255, 0.12)'}`,
-            borderRadius: '12px',
-            padding: '1.25rem',
-            display: 'flex',
-            flexDirection: 'column',
-          }}
+          className="pre-exam-verification-s8" style={{ border: `1px solid ${isAudioVerified ? '#10b981' : 'rgba(255, 255, 255, 0.12)'}` }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="pre-exam-verification-s9" >
+            <div className="pre-exam-verification-s10" >
               <Mic size={20} color={isAudioVerified ? '#34d399' : '#38bdf8'} />
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0 }}>Step 2: Audio & Mic Check</h3>
+              <h3 className="pre-exam-verification-s11" >Step 2: Audio & Mic Check</h3>
             </div>
             {isAudioVerified ? (
-              <span style={{ fontSize: '0.78rem', background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', padding: '3px 8px', borderRadius: '4px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span className="pre-exam-verification-s12" >
                 <CheckCircle2 size={13} /> Audio Verified
               </span>
             ) : (
-              <span style={{ fontSize: '0.78rem', background: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24', padding: '3px 8px', borderRadius: '4px', fontWeight: 600 }}>
+              <span className="pre-exam-verification-s13" >
                 Awaiting Audio Signal
               </span>
             )}
@@ -577,63 +472,41 @@ const PreExamVerification = ({
 
           {/* Audio Visualizer & Level Meter */}
           <div
-            style={{
-              height: '210px',
-              background: '#020617',
-              borderRadius: '8px',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              padding: '1.5rem',
-              marginBottom: '1rem',
-            }}
+            className="pre-exam-verification-s30" 
           >
             {audioStatus === 'error' ? (
-              <div style={{ textAlign: 'center' }}>
-                <MicOff size={40} color="#f87171" style={{ margin: '0 auto 0.75rem' }} />
-                <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#fca5a5', marginBottom: '0.35rem' }}>
+              <div className="pre-exam-verification-s22" >
+                <MicOff size={40} color="#f87171" className="pre-exam-verification-s19"  />
+                <div className="pre-exam-verification-s20" >
                   Microphone Not Detected
                 </div>
-                <p style={{ fontSize: '0.76rem', color: '#94a3b8', margin: 0 }}>
+                <p className="pre-exam-verification-s31" >
                   Please check browser microphone permissions.
                 </p>
               </div>
             ) : (
               <>
-                <Volume2 size={36} color={audioLevel > 15 ? '#10b981' : '#64748b'} style={{ marginBottom: '1rem' }} />
-                <div style={{ fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '0.75rem', fontWeight: 600 }}>
+                <Volume2 size={36} color={audioLevel > 15 ? '#10b981' : '#64748b'} className="pre-exam-verification-s32"  />
+                <div className="pre-exam-verification-s33" >
                   {audioLevel > 10 ? 'Microphone Hearing Voice' : 'Say a few words into your mic...'}
                 </div>
 
                 {/* Animated Equalizer Bars */}
-                <div style={{ display: 'flex', alignItems: 'flex-end', gap: '6px', height: '40px', marginBottom: '1rem' }}>
+                <div className="pre-exam-verification-s34" >
                   {[0.4, 0.8, 1.2, 0.9, 0.5, 1.1, 0.7].map((factor, i) => {
                     const barHeight = Math.max(6, Math.min(38, (audioLevel * factor * 1.5)));
                     return (
                       <div
                         key={i}
-                        style={{
-                          width: '8px',
-                          height: `${barHeight}px`,
-                          background: audioLevel > 15 ? '#10b981' : '#38bdf8',
-                          borderRadius: '4px',
-                          transition: 'height 0.08s ease',
-                        }}
+                        className="pre-exam-verification-s35" style={{ height: `${barHeight}px`, background: audioLevel > 15 ? '#10b981' : '#38bdf8' }}
                       />
                     );
                   })}
                 </div>
 
-                <div style={{ width: '80%', height: '8px', background: 'rgba(255, 255, 255, 0.1)', borderRadius: '4px', overflow: 'hidden' }}>
+                <div className="pre-exam-verification-s36" >
                   <div
-                    style={{
-                      width: `${audioLevel}%`,
-                      height: '100%',
-                      background: audioLevel > 50 ? '#ef4444' : audioLevel > 15 ? '#10b981' : '#38bdf8',
-                      transition: 'width 0.1s ease',
-                    }}
+                    className="pre-exam-verification-s37" style={{ width: `${audioLevel}%`, background: audioLevel > 50 ? '#ef4444' : audioLevel > 15 ? '#10b981' : '#38bdf8' }}
                   />
                 </div>
               </>
@@ -641,28 +514,14 @@ const PreExamVerification = ({
           </div>
 
           {/* Audio Action Button */}
-          <div style={{ marginTop: 'auto', display: 'flex', gap: '0.5rem' }}>
+          <div className="pre-exam-verification-s38" >
             <button
               type="button"
               onClick={() => {
                 setIsAudioVerified(true);
                 setAudioStatus('verified');
               }}
-              style={{
-                flex: 1,
-                padding: '0.55rem',
-                background: isAudioVerified ? '#047857' : '#3b82f6',
-                color: '#fff',
-                border: 'none',
-                borderRadius: '6px',
-                fontWeight: 600,
-                fontSize: '0.85rem',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '6px',
-              }}
+              className="pre-exam-verification-s39" style={{ background: isAudioVerified ? '#047857' : '#3b82f6' }}
             >
               <CheckCircle2 size={16} />
               {isAudioVerified ? 'Audio Confirmed' : 'Test & Confirm Microphone'}
@@ -673,46 +532,23 @@ const PreExamVerification = ({
 
       {/* Rules Notice */}
       <div
-        style={{
-          background: 'rgba(255, 255, 255, 0.03)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
-          borderRadius: '10px',
-          padding: '1rem 1.25rem',
-          marginBottom: '2rem',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '12px',
-        }}
+        className="pre-exam-verification-s40" 
       >
-        <AlertTriangle size={24} color="#f59e0b" style={{ flexShrink: 0 }} />
-        <p style={{ margin: 0, fontSize: '0.84rem', color: '#cbd5e1', lineHeight: 1.5 }}>
+        <AlertTriangle size={24} color="#f59e0b" className="pre-exam-verification-s41"  />
+        <p className="pre-exam-verification-s42" >
           <strong>Exam Proctoring Rules:</strong> Mobile phones are strictly prohibited — displaying a mobile device even once triggers immediate exam termination. Tab switching or secondary voices will trigger security warnings.
         </p>
       </div>
 
       {/* Final Action Button: Open Code Editor */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem' }}>
+      <div className="pre-exam-verification-s43" >
         <button
           type="button"
           onClick={handleProceedToExam}
           disabled={!canProceed || isSubmitting}
-          style={{
-            padding: '0.85rem 2.5rem',
-            background: canProceed
+          className="pre-exam-verification-s44" style={{ background: canProceed
               ? 'linear-gradient(135deg, #4f46e5, #06b6d4)'
-              : 'rgba(255, 255, 255, 0.1)',
-            color: canProceed ? '#ffffff' : '#64748b',
-            border: 'none',
-            borderRadius: '10px',
-            fontSize: '1.05rem',
-            fontWeight: 700,
-            cursor: canProceed && !isSubmitting ? 'pointer' : 'not-allowed',
-            boxShadow: canProceed ? '0 10px 25px rgba(79, 70, 229, 0.4)' : 'none',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            transition: 'all 0.2s ease',
-          }}
+              : 'rgba(255, 255, 255, 0.1)', color: canProceed ? '#ffffff' : '#64748b', cursor: canProceed && !isSubmitting ? 'pointer' : 'not-allowed', boxShadow: canProceed ? '0 10px 25px rgba(79, 70, 229, 0.4)' : 'none' }}
         >
           {isSubmitting ? (
             <>
@@ -728,7 +564,7 @@ const PreExamVerification = ({
         </button>
 
         {!canProceed && (
-          <span style={{ fontSize: '0.82rem', color: '#fbbf24' }}>
+          <span className="pre-exam-verification-s45" >
             * Please verify both your Face (Step 1) and Audio (Step 2) to unlock the assessment.
           </span>
         )}

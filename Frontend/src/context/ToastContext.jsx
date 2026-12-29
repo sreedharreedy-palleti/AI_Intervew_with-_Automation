@@ -1,5 +1,6 @@
 import React, { createContext, useState, useCallback } from 'react';
 import { CheckCircle2, AlertCircle, Info, AlertTriangle, X } from 'lucide-react';
+import './ToastContext.css';
 
 export const ToastContext = createContext(null);
 
@@ -33,18 +34,7 @@ export const ToastProvider = ({ children }) => {
       {children}
       {/* Toast Notification Floating Container */}
       <div
-        style={{
-          position: 'fixed',
-          top: '1.25rem',
-          right: '1.25rem',
-          zIndex: 9999,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '0.65rem',
-          pointerEvents: 'none',
-          maxWidth: '420px',
-          width: 'calc(100% - 2.5rem)',
-        }}
+        className="toast-context-s1" 
       >
         {toasts.map((item) => {
           let icon = <Info size={18} className="text-cyan-400" />;
@@ -65,35 +55,16 @@ export const ToastProvider = ({ children }) => {
           return (
             <div
               key={item.id}
-              className="animate-fade-in"
-              style={{
-                pointerEvents: 'auto',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '0.75rem 1rem',
-                background: bgColor,
-                backdropFilter: 'blur(12px)',
-                border: `1px solid ${borderColor}`,
-                borderRadius: '12px',
-                boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.5)',
-                color: '#f9fafb',
-                fontSize: '0.88rem',
-              }}
+              className="animate-fade-in toast-context-s2"
+              style={{ background: bgColor, border: `1px solid ${borderColor}` }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+              <div className="toast-context-s3" >
                 {icon}
-                <span style={{ lineHeight: 1.4 }}>{item.message}</span>
+                <span className="toast-context-s4" >{item.message}</span>
               </div>
               <button
                 onClick={() => removeToast(item.id)}
-                style={{
-                  color: '#9ca3af',
-                  marginLeft: '0.75rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  padding: '2px',
-                }}
+                className="toast-context-s5" 
               >
                 <X size={15} />
               </button>

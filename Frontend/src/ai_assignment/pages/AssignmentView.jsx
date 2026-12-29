@@ -588,7 +588,7 @@ const AssignmentView = () => {
 
   if (isLoading) {
     return (
-      <div className="page-wrapper" style={{ display: 'grid', placeItems: 'center', minHeight: '60vh' }}>
+      <div className="page-wrapper assignment-view-s1">
         <Loader text="AI Engine is synthesizing your personalized technical assessment using Gemini AI..." />
       </div>
     );
@@ -596,13 +596,13 @@ const AssignmentView = () => {
 
   if (loadError) {
     return (
-      <div className="assignment-container" style={{ maxWidth: '640px', marginTop: '3rem' }}>
-        <Card elevated style={{ textAlign: 'center', padding: '3rem 2rem' }}>
-          <AlertTriangle size={48} color="#f87171" style={{ margin: '0 auto 1.25rem' }} />
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '0.75rem' }}>
+      <div className="assignment-container assignment-view-s2">
+        <Card elevated className="assignment-view-s3" >
+          <AlertTriangle size={48} color="#f87171" className="assignment-view-s4"  />
+          <h2 className="assignment-view-s5" >
             Assessment Unavailable
           </h2>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', fontSize: '0.95rem' }}>
+          <p className="assignment-view-s6" >
             {loadError}
           </p>
           <Link to="/courses" className="btn btn-primary">
@@ -628,42 +628,37 @@ const AssignmentView = () => {
               boxShadow: isSelectedForInterview ? '0 0 35px rgba(16, 185, 129, 0.35)' : 'none',
             }}
           >
-            <span style={{ fontSize: '2.2rem', fontWeight: 800, color: '#f9fafb' }}>
+            <span className="assignment-view-s7" >
               {scoreVal}%
             </span>
-            <span style={{ fontSize: '0.75rem', color: isSelectedForInterview ? '#6ee7b7' : '#fcd34d', textTransform: 'uppercase', letterSpacing: '1px' }}>
+            <span className="assignment-view-s8" style={{ color: isSelectedForInterview ? '#6ee7b7' : '#fcd34d' }}>
               Score
             </span>
           </div>
 
-          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+          <div className="assignment-view-s9" >
             <Badge
               variant={isSelectedForInterview ? 'success' : 'warning'}
-              style={{
-                marginBottom: '0.85rem',
-                fontSize: '0.85rem',
-                padding: '0.35rem 0.85rem',
-                letterSpacing: '0.03em',
-              }}
+              className="assignment-view-s10" 
             >
               {isSelectedForInterview
                 ? '★ SELECTED FOR NEXT AI INTERVIEW PROCESS'
                 : 'ASSESSMENT COMPLETED (BELOW 50% THRESHOLD)'}
             </Badge>
 
-            <h1 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: '0.5rem' }}>
+            <h1 className="assignment-view-s11" >
               {isSelectedForInterview
                 ? 'Congratulations! You Have Been Selected'
                 : 'Assessment Evaluation Complete'}
             </h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', maxWidth: '640px', margin: '0 auto', lineHeight: 1.6 }}>
+            <p className="assignment-view-s12" >
               {isSelectedForInterview ? (
                 <span>
-                  Your assessment score of <strong style={{ color: '#10b981' }}>{scoreVal}%</strong> is above the 50% cutoff threshold. You have been officially selected to advance to the <strong>Next AI Interview Process</strong> for <strong>{assignment?.course_title}</strong>.
+                  Your assessment score of <strong className="assignment-view-s13" >{scoreVal}%</strong> is above the 50% cutoff threshold. You have been officially selected to advance to the <strong>Next AI Interview Process</strong> for <strong>{assignment?.course_title}</strong>.
                 </span>
               ) : (
                 <span>
-                  You achieved a score of <strong style={{ color: '#fbbf24' }}>{scoreVal}%</strong> for <strong>{assignment?.course_title}</strong>. A minimum score of <strong>50%</strong> is required to advance to the next AI Interview process.
+                  You achieved a score of <strong className="assignment-view-s14" >{scoreVal}%</strong> for <strong>{assignment?.course_title}</strong>. A minimum score of <strong>50%</strong> is required to advance to the next AI Interview process.
                 </span>
               )}
             </p>
@@ -672,22 +667,13 @@ const AssignmentView = () => {
           {/* Qualified Interview Next Steps Callout */}
           {isSelectedForInterview && (
             <div
-              style={{
-                background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(5, 150, 105, 0.05) 100%)',
-                border: '1px solid rgba(16, 185, 129, 0.35)',
-                borderRadius: 'var(--radius-lg)',
-                padding: '1.25rem 1.5rem',
-                marginBottom: '2rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.5rem',
-              }}
+              className="assignment-view-s15" 
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#6ee7b7', fontWeight: 700, fontSize: '1rem' }}>
+              <div className="assignment-view-s16" >
                 <Sparkles size={18} color="#10b981" />
                 <span>Next Stage: AI Technical Interview Process</span>
               </div>
-              <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
+              <p className="assignment-view-s17" >
                 Your code implementation and logic benchmarks satisfied the prerequisite standards. Your profile has been updated to <strong>Selected for Next AI Interview</strong>. Check your applications dashboard for scheduling details.
               </p>
             </div>
@@ -695,44 +681,27 @@ const AssignmentView = () => {
 
           {/* Test stats */}
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '1rem',
-              marginBottom: '2rem',
-            }}
+            className="assignment-view-s18" 
           >
             <div
-              style={{
-                background: 'rgba(255, 255, 255, 0.03)',
-                padding: '1.25rem',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--border-subtle)',
-                textAlign: 'center',
-              }}
+              className="assignment-view-s19" 
             >
-              <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#10b981' }}>
+              <div className="assignment-view-s20" >
                 {submissionReport.passed_questions ?? assignment?.passed_questions ?? '-'} /{' '}
                 {submissionReport.total_questions ?? assignment?.total_questions ?? 2}
               </div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+              <div className="assignment-view-s21" >
                 Problems Solved
               </div>
             </div>
 
             <div
-              style={{
-                background: 'rgba(255, 255, 255, 0.03)',
-                padding: '1.25rem',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--border-subtle)',
-                textAlign: 'center',
-              }}
+              className="assignment-view-s19" 
             >
-              <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#38bdf8' }}>
+              <div className="assignment-view-s22" >
                 {submissionReport.total_tests_passed ?? '-'} / {submissionReport.total_tests_count ?? '-'}
               </div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+              <div className="assignment-view-s21" >
                 All Test Cases (Public + Hidden)
               </div>
             </div>
@@ -741,38 +710,30 @@ const AssignmentView = () => {
           {/* AI Review from Gemini */}
           {submissionReport.ai_review && (
             <div className="ai-review-box">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+              <div className="assignment-view-s23" >
                 <BrainCircuit size={20} color="#a855f7" />
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f3f4f6' }}>
+                <h3 className="assignment-view-s24" >
                   Gemini AI Code Review
                 </h3>
                 <span
-                  style={{
-                    marginLeft: 'auto',
-                    fontSize: '0.8rem',
-                    fontWeight: 700,
-                    color: '#c084fc',
-                    background: 'rgba(168, 85, 247, 0.15)',
-                    padding: '0.2rem 0.6rem',
-                    borderRadius: 'var(--radius-full)',
-                  }}
+                  className="assignment-view-s25" 
                 >
                   {submissionReport.ai_review.verdict || 'Evaluated'}
                 </span>
               </div>
 
-              <p style={{ fontSize: '0.92rem', color: '#e2e8f0', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+              <p className="assignment-view-s26" >
                 {submissionReport.ai_review.technical_feedback}
               </p>
 
               {submissionReport.ai_review.strengths && (
-                <div style={{ marginBottom: '0.75rem' }}>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#34d399', marginBottom: '0.35rem' }}>
+                <div className="assignment-view-s27" >
+                  <div className="assignment-view-s28" >
                     Key Strengths:
                   </div>
-                  <ul style={{ paddingLeft: '1.25rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                  <ul className="assignment-view-s29" >
                     {submissionReport.ai_review.strengths.map((str, idx) => (
-                      <li key={idx} style={{ marginBottom: '0.25rem' }}>
+                      <li key={idx} className="assignment-view-s30" >
                         {str}
                       </li>
                     ))}
@@ -782,12 +743,12 @@ const AssignmentView = () => {
 
               {submissionReport.ai_review.areas_for_growth && (
                 <div>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#f59e0b', marginBottom: '0.35rem' }}>
+                  <div className="assignment-view-s31" >
                     Recommendations:
                   </div>
-                  <ul style={{ paddingLeft: '1.25rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                  <ul className="assignment-view-s29" >
                     {submissionReport.ai_review.areas_for_growth.map((str, idx) => (
-                      <li key={idx} style={{ marginBottom: '0.25rem' }}>
+                      <li key={idx} className="assignment-view-s30" >
                         {str}
                       </li>
                     ))}
@@ -797,19 +758,12 @@ const AssignmentView = () => {
             </div>
           )}
 
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginTop: '2rem', flexWrap: 'wrap' }}>
+          <div className="assignment-view-s32" >
             {isSelectedForInterview && (
               <Link
                 to={`/interview/start?assignment_token=${activeToken}`}
-                className="btn btn-primary"
-                style={{
-                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                  boxShadow: '0 4px 14px rgba(16, 185, 129, 0.4)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.45rem',
-                  fontWeight: 700,
-                }}
+                className="btn btn-primary assignment-view-s33"
+               
               >
                 <Sparkles size={16} />
                 <span>Launch Stage 2: AI Interview (Camera & Mic Check)</span>
@@ -819,19 +773,8 @@ const AssignmentView = () => {
               <button
                 type="button"
                 onClick={handleResetTrial}
-                className="btn btn-warning"
-                style={{
-                  background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.45rem',
-                  fontWeight: 700,
-                  color: '#fff',
-                  border: 'none',
-                  cursor: 'pointer',
-                  padding: '0.65rem 1.25rem',
-                  borderRadius: 'var(--radius-md)',
-                }}
+                className="btn btn-warning assignment-view-s34"
+               
               >
                 <RotateCcw size={16} />
                 <span>Retake Assessment (Unlimited Free Trial)</span>
@@ -844,7 +787,7 @@ const AssignmentView = () => {
               Back to Catalog
             </Link>
           </div>
-          <div style={{ width: '100%', textAlign: 'center', marginTop: '1.25rem', fontSize: '0.85rem', color: isUnlimitedTrial ? '#a5b4fc' : '#94a3b8' }}>
+          <div className="assignment-view-s35" style={{ color: isUnlimitedTrial ? '#a5b4fc' : '#94a3b8' }}>
             {isUnlimitedTrial ? (
               <span>★ Unlimited Free Trial Active for <strong>23091a32j4@rgmcet.edu.in</strong> (Unlimited Retries)</span>
             ) : (
@@ -863,93 +806,65 @@ const AssignmentView = () => {
       : new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
     return (
-      <div className="assignment-container" style={{ maxWidth: '780px', marginTop: '2.5rem', marginBottom: '3rem' }}>
+      <div className="assignment-container assignment-view-s36">
         <Card
           elevated
-          style={{
-            padding: '2.5rem',
-            border: '1px solid rgba(239, 68, 68, 0.55)',
-            background: 'linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(30, 15, 20, 0.92))',
-            boxShadow: '0 25px 60px rgba(239, 68, 68, 0.15)',
-          }}
+          className="assignment-view-s37" 
         >
           {/* Header Icon & Badges */}
-          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+          <div className="assignment-view-s9" >
             <div
-              style={{
-                width: '76px',
-                height: '76px',
-                borderRadius: '20px',
-                background: 'rgba(239, 68, 68, 0.15)',
-                color: '#f87171',
-                display: 'grid',
-                placeItems: 'center',
-                margin: '0 auto 1.25rem',
-                border: '1px solid rgba(239, 68, 68, 0.4)',
-                boxShadow: '0 0 30px rgba(239, 68, 68, 0.25)',
-              }}
+              className="assignment-view-s38" 
             >
               <AlertOctagon size={42} />
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginBottom: '0.75rem', flexWrap: 'wrap' }}>
+            <div className="assignment-view-s39" >
               <Badge variant="danger">Academic Integrity Lockout</Badge>
               <Badge variant="secondary">Proctoring System Enforced</Badge>
             </div>
 
-            <h1 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: '0.5rem', color: '#f8fafc' }}>
+            <h1 className="assignment-view-s40" >
               Examination Terminated
             </h1>
 
-            <p style={{ color: '#cbd5e1', fontSize: '0.95rem', maxWidth: '580px', margin: '0 auto' }}>
+            <p className="assignment-view-s41" >
               Candidate: <strong>{assignment?.candidate_name || 'Candidate'}</strong> ? Course: <strong>{assignment?.course_title || 'AI Technical Assessment'}</strong>
             </p>
           </div>
 
           {/* Primary Reason Callout Box */}
           <div
-            style={{
-              background: 'rgba(239, 68, 68, 0.1)',
-              border: '1px solid rgba(239, 68, 68, 0.45)',
-              borderRadius: '12px',
-              padding: '1.5rem',
-              marginBottom: '2rem',
-            }}
+            className="assignment-view-s42" 
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '0.5rem' }}>
+            <div className="assignment-view-s43" >
               <ShieldAlert size={20} color="#f87171" />
               <span
-                style={{
-                  fontSize: '0.8rem',
-                  fontWeight: 800,
-                  color: '#fca5a5',
-                  textTransform: 'uppercase',
-                  letterSpacing: '1px',
-                }}
+                className="assignment-view-s44" 
               >
                 Official Termination Reason
               </span>
             </div>
 
-            <div style={{ fontSize: '1.15rem', fontWeight: 700, color: '#ffffff', lineHeight: 1.5, marginBottom: '0.5rem' }}>
+            <div className="assignment-view-s45" >
               {terminationReason || 'Multiple proctoring violations detected exceeding security limits.'}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: '#fca5a5' }}>
+            <div className="assignment-view-s46" >
               <Clock size={14} />
               <span>Terminated At: {formattedTerminatedAt}</span>
             </div>
           </div>
 
           {/* Chronological Breakdown of Detected Violations / Strikes */}
-          <div style={{ marginBottom: '2rem' }}>
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#f1f5f9', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="assignment-view-s47" >
+            <h3 className="assignment-view-s48" >
               <AlertTriangle size={18} color="#f59e0b" />
               Violation Audit Trail ({terminationLogs.length > 0 ? `${terminationLogs.length} incident(s) logged` : 'Security Strikes Log'})
             </h3>
 
             {terminationLogs && terminationLogs.length > 0 ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <div className="assignment-view-s49" >
                 {terminationLogs.map((log, index) => {
                   const isCritical = log.isCritical || log.severity === 'critical';
                   const strikeNum = log.strike || index + 1;
@@ -957,28 +872,10 @@ const AssignmentView = () => {
                   return (
                     <div
                       key={index}
-                      style={{
-                        background: 'rgba(255, 255, 255, 0.03)',
-                        border: `1px solid ${isCritical ? 'rgba(239, 68, 68, 0.4)' : 'rgba(245, 158, 11, 0.3)'}`,
-                        borderRadius: '8px',
-                        padding: '0.85rem 1rem',
-                        display: 'flex',
-                        alignItems: 'flex-start',
-                        gap: '12px',
-                      }}
+                      className="assignment-view-s50" style={{ border: `1px solid ${isCritical ? 'rgba(239, 68, 68, 0.4)' : 'rgba(245, 158, 11, 0.3)'}` }}
                     >
                       <div
-                        style={{
-                          width: '32px',
-                          height: '32px',
-                          borderRadius: '8px',
-                          background: isCritical ? 'rgba(239, 68, 68, 0.2)' : 'rgba(245, 158, 11, 0.2)',
-                          color: isCritical ? '#f87171' : '#fbbf24',
-                          display: 'grid',
-                          placeItems: 'center',
-                          flexShrink: 0,
-                          marginTop: '2px',
-                        }}
+                        className="assignment-view-s51" style={{ background: isCritical ? 'rgba(239, 68, 68, 0.2)' : 'rgba(245, 158, 11, 0.2)', color: isCritical ? '#f87171' : '#fbbf24' }}
                       >
                         {log.type === 'mobile_phone' ? (
                           <Smartphone size={16} />
@@ -991,26 +888,20 @@ const AssignmentView = () => {
                         )}
                       </div>
 
-                      <div style={{ flex: 1 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.25rem', flexWrap: 'wrap', gap: '4px' }}>
+                      <div className="assignment-view-s52" >
+                        <div className="assignment-view-s53" >
                           <span
-                            style={{
-                              fontSize: '0.78rem',
-                              fontWeight: 800,
-                              color: isCritical ? '#f87171' : '#fbbf24',
-                              textTransform: 'uppercase',
-                              letterSpacing: '0.5px',
-                            }}
+                            className="assignment-view-s54" style={{ color: isCritical ? '#f87171' : '#fbbf24' }}
                           >
                             {isCritical ? 'Immediate Critical Exit' : `Security Strike ${strikeNum} of 3`}
                           </span>
 
-                          <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                          <span className="assignment-view-s55" >
                             {log.timestamp || log.isoTime || formattedTerminatedAt}
                           </span>
                         </div>
 
-                        <p style={{ margin: 0, fontSize: '0.88rem', color: '#f1f5f9', lineHeight: 1.45 }}>
+                        <p className="assignment-view-s56" >
                           {log.message || log.details || 'Integrity violation detected.'}
                         </p>
                       </div>
@@ -1020,18 +911,10 @@ const AssignmentView = () => {
               </div>
             ) : (
               <div
-                style={{
-                  background: 'rgba(255, 255, 255, 0.02)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  borderRadius: '8px',
-                  padding: '1.25rem',
-                  fontSize: '0.88rem',
-                  color: '#94a3b8',
-                  lineHeight: 1.6,
-                }}
+                className="assignment-view-s57" 
               >
                 The assessment was locked because the monitoring system detected one or more severe integrity breaches:
-                <ul style={{ margin: '0.5rem 0 0 0', paddingLeft: '1.25rem' }}>
+                <ul className="assignment-view-s58" >
                   <li>Unauthorized mobile device usage observed by camera vision</li>
                   <li>Candidate navigated away from active assessment tab or window</li>
                   <li>Secondary voice or background conversation detected in room</li>
@@ -1043,32 +926,23 @@ const AssignmentView = () => {
 
           {/* Administrative Notice Box */}
           <div
-            style={{
-              background: 'rgba(255, 255, 255, 0.03)',
-              borderRadius: '10px',
-              padding: '1rem 1.25rem',
-              marginBottom: '2rem',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              fontSize: '0.84rem',
-              color: '#94a3b8',
-              lineHeight: 1.6,
-            }}
+            className="assignment-view-s59" 
           >
-            <p style={{ margin: '0 0 0.5rem 0', color: '#cbd5e1' }}>
+            <p className="assignment-view-s60" >
               <strong>Policy Notice:</strong> In accordance with technical examination regulations, all webcam snapshots, audio telemetry, and window focus logs have been permanently recorded in the database.
             </p>
             <div>
-              Assessment Result: <strong style={{ color: '#f87171' }}>Disqualified (Score: 0.0%)</strong> ? Status: <strong style={{ color: '#fca5a5' }}>Terminated (Proctoring Violation)</strong>
+              Assessment Result: <strong className="assignment-view-s61" >Disqualified (Score: 0.0%)</strong> ? Status: <strong className="assignment-view-s62" >Terminated (Proctoring Violation)</strong>
             </div>
             {activeToken && (
-              <div style={{ marginTop: '0.25rem', fontSize: '0.78rem', color: '#64748b' }}>
+              <div className="assignment-view-s63" >
                 Incident Reference Token: {activeToken}
               </div>
             )}
           </div>
 
           {/* Action Buttons */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <div className="assignment-view-s64" >
             <Button
               variant="primary"
               onClick={async () => {
@@ -1089,13 +963,7 @@ const AssignmentView = () => {
                   setIsLoading(false);
                 }
               }}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                background: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
-                fontWeight: 700,
-              }}
+              className="assignment-view-s65" 
             >
               <RotateCcw size={16} />
               <span>Restart & Begin on Single Screen</span>
@@ -1115,38 +983,21 @@ const AssignmentView = () => {
   // STEP 1: CANDIDATE DETAILS ENTERING (SINGLE UNIFIED APPLICATION)
   if (!isDetailsVerified && !submissionCompleted && !isExamTerminated) {
     return (
-      <div className="assignment-container" style={{ maxWidth: '640px', marginTop: '2.5rem' }}>
+      <div className="assignment-container assignment-view-s66">
         <Card
           elevated
-          style={{
-            padding: '2.5rem',
-            border: '1px solid rgba(99, 102, 241, 0.4)',
-            background: 'rgba(15, 23, 42, 0.95)',
-            boxShadow: '0 20px 45px rgba(0, 0, 0, 0.5)',
-            textAlign: 'center',
-          }}
+          className="assignment-view-s67" 
         >
           {/* Progress Header */}
           <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginBottom: '1.25rem',
-            }}
+            className="assignment-view-s68" 
           >
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <div className="assignment-view-s69" >
               <Badge variant="primary">Step 1 of 2: Login Gmail & Code</Badge>
               {isFromApp && <Badge variant="success">Desktop Application</Badge>}
             </div>
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '0.8rem',
-                color: '#94a3b8',
-              }}
+              className="assignment-view-s70" 
             >
               <ShieldCheck size={16} color="#10b981" />
               <span>Proctored Environment</span>
@@ -1154,54 +1005,32 @@ const AssignmentView = () => {
           </div>
 
           {/* Hero Icon & Title */}
-          <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
+          <div className="assignment-view-s71" >
             <div
-              style={{
-                width: '64px',
-                height: '64px',
-                borderRadius: '16px',
-                background: 'rgba(99, 102, 241, 0.15)',
-                color: '#818cf8',
-                display: 'grid',
-                placeItems: 'center',
-                margin: '0 auto 1.25rem',
-                border: '1px solid rgba(99, 102, 241, 0.35)',
-              }}
+              className="assignment-view-s72" 
             >
               <KeyRound size={32} />
             </div>
-            <h1 style={{ fontSize: '1.85rem', fontWeight: 800, color: '#f8fafc', marginBottom: '0.5rem' }}>
+            <h1 className="assignment-view-s73" >
               Candidate Login
             </h1>
-            <p style={{ color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.6, maxWidth: '480px', margin: '0 auto' }}>
+            <p className="assignment-view-s74" >
               Please enter your registered Gmail and Unique Exam Code. Next, you will grant Camera & Voice access before the AI Assignment opens.
             </p>
           </div>
 
           {detailsError && (
             <div
-              style={{
-                background: 'rgba(239, 68, 68, 0.12)',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
-                borderRadius: '10px',
-                padding: '0.85rem 1rem',
-                marginBottom: '1.25rem',
-                color: '#fca5a5',
-                fontSize: '0.88rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                textAlign: 'left',
-              }}
+              className="assignment-view-s75" 
             >
-              <AlertCircle size={18} style={{ flexShrink: 0 }} />
+              <AlertCircle size={18} className="assignment-view-s76"  />
               <span>{detailsError}</span>
             </div>
           )}
 
-          <form onSubmit={handleVerifyDetails} style={{ textAlign: 'left' }}>
-            <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>
+          <form onSubmit={handleVerifyDetails} className="assignment-view-s77" >
+            <div className="assignment-view-s78" >
+              <label className="assignment-view-s79" >
                 Candidate Email Address
               </label>
               <input
@@ -1210,21 +1039,12 @@ const AssignmentView = () => {
                 onChange={(e) => setInputEmail(e.target.value)}
                 placeholder="candidate@example.com"
                 required
-                style={{
-                  width: '100%',
-                  padding: '0.8rem 1rem',
-                  borderRadius: '8px',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  color: '#fff',
-                  fontSize: '0.95rem',
-                  boxSizing: 'border-box',
-                }}
+                className="assignment-view-s80" 
               />
             </div>
 
-            <div style={{ marginBottom: '1.75rem' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>
+            <div className="assignment-view-s81" >
+              <label className="assignment-view-s79" >
                 Unique Exam Code
               </label>
               <input
@@ -1233,21 +1053,9 @@ const AssignmentView = () => {
                 onChange={(e) => setInputCode(e.target.value.toUpperCase())}
                 placeholder="e.g. 482910"
                 required
-                style={{
-                  width: '100%',
-                  padding: '0.8rem 1rem',
-                  borderRadius: '8px',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  color: '#fff',
-                  fontSize: '0.95rem',
-                  letterSpacing: '1.5px',
-                  textTransform: 'uppercase',
-                  fontWeight: 600,
-                  boxSizing: 'border-box',
-                }}
+                className="assignment-view-s82" 
               />
-              <span style={{ display: 'block', marginTop: '6px', fontSize: '0.78rem', color: '#64748b' }}>
+              <span className="assignment-view-s83" >
                 Enter the passcode from your shortlist invitation email or candidate dashboard.
               </span>
             </div>
@@ -1256,16 +1064,7 @@ const AssignmentView = () => {
               type="submit"
               variant="primary"
               disabled={isVerifyingDetails}
-              style={{
-                width: '100%',
-                padding: '0.9rem',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                gap: '8px',
-                fontSize: '1rem',
-                fontWeight: 700,
-              }}
+              className="assignment-view-s84" 
             >
               {isVerifyingDetails ? (
                 <span>Verifying Credentials...</span>
@@ -1280,22 +1079,11 @@ const AssignmentView = () => {
 
           {/* Stepper Footer */}
           <div
-            style={{
-              marginTop: '1.75rem',
-              paddingTop: '1.25rem',
-              borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              fontSize: '0.8rem',
-              color: '#64748b',
-              flexWrap: 'wrap',
-              gap: '0.5rem',
-            }}
+            className="assignment-view-s85" 
           >
             <span>Flow: 1. Login Gmail & Code → 2. Camera & Voice Access → 3. AI Assignment</span>
             {isUnlimitedTrial && (
-              <span style={{ color: '#10b981', fontWeight: 600 }}>Unlimited Free Trial Account</span>
+              <span className="assignment-view-s86" >Unlimited Free Trial Account</span>
             )}
           </div>
         </Card>
@@ -1326,45 +1114,23 @@ const AssignmentView = () => {
       {/* Screen Lock Security Overlay */}
       {screenLockWarning && isDetailsVerified && !submissionCompleted && !isExamTerminated && (
         <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(10, 15, 30, 0.98)',
-            zIndex: 9999999,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            textAlign: 'center',
-            padding: '2rem',
-            backdropFilter: 'blur(10px)',
-          }}
+          className="assignment-view-s87" 
         >
           <div
-            style={{
-              width: '80px',
-              height: '80px',
-              borderRadius: '24px',
-              background: 'rgba(239, 68, 68, 0.15)',
-              border: '2px solid rgba(239, 68, 68, 0.4)',
-              color: '#f87171',
-              display: 'grid',
-              placeItems: 'center',
-              marginBottom: '1.75rem',
-            }}
+            className="assignment-view-s88" 
           >
             <Lock size={40} />
           </div>
 
-          <Badge variant="danger" style={{ marginBottom: '1rem', fontSize: '0.9rem', padding: '0.4rem 1rem' }}>
+          <Badge variant="danger" className="assignment-view-s89" >
             SECURITY LOCK ACTIVATED
           </Badge>
 
-          <h1 style={{ color: '#fff', fontSize: '2.2rem', fontWeight: 800, marginBottom: '0.75rem' }}>
+          <h1 className="assignment-view-s90" >
             Assessment Screen Locked
           </h1>
 
-          <p style={{ color: '#94a3b8', fontSize: '1.05rem', maxWidth: '560px', lineHeight: 1.6, marginBottom: '2rem' }}>
+          <p className="assignment-view-s91" >
             Full-screen locked mode is strictly required to maintain assessment integrity. Exiting full-screen or switching windows triggers proctoring violation alerts.
           </p>
 
@@ -1375,22 +1141,13 @@ const AssignmentView = () => {
               enterFullscreen();
               setScreenLockWarning(false);
             }}
-            style={{
-              padding: '1rem 2.5rem',
-              fontSize: '1.1rem',
-              fontWeight: 700,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.75rem',
-              background: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
-              boxShadow: '0 8px 24px rgba(99, 102, 241, 0.4)',
-            }}
+            className="assignment-view-s92" 
           >
             <ShieldCheck size={22} />
             <span>Unlock Screen & Return to Assessment</span>
           </Button>
 
-          <span style={{ display: 'block', marginTop: '1.5rem', fontSize: '0.85rem', color: '#64748b' }}>
+          <span className="assignment-view-s93" >
             All window focus changes and screen unlocks are permanently recorded.
           </span>
         </div>
@@ -1403,15 +1160,15 @@ const AssignmentView = () => {
             <BrainCircuit size={24} />
           </div>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem', flexWrap: 'wrap' }}>
-              <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f9fafb' }}>
+            <div className="assignment-view-s94" >
+              <h2 className="assignment-view-s95" >
                 {assignment?.course_title || 'AI Technical Assessment'}
               </h2>
               <Badge variant="success">Shortlisted Candidate</Badge>
               <Badge variant="primary">Google Chrome</Badge>
             </div>
-            <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-              Candidate: <strong style={{ color: '#e5e7eb' }}>{assignment?.candidate_name}</strong> • Powered by Gemini AI
+            <p className="assignment-view-s96" >
+              Candidate: <strong className="assignment-view-s97" >{assignment?.candidate_name}</strong> • Powered by Gemini AI
             </p>
           </div>
         </div>
@@ -1447,14 +1204,14 @@ const AssignmentView = () => {
               className={`question-tab-btn ${activeQIndex === index ? 'active' : ''}`}
               onClick={() => setActiveQIndex(index)}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+              <div className="assignment-view-s98" >
                 <Code2 size={18} color={activeQIndex === index ? '#818cf8' : 'var(--text-muted)'} />
                 <span>
                   Question {index + 1}: {q.title}
                 </span>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div className="assignment-view-s99" >
                 <span
                   className={
                     q.difficulty.toLowerCase() === 'easy'
@@ -1483,7 +1240,7 @@ const AssignmentView = () => {
             <div className="problem-header">
               <div>
                 <h3 className="problem-title">{activeQuestion.title}</h3>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.4rem' }}>
+                <div className="assignment-view-s100" >
                   <span
                     className={
                       activeQuestion.difficulty.toLowerCase() === 'easy'
@@ -1502,7 +1259,7 @@ const AssignmentView = () => {
 
             {/* AI Personalization Banner */}
             <div className="ai-tailored-banner">
-              <Sparkles size={16} color="#a5b4fc" style={{ flexShrink: 0 }} />
+              <Sparkles size={16} color="#a5b4fc" className="assignment-view-s76"  />
               <span>
                 Generated specifically from your resume background and the requirements for{' '}
                 <strong>{assignment?.course_title}</strong>.
@@ -1519,9 +1276,9 @@ const AssignmentView = () => {
             {activeQuestion.constraints && activeQuestion.constraints.length > 0 && (
               <div>
                 <h4 className="problem-section-title">Constraints</h4>
-                <ul style={{ paddingLeft: '1.25rem', fontSize: '0.85rem', color: '#9ca3af' }}>
+                <ul className="assignment-view-s101" >
                   {activeQuestion.constraints.map((c, idx) => (
-                    <li key={idx} style={{ marginBottom: '0.35rem', fontFamily: 'var(--font-mono)' }}>
+                    <li key={idx} className="assignment-view-s102" >
                       {c}
                     </li>
                   ))}
@@ -1534,7 +1291,7 @@ const AssignmentView = () => {
               <h4 className="problem-section-title">Example Test Cases (Visible)</h4>
               {activeQuestion.public_test_cases?.map((example, idx) => (
                 <div key={idx} className="test-case-example-card">
-                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#93c5fd', marginBottom: '0.5rem' }}>
+                  <div className="assignment-view-s103" >
                     Example {idx + 1}
                   </div>
                   <div className="example-row">
@@ -1546,7 +1303,7 @@ const AssignmentView = () => {
                     <code>{JSON.stringify(example.expected_output)}</code>
                   </div>
                   {example.explanation && (
-                    <div className="example-row" style={{ color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
+                    <div className="example-row assignment-view-s104">
                       <em>Explanation: {example.explanation}</em>
                     </div>
                   )}
@@ -1556,13 +1313,13 @@ const AssignmentView = () => {
 
             {/* Hidden Test Cases Security Notice */}
             <div className="hidden-security-card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+              <div className="assignment-view-s105" >
                 <EyeOff size={16} color="#94a3b8" />
-                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#f1f5f9' }}>
+                <span className="assignment-view-s106" >
                   {activeQuestion.hidden_test_cases_count} Hidden Test Cases Active
                 </span>
               </div>
-              <p style={{ fontSize: '0.78rem', color: '#94a3b8', lineHeight: 1.5 }}>
+              <p className="assignment-view-s107" >
                 Boundary edge cases and large scale states are evaluated on the backend when you run tests.
                 Inputs and expected outputs are confidential during the interview, but your pass/fail status
                 is evaluated in real-time.
@@ -1576,22 +1333,12 @@ const AssignmentView = () => {
               {/* Editor Toolbar */}
               <div className="editor-toolbar">
                 {/* Language Selector */}
-                <div className="editor-lang-badge" style={{ padding: 0, background: 'transparent', border: 'none' }}>
-                  <FileCode size={16} style={{ marginRight: '4px', flexShrink: 0 }} />
+                <div className="editor-lang-badge assignment-view-s108">
+                  <FileCode size={16} className="assignment-view-s109"  />
                   <select
                     value={selectedLanguage}
                     onChange={(e) => handleLanguageChange(e.target.value)}
-                    style={{
-                      background: 'rgba(15,23,42,0.9)',
-                      border: '1px solid rgba(255,255,255,0.15)',
-                      borderRadius: '6px',
-                      color: '#e2e8f0',
-                      fontSize: '0.82rem',
-                      fontWeight: 600,
-                      padding: '0.25rem 0.5rem',
-                      cursor: 'pointer',
-                      outline: 'none',
-                    }}
+                    className="assignment-view-s110" 
                   >
                     {LANGUAGES.map((lang) => (
                       <option key={lang.value} value={lang.value}>{lang.label}</option>
@@ -1599,11 +1346,11 @@ const AssignmentView = () => {
                   </select>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <div className="assignment-view-s99" >
                   <button
                     onClick={handleCopyCode}
-                    className="btn btn-secondary btn-sm"
-                    style={{ padding: '0.3rem 0.6rem', fontSize: '0.78rem' }}
+                    className="btn btn-secondary btn-sm assignment-view-s111"
+                   
                     title="Copy code"
                   >
                     {copiedCode ? <Check size={14} color="#10b981" /> : <Copy size={14} />}
@@ -1612,8 +1359,8 @@ const AssignmentView = () => {
 
                   <button
                     onClick={handleResetCode}
-                    className="btn btn-secondary btn-sm"
-                    style={{ padding: '0.3rem 0.6rem', fontSize: '0.78rem' }}
+                    className="btn btn-secondary btn-sm assignment-view-s111"
+                   
                     title="Reset to default starter template"
                   >
                     <RotateCcw size={14} />
@@ -1650,18 +1397,14 @@ const AssignmentView = () => {
                     className={`console-tab-btn ${activeConsoleTab === 'output' ? 'active' : ''}`}
                     onClick={() => setActiveConsoleTab('output')}
                   >
-                    <Terminal size={14} style={{ display: 'inline', marginRight: '4px' }} />
+                    <Terminal size={14} className="assignment-view-s112"  />
                     Console / Stderr
                   </button>
                 </div>
 
                 {currentTestResult && (
                   <span
-                    style={{
-                      fontSize: '0.78rem',
-                      fontWeight: 700,
-                      color: currentTestResult.all_passed ? '#34d399' : '#f87171',
-                    }}
+                    className="assignment-view-s113" style={{ color: currentTestResult.all_passed ? '#34d399' : '#f87171' }}
                   >
                     {currentTestResult.all_passed ? 'All Tests Passed' : 'Tests Incomplete'}
                   </span>
@@ -1671,13 +1414,13 @@ const AssignmentView = () => {
               <div className="console-content">
                 {activeConsoleTab === 'tests' ? (
                   !currentTestResult ? (
-                    <div style={{ textAlign: 'center', padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+                    <div className="assignment-view-s114" >
                       Click <strong>"Run Code & Tests"</strong> below to test your solution against both public and hidden test cases.
                     </div>
                   ) : (
                     <div className="test-results-grid">
                       {/* Public Test Cases */}
-                      <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '0.3rem' }}>
+                      <div className="assignment-view-s115" >
                         Public Test Cases:
                       </div>
 
@@ -1687,11 +1430,11 @@ const AssignmentView = () => {
                           className={`test-result-card ${pub.passed ? 'passed' : 'failed'}`}
                         >
                           <div className="test-result-top">
-                            <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#f3f4f6' }}>
+                            <span className="assignment-view-s116" >
                               Case {pub.test_index}
                             </span>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                            <div className="assignment-view-s117" >
+                              <span className="assignment-view-s118" >
                                 {pub.execution_time_ms} ms
                               </span>
                               {pub.passed ? (
@@ -1706,23 +1449,23 @@ const AssignmentView = () => {
                             </div>
                           </div>
 
-                          <div style={{ fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                          <div className="assignment-view-s119" >
                             <div>
-                              <span style={{ color: 'var(--text-muted)' }}>Input: </span>
-                              <code style={{ color: '#93c5fd' }}>{JSON.stringify(pub.input)}</code>
+                              <span className="assignment-view-s120" >Input: </span>
+                              <code className="assignment-view-s121" >{JSON.stringify(pub.input)}</code>
                             </div>
                             <div>
-                              <span style={{ color: 'var(--text-muted)' }}>Expected: </span>
-                              <code style={{ color: '#86efac' }}>{JSON.stringify(pub.expected_output)}</code>
+                              <span className="assignment-view-s120" >Expected: </span>
+                              <code className="assignment-view-s122" >{JSON.stringify(pub.expected_output)}</code>
                             </div>
                             <div>
-                              <span style={{ color: 'var(--text-muted)' }}>Output: </span>
+                              <span className="assignment-view-s120" >Output: </span>
                               <code style={{ color: pub.passed ? '#86efac' : '#fca5a5' }}>
                                 {JSON.stringify(pub.actual_output)}
                               </code>
                             </div>
                             {pub.error && (
-                              <div style={{ color: '#f87171', marginTop: '0.25rem', fontFamily: 'var(--font-mono)' }}>
+                              <div className="assignment-view-s123" >
                                 Error: {pub.error}
                               </div>
                             )}
@@ -1732,13 +1475,7 @@ const AssignmentView = () => {
 
                       {/* Hidden Test Cases */}
                       <div
-                        style={{
-                          fontSize: '0.82rem',
-                          fontWeight: 700,
-                          color: '#e2e8f0',
-                          marginTop: '0.6rem',
-                          marginBottom: '0.3rem',
-                        }}
+                        className="assignment-view-s124" 
                       >
                         Hidden Test Cases (Confidential States):
                       </div>
@@ -1748,15 +1485,15 @@ const AssignmentView = () => {
                           key={hid.test_index}
                           className={`hidden-result-pill ${hid.passed ? 'passed' : 'failed'}`}
                         >
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                          <div className="assignment-view-s99" >
                             <EyeOff size={15} color="var(--text-muted)" />
-                            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#f3f4f6' }}>
+                            <span className="assignment-view-s125" >
                               Hidden Test Case {hid.test_index}
                             </span>
                           </div>
 
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                          <div className="assignment-view-s117" >
+                            <span className="assignment-view-s118" >
                               {hid.execution_time_ms} ms
                             </span>
                             {hid.passed ? (
@@ -1776,17 +1513,10 @@ const AssignmentView = () => {
                 ) : (
                   <div>
                     {currentTestResult?.stdout && (
-                      <div style={{ marginBottom: '1rem' }}>
-                        <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginBottom: '0.25rem' }}>Stdout:</div>
+                      <div className="assignment-view-s126" >
+                        <div className="assignment-view-s127" >Stdout:</div>
                         <pre
-                          style={{
-                            background: '#030712',
-                            padding: '0.75rem',
-                            borderRadius: 'var(--radius-sm)',
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '0.82rem',
-                            color: '#e2e8f0',
-                          }}
+                          className="assignment-view-s128" 
                         >
                           {currentTestResult.stdout}
                         </pre>
@@ -1795,25 +1525,16 @@ const AssignmentView = () => {
 
                     {currentTestResult?.compile_error ? (
                       <div>
-                        <div style={{ fontSize: '0.8rem', color: '#f87171', marginBottom: '0.25rem' }}>Execution Error:</div>
+                        <div className="assignment-view-s129" >Execution Error:</div>
                         <pre
-                          style={{
-                            background: 'rgba(239, 68, 68, 0.1)',
-                            border: '1px solid rgba(239, 68, 68, 0.3)',
-                            padding: '0.75rem',
-                            borderRadius: 'var(--radius-sm)',
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '0.82rem',
-                            color: '#fca5a5',
-                            whiteSpace: 'pre-wrap',
-                          }}
+                          className="assignment-view-s130" 
                         >
                           {currentTestResult.compile_error}
                         </pre>
                       </div>
                     ) : (
                       !currentTestResult?.stdout && (
-                        <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+                        <div className="assignment-view-s131" >
                           No output generated. Print statements will appear here.
                         </div>
                       )
@@ -1825,7 +1546,7 @@ const AssignmentView = () => {
 
             {/* Bottom Actions Bar */}
             <div className="editor-actions-bar">
-              <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <div className="assignment-view-s132" >
                 {activeQIndex > 0 && (
                   <Button
                     variant="secondary"
@@ -1846,7 +1567,7 @@ const AssignmentView = () => {
                 )}
               </div>
 
-              <div style={{ display: 'flex', gap: '0.75rem' }}>
+              <div className="assignment-view-s133" >
                 <Button
                   variant="secondary"
                   size="md"
@@ -1887,33 +1608,23 @@ const AssignmentView = () => {
         onClose={() => setShowSubmitModal(false)}
         title="Confirm Assessment Submission"
       >
-        <div style={{ padding: '0.5rem 0' }}>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem', lineHeight: 1.6 }}>
+        <div className="assignment-view-s134" >
+          <p className="assignment-view-s135" >
             You are about to submit your solutions for both coding problems. Our evaluation engine and
             Gemini AI will test all public and hidden test cases, compile code metrics, and finalize your score.
           </p>
 
           <div
-            style={{
-              background: 'rgba(255, 255, 255, 0.03)',
-              borderRadius: 'var(--radius-md)',
-              padding: '1rem',
-              marginBottom: '1.5rem',
-            }}
+            className="assignment-view-s136" 
           >
             {assignment?.questions?.map((q, idx) => {
               const res = testResults[q.id];
               return (
                 <div
                   key={q.id}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    marginBottom: idx === 0 ? '0.75rem' : 0,
-                  }}
+                  className="assignment-view-s137" style={{ marginBottom: idx === 0 ? '0.75rem' : 0 }}
                 >
-                  <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>
+                  <span className="assignment-view-s138" >
                     Question {idx + 1}: {q.title}
                   </span>
                   {res?.all_passed ? (
@@ -1928,7 +1639,7 @@ const AssignmentView = () => {
             })}
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+          <div className="assignment-view-s139" >
             <Button variant="secondary" onClick={() => setShowSubmitModal(false)}>
               Continue Coding
             </Button>

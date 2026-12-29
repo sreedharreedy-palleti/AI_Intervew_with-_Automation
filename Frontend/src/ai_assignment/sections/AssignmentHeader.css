@@ -1,0 +1,21 @@
+.assignment-header-s1 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.assignment-header-s2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #f9fafb;
+}
+
+.assignment-header-s3 {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.assignment-header-s4 {
+  color: #e5e7eb;
+}

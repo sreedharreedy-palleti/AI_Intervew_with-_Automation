@@ -13,6 +13,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { assignmentApi } from '@/api/assignmentApi';
+import './LiveProctoringFeed.css';
 
 const LiveProctoringFeed = ({
   assignmentToken,
@@ -424,93 +425,42 @@ const LiveProctoringFeed = ({
 
   return (
     <div
-      style={{
-        position: 'fixed',
-        bottom: '20px',
-        right: '20px',
-        width: '260px',
-        background: '#0f172a',
-        borderRadius: '12px',
-        border: `2px solid ${
+      className="live-proctoring-feed-s1" style={{ border: `2px solid ${
           proctorStatus === 'violation'
             ? '#ef4444'
             : proctorStatus === 'warning'
             ? '#f59e0b'
             : '#10b981'
-        }`,
-        boxShadow: '0 12px 32px rgba(0,0,0,0.7)',
-        zIndex: 90,
-        overflow: 'hidden',
-        transition: 'border-color 0.3s ease',
-      }}
+        }` }}
     >
       {/* Video Container */}
-      <div style={{ position: 'relative', width: '100%', height: '160px', background: '#020617' }}>
+      <div className="live-proctoring-feed-s2" >
         <video
           ref={videoRef}
           autoPlay
           playsInline
           muted
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            transform: 'scaleX(-1)',
-            opacity: hasCamera ? 1 : 0.2,
-          }}
+          className="live-proctoring-feed-s3" style={{ opacity: hasCamera ? 1 : 0.2 }}
         />
-        <canvas ref={canvasRef} style={{ display: 'none' }} />
+        <canvas ref={canvasRef} className="live-proctoring-feed-s4"  />
 
         {/* Live scanning overlay grid */}
         <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            border: '1px dashed rgba(255,255,255,0.15)',
-            pointerEvents: 'none',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            padding: '8px',
-          }}
+          className="live-proctoring-feed-s5" 
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div className="live-proctoring-feed-s6" >
             <span
-              style={{
-                fontSize: '10px',
-                fontWeight: 700,
-                color: proctorStatus === 'violation' ? '#ef4444' : '#10b981',
-                background: 'rgba(0,0,0,0.65)',
-                padding: '2px 6px',
-                borderRadius: '4px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                letterSpacing: '0.05em',
-              }}
+              className="live-proctoring-feed-s7" style={{ color: proctorStatus === 'violation' ? '#ef4444' : '#10b981' }}
             >
               <span
-                style={{
-                  width: '6px',
-                  height: '6px',
-                  borderRadius: '50%',
-                  background: proctorStatus === 'violation' ? '#ef4444' : '#10b981',
-                  display: 'inline-block',
-                }}
+                className="live-proctoring-feed-s8" style={{ background: proctorStatus === 'violation' ? '#ef4444' : '#10b981' }}
               />
               LIVE AI PROCTOR
             </span>
 
             {/* Strikes Counter */}
             <span
-              style={{
-                fontSize: '11px',
-                fontWeight: 800,
-                color: strikes >= 2 ? '#ef4444' : strikes > 0 ? '#f59e0b' : '#94a3b8',
-                background: 'rgba(0,0,0,0.7)',
-                padding: '2px 6px',
-                borderRadius: '4px',
-              }}
+              className="live-proctoring-feed-s9" style={{ color: strikes >= 2 ? '#ef4444' : strikes > 0 ? '#f59e0b' : '#94a3b8' }}
             >
               Strikes: {strikes}/3
             </span>
@@ -518,25 +468,12 @@ const LiveProctoringFeed = ({
 
           {/* Audio Visualizer Level */}
           <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              background: 'rgba(0,0,0,0.65)',
-              padding: '2px 6px',
-              borderRadius: '4px',
-              width: 'fit-content',
-            }}
+            className="live-proctoring-feed-s10" 
           >
             <Mic size={12} color={audioLevel > 50 ? '#f59e0b' : '#38bdf8'} />
-            <div style={{ width: '40px', height: '4px', background: '#334155', borderRadius: '2px', overflow: 'hidden' }}>
+            <div className="live-proctoring-feed-s11" >
               <div
-                style={{
-                  width: `${Math.min(100, (audioLevel / 80) * 100)}%`,
-                  height: '100%',
-                  background: audioLevel > 55 ? '#ef4444' : '#38bdf8',
-                  transition: 'width 0.1s ease',
-                }}
+                className="live-proctoring-feed-s12" style={{ width: `${Math.min(100, (audioLevel / 80) * 100)}%`, background: audioLevel > 55 ? '#ef4444' : '#38bdf8' }}
               />
             </div>
           </div>
@@ -545,52 +482,24 @@ const LiveProctoringFeed = ({
         {/* When Camera device is not found or error */}
         {!hasCamera && (
           <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#94a3b8',
-              fontSize: '11px',
-              padding: '8px',
-              textAlign: 'center',
-              background: 'rgba(2, 6, 23, 0.95)',
-            }}
+            className="live-proctoring-feed-s13" 
           >
-            <CameraOff size={24} style={{ marginBottom: '4px', color: '#ef4444' }} />
-            <span style={{ color: '#fca5a5', fontWeight: 600, marginBottom: '6px' }}>
+            <CameraOff size={24} className="live-proctoring-feed-s14"  />
+            <span className="live-proctoring-feed-s15" >
               {cameraError || 'Requested device not found'}
             </span>
-            <div style={{ display: 'flex', gap: '4px' }}>
+            <div className="live-proctoring-feed-s16" >
               <button
                 type="button"
                 onClick={startMedia}
-                style={{
-                  padding: '2px 8px',
-                  background: 'rgba(255,255,255,0.1)',
-                  color: '#fff',
-                  border: '1px solid rgba(255,255,255,0.2)',
-                  borderRadius: '4px',
-                  fontSize: '10px',
-                  cursor: 'pointer',
-                }}
+                className="live-proctoring-feed-s17" 
               >
                 Retry
               </button>
               <button
                 type="button"
                 onClick={startVirtualFeed}
-                style={{
-                  padding: '2px 8px',
-                  background: 'rgba(56, 189, 248, 0.2)',
-                  color: '#38bdf8',
-                  border: '1px solid rgba(56, 189, 248, 0.4)',
-                  borderRadius: '4px',
-                  fontSize: '10px',
-                  cursor: 'pointer',
-                }}
+                className="live-proctoring-feed-s18" 
               >
                 Use Virtual
               </button>
@@ -600,20 +509,14 @@ const LiveProctoringFeed = ({
       </div>
 
       {/* Status Bar */}
-      <div style={{ padding: '8px 10px', background: '#0b1120', borderTop: '1px solid #1e293b' }}>
+      <div className="live-proctoring-feed-s19" >
         <p
-          style={{
-            margin: 0,
-            fontSize: '11px',
-            lineHeight: 1.35,
-            color:
+          className="live-proctoring-feed-s20" style={{ color:
               proctorStatus === 'violation'
                 ? '#f87171'
                 : proctorStatus === 'warning'
                 ? '#fbbf24'
-                : '#94a3b8',
-            fontWeight: proctorStatus === 'active' ? 500 : 700,
-          }}
+                : '#94a3b8', fontWeight: proctorStatus === 'active' ? 500 : 700 }}
         >
           {activeMessage}
         </p>

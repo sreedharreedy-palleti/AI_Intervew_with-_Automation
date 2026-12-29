@@ -17,6 +17,7 @@ import {
   Shield,
 } from 'lucide-react';
 import { formatDate } from '../../utils/formatters';
+import './AdminUserDetail.css';
 
 const AdminUserDetail = () => {
   const { userId } = useParams();
@@ -47,9 +48,9 @@ const AdminUserDetail = () => {
 
   if (!userData) {
     return (
-      <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
+      <div className="admin-user-detail-s1" >
         <h3>Candidate Not Found</h3>
-        <Link to="/admin/users" className="btn btn-primary" style={{ marginTop: '1rem' }}>
+        <Link to="/admin/users" className="btn btn-primary admin-user-detail-s2">
           Back to Candidates
         </Link>
       </div>
@@ -62,57 +63,39 @@ const AdminUserDetail = () => {
     <div className="animate-fade-in">
       <Link
         to="/admin/users"
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          color: 'var(--text-muted)',
-          fontSize: '0.9rem',
-          marginBottom: '1.5rem',
-        }}
+        className="admin-user-detail-s3" 
       >
         <ArrowLeft size={16} />
         <span>Back to Candidate Directory</span>
       </Link>
 
       {/* Profile Overview Card */}
-      <Card elevated style={{ marginBottom: '2rem' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+      <Card elevated className="admin-user-detail-s4" >
+        <div className="admin-user-detail-s5" >
+          <div className="admin-user-detail-s6" >
             <div
-              style={{
-                width: '64px',
-                height: '64px',
-                borderRadius: '50%',
-                background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#fff',
-                fontSize: '1.75rem',
-                fontWeight: 800,
-              }}
+              className="admin-user-detail-s7" 
             >
               {name ? name[0].toUpperCase() : 'U'}
             </div>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <h2 style={{ fontSize: '1.5rem', fontWeight: 800 }}>{name}</h2>
+              <div className="admin-user-detail-s8" >
+                <h2 className="admin-user-detail-s9" >{name}</h2>
                 <Badge variant={role === 'admin' ? 'warning' : 'primary'}>
                   {role === 'admin' ? 'Administrator' : 'Candidate'}
                 </Badge>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.35rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+              <div className="admin-user-detail-s10" >
                 <Mail size={15} />
                 <span>{email}</span>
               </div>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Verification Status</div>
-              <div style={{ marginTop: '0.2rem' }}>
+          <div className="admin-user-detail-s11" >
+            <div className="admin-user-detail-s12" >
+              <div className="admin-user-detail-s13" >Verification Status</div>
+              <div className="admin-user-detail-s14" >
                 {is_verified ? (
                   <Badge variant="success">
                     <CheckCircle size={13} />
@@ -127,9 +110,9 @@ const AdminUserDetail = () => {
               </div>
             </div>
 
-            <div style={{ textAlign: 'right', borderLeft: '1px solid var(--border-subtle)', paddingLeft: '1rem' }}>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Enrolled Tracks</div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--primary)' }}>
+            <div className="admin-user-detail-s15" >
+              <div className="admin-user-detail-s13" >Enrolled Tracks</div>
+              <div className="admin-user-detail-s16" >
                 {total_enrolled_courses}
               </div>
             </div>
@@ -139,39 +122,39 @@ const AdminUserDetail = () => {
 
       {/* Enrolled Courses Table */}
       <Card>
-        <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '1.25rem', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '0.75rem' }}>
+        <h3 className="admin-user-detail-s17" >
           Enrolled Tracks & Curricula
         </h3>
 
         {enrolled_courses.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '2.5rem 1rem' }}>
-            <BookOpen size={40} color="var(--text-muted)" style={{ margin: '0 auto 0.75rem' }} />
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+          <div className="admin-user-detail-s18" >
+            <BookOpen size={40} color="var(--text-muted)" className="admin-user-detail-s19"  />
+            <p className="admin-user-detail-s20" >
               This candidate has not enrolled in any courses yet.
             </p>
           </div>
         ) : (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
+          <div className="admin-user-detail-s21" >
+            <table className="admin-user-detail-s22" >
               <thead>
-                <tr style={{ borderBottom: '1px solid var(--border-subtle)', textAlign: 'left', color: 'var(--text-muted)' }}>
-                  <th style={{ padding: '0.75rem 0.5rem' }}>Course Title</th>
-                  <th style={{ padding: '0.75rem 0.5rem' }}>Instructor</th>
-                  <th style={{ padding: '0.75rem 0.5rem' }}>Duration</th>
-                  <th style={{ padding: '0.75rem 0.5rem' }}>Level</th>
-                  <th style={{ padding: '0.75rem 0.5rem' }}>Enrollment Date</th>
+                <tr className="admin-user-detail-s23" >
+                  <th className="admin-user-detail-s24" >Course Title</th>
+                  <th className="admin-user-detail-s24" >Instructor</th>
+                  <th className="admin-user-detail-s24" >Duration</th>
+                  <th className="admin-user-detail-s24" >Level</th>
+                  <th className="admin-user-detail-s24" >Enrollment Date</th>
                 </tr>
               </thead>
               <tbody>
                 {enrolled_courses.map((c) => (
-                  <tr key={c.course_id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-                    <td style={{ padding: '0.85rem 0.5rem', fontWeight: 600 }}>{c.title}</td>
-                    <td style={{ padding: '0.85rem 0.5rem', color: 'var(--text-secondary)' }}>{c.instructor}</td>
-                    <td style={{ padding: '0.85rem 0.5rem', color: 'var(--text-secondary)' }}>{c.duration_weeks} wks</td>
-                    <td style={{ padding: '0.85rem 0.5rem' }}>
+                  <tr key={c.course_id} className="admin-user-detail-s25" >
+                    <td className="admin-user-detail-s26" >{c.title}</td>
+                    <td className="admin-user-detail-s27" >{c.instructor}</td>
+                    <td className="admin-user-detail-s27" >{c.duration_weeks} wks</td>
+                    <td className="admin-user-detail-s28" >
                       <Badge variant="primary">{c.level}</Badge>
                     </td>
-                    <td style={{ padding: '0.85rem 0.5rem', color: 'var(--text-secondary)' }}>
+                    <td className="admin-user-detail-s27" >
                       {formatDate(c.enrolled_at)}
                     </td>
                   </tr>

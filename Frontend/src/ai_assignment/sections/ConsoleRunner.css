@@ -1,0 +1,126 @@
+.console-runner-s1 {
+  display: inline;
+  margin-right: 4px;
+}
+
+.console-runner-s2 {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.console-runner-s3 {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.console-runner-s4 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-bottom: 0.3rem;
+}
+
+.console-runner-s5 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #f3f4f6;
+}
+
+.console-runner-s6 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.console-runner-s7 {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.console-runner-s8 {
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.console-runner-s9 {
+  color: var(--text-muted);
+}
+
+.console-runner-s10 {
+  color: #93c5fd;
+}
+
+.console-runner-s11 {
+  color: #86efac;
+}
+
+.console-runner-s12 {
+  color: #f87171;
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+}
+
+.console-runner-s13 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-top: 0.6rem;
+  margin-bottom: 0.3rem;
+}
+
+.console-runner-s14 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.console-runner-s15 {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.console-runner-s16 {
+  margin-bottom: 1rem;
+}
+
+.console-runner-s17 {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-bottom: 0.25rem;
+}
+
+.console-runner-s18 {
+  background: #030712;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #e2e8f0;
+}
+
+.console-runner-s19 {
+  font-size: 0.8rem;
+  color: #f87171;
+  margin-bottom: 0.25rem;
+}
+
+.console-runner-s20 {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #fca5a5;
+  white-space: pre-wrap;
+}
+
+.console-runner-s21 {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}

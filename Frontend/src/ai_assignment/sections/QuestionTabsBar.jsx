@@ -1,5 +1,6 @@
 import React from 'react';
 import { Code2, CheckCircle } from 'lucide-react';
+import './QuestionTabsBar.css';
 
 const QuestionTabsBar = ({
   questions = [],
@@ -19,14 +20,14 @@ const QuestionTabsBar = ({
             className={`question-tab-btn ${activeQIndex === index ? 'active' : ''}`}
             onClick={() => setActiveQIndex(index)}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+            <div className="question-tabs-bar-s1" >
               <Code2 size={18} color={activeQIndex === index ? '#818cf8' : 'var(--text-muted)'} />
               <span>
                 Question {index + 1}: {q.title}
               </span>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div className="question-tabs-bar-s2" >
               <span
                 className={
                   q.difficulty.toLowerCase() === 'easy'

@@ -22,6 +22,7 @@ import {
   Lock,
   Shield,
 } from 'lucide-react';
+import './AdminUsers.css';
 
 const AdminUsers = () => {
   const [users, setUsers] = useState([]);
@@ -166,18 +167,11 @@ const AdminUsers = () => {
     <div className="animate-fade-in">
       {/* Header Bar */}
       <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '0.75rem',
-          marginBottom: '0.9rem',
-        }}
+        className="admin-users-s1" 
       >
         <div>
-          <h2 style={{ fontSize: '1.75rem', fontWeight: 800 }}>Candidate & User Administration</h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '0.2rem' }}>
+          <h2 className="admin-users-s2" >Candidate & User Administration</h2>
+          <p className="admin-users-s3" >
             Inspect registered accounts, email verification status, and course enrollment records.
           </p>
         </div>
@@ -193,15 +187,8 @@ const AdminUsers = () => {
 
       {/* Filter / Search Bar */}
       <div
-        className="glass-panel"
-        style={{
-          padding: '0.6rem 0.9rem',
-          marginBottom: '0.85rem',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.75rem',
-          maxWidth: '480px',
-        }}
+        className="glass-panel admin-users-s4"
+       
       >
         <Search size={18} color="var(--text-muted)" />
         <input
@@ -209,12 +196,7 @@ const AdminUsers = () => {
           placeholder="Search by candidate name or email..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          style={{
-            background: 'transparent',
-            border: 'none',
-            color: '#fff',
-            width: '100%',
-          }}
+          className="admin-users-s5" 
         />
       </div>
 
@@ -223,63 +205,63 @@ const AdminUsers = () => {
         {isLoading ? (
           <Loader text="Loading candidates and user accounts..." />
         ) : filteredUsers.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
-            <Users size={48} color="var(--text-muted)" style={{ margin: '0 auto 1rem' }} />
-            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>No Users Found</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+          <div className="admin-users-s6" >
+            <Users size={48} color="var(--text-muted)" className="admin-users-s7"  />
+            <h3 className="admin-users-s8" >No Users Found</h3>
+            <p className="admin-users-s9" >
               {searchQuery ? 'No accounts match your search filter.' : 'No users have registered yet.'}
             </p>
           </div>
         ) : (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
+          <div className="admin-users-s10" >
+            <table className="admin-users-s11" >
               <thead>
-                <tr style={{ borderBottom: '1px solid var(--border-subtle)', textAlign: 'left', color: 'var(--text-muted)' }}>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>Candidate</th>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>Role</th>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>Verified</th>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>Enrolled Courses</th>
-                  <th style={{ padding: '0.85rem 0.75rem', textAlign: 'right' }}>Actions</th>
+                <tr className="admin-users-s12" >
+                  <th className="admin-users-s13" >Candidate</th>
+                  <th className="admin-users-s13" >Role</th>
+                  <th className="admin-users-s13" >Verified</th>
+                  <th className="admin-users-s13" >Enrolled Courses</th>
+                  <th className="admin-users-s14" >Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredUsers.map((u) => (
-                  <tr key={u.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-                    <td style={{ padding: '0.85rem 0.75rem' }}>
-                      <div style={{ fontWeight: 700, color: '#f9fafb' }}>{u.name}</div>
-                      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{u.email}</div>
+                  <tr key={u.id} className="admin-users-s15" >
+                    <td className="admin-users-s13" >
+                      <div className="admin-users-s16" >{u.name}</div>
+                      <div className="admin-users-s17" >{u.email}</div>
                     </td>
 
-                    <td style={{ padding: '0.85rem 0.75rem' }}>
+                    <td className="admin-users-s13" >
                       <Badge variant={u.role === 'admin' ? 'warning' : 'primary'}>
                         {u.role === 'admin' ? 'Admin' : 'Candidate'}
                       </Badge>
                     </td>
 
-                    <td style={{ padding: '0.85rem 0.75rem' }}>
+                    <td className="admin-users-s13" >
                       {u.is_verified ? (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#10b981', fontSize: '0.82rem' }}>
+                        <div className="admin-users-s18" >
                           <CheckCircle size={15} />
                           <span>Verified</span>
                         </div>
                       ) : (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#f43f5e', fontSize: '0.82rem' }}>
+                        <div className="admin-users-s19" >
                           <XCircle size={15} />
                           <span>Unverified</span>
                         </div>
                       )}
                     </td>
 
-                    <td style={{ padding: '0.85rem 0.75rem' }}>
+                    <td className="admin-users-s13" >
                       <Badge variant="success">{u.enrolled_courses_count} tracks</Badge>
                     </td>
 
-                    <td style={{ padding: '0.85rem 0.75rem', textAlign: 'right' }}>
-                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                    <td className="admin-users-s14" >
+                      <div className="admin-users-s20" >
                         <Link
                           to={`/admin/users/${u.id}`}
-                          className="btn btn-secondary btn-sm"
-                          style={{ textDecoration: 'none' }}
+                          className="btn btn-secondary btn-sm admin-users-s21"
+                         
                           title="View Profile & Enrolled Courses"
                         >
                           <Eye size={14} />
@@ -322,15 +304,7 @@ const AdminUsers = () => {
         <form onSubmit={handleCreateSubmit}>
           {formError && (
             <div
-              style={{
-                padding: '0.75rem 1rem',
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(244, 63, 94, 0.12)',
-                border: '1px solid rgba(244, 63, 94, 0.3)',
-                color: '#fda4af',
-                fontSize: '0.85rem',
-                marginBottom: '1.25rem',
-              }}
+              className="admin-users-s22" 
             >
               {formError}
             </div>
@@ -368,7 +342,7 @@ const AdminUsers = () => {
             icon={<Lock size={16} />}
           />
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div className="admin-users-s23" >
             <div className="form-group">
               <label className="form-label">Role</label>
               <select
@@ -394,7 +368,7 @@ const AdminUsers = () => {
             </div>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1.5rem' }}>
+          <div className="admin-users-s24" >
             <Button variant="secondary" onClick={() => setIsCreateModalOpen(false)} disabled={formLoading}>
               Cancel
             </Button>
@@ -415,15 +389,7 @@ const AdminUsers = () => {
         <form onSubmit={handleEditSubmit}>
           {formError && (
             <div
-              style={{
-                padding: '0.75rem 1rem',
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(244, 63, 94, 0.12)',
-                border: '1px solid rgba(244, 63, 94, 0.3)',
-                color: '#fda4af',
-                fontSize: '0.85rem',
-                marginBottom: '1.25rem',
-              }}
+              className="admin-users-s22" 
             >
               {formError}
             </div>
@@ -459,7 +425,7 @@ const AdminUsers = () => {
             helperText="Only fill if you want to reset this user's password."
           />
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div className="admin-users-s23" >
             <div className="form-group">
               <label className="form-label">Role</label>
               <select
@@ -485,7 +451,7 @@ const AdminUsers = () => {
             </div>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1.5rem' }}>
+          <div className="admin-users-s24" >
             <Button variant="secondary" onClick={() => setIsEditModalOpen(false)} disabled={formLoading}>
               Cancel
             </Button>

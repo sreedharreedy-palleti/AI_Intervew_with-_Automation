@@ -3,6 +3,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom';
 import Sidebar from '../common/Sidebar';
 import { Bell, Sparkles } from 'lucide-react';
 import ChatbotWidget from '../../chatbot/ChatbotWidget';
+import './AdminLayout.css';
 
 const AdminLayout = () => {
   const location = useLocation();
@@ -18,77 +19,30 @@ const AdminLayout = () => {
 
   return (
     <div
-      style={{
-        display: 'flex',
-        height: '100vh',
-        width: '100%',
-        maxHeight: '100vh',
-        overflow: 'hidden',
-        background: '#090d16',
-      }}
+      className="admin-layout-s1" 
     >
       <Sidebar />
 
       <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          minWidth: 0,
-          height: '100vh',
-          maxHeight: '100vh',
-          overflowY: 'auto',
-          overflowX: 'hidden',
-        }}
+        className="admin-layout-s2" 
       >
         {/* Top Header Bar */}
         <header
-          style={{
-            height: '60px',
-            minHeight: '60px',
-            borderBottom: '1px solid var(--border-subtle)',
-            background: 'rgba(13, 19, 31, 0.85)',
-            backdropFilter: 'blur(12px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '0 1.25rem',
-            position: 'sticky',
-            top: 0,
-            zIndex: 30,
-            flexShrink: 0,
-          }}
+          className="admin-layout-s3" 
         >
           <div>
-            <h1 style={{ fontSize: '1.25rem', fontWeight: 800 }}>{getPageTitle()}</h1>
-            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+            <h1 className="admin-layout-s4" >{getPageTitle()}</h1>
+            <p className="admin-layout-s5" >
               Backend API Live Interface & Real-time Management
             </p>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <div className="admin-layout-s6" >
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                padding: '0.4rem 0.8rem',
-                background: 'rgba(16, 185, 129, 0.1)',
-                border: '1px solid rgba(16, 185, 129, 0.3)',
-                borderRadius: 'var(--radius-full)',
-                color: '#6ee7b7',
-                fontSize: '0.78rem',
-                fontWeight: 600,
-              }}
+              className="admin-layout-s7" 
             >
               <span
-                style={{
-                  width: '7px',
-                  height: '7px',
-                  borderRadius: '50%',
-                  background: '#10b981',
-                  boxShadow: '0 0 8px #10b981',
-                }}
+                className="admin-layout-s8" 
               />
               <span>FastAPI Connected</span>
             </div>
@@ -96,7 +50,7 @@ const AdminLayout = () => {
         </header>
 
         {/* Content body */}
-        <main style={{ flex: 1, padding: '0.5rem 0.5rem', minWidth: 0 }}>
+        <main className="admin-layout-s9" >
           <Outlet />
         </main>
       </div>

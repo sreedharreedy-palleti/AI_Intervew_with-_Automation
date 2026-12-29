@@ -10,6 +10,7 @@ import {
   User,
 } from 'lucide-react';
 import Badge from './Badge';
+import './Navbar.css';
 
 const Navbar = () => {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
@@ -22,58 +23,31 @@ const Navbar = () => {
 
   return (
     <header
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 50,
-        background: 'rgba(11, 15, 25, 0.85)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        borderBottom: '1px solid var(--border-subtle)',
-      }}
+      className="navbar-s1" 
     >
       <div
-        className="app-container"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          height: '70px',
-        }}
+        className="app-container navbar-s2"
+       
       >
         {/* Brand Logo */}
         <Link
           to="/"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.65rem',
-            textDecoration: 'none',
-          }}
+          className="navbar-s3" 
         >
           <div
-            style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '10px',
-              background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 4px 12px rgba(99, 102, 241, 0.4)',
-            }}
+            className="navbar-s4" 
           >
             <Sparkles size={20} color="#ffffff" />
           </div>
           <div>
-            <span style={{ fontSize: '1.2rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
+            <span className="navbar-s5" >
               HirePulse <span className="gradient-text">AI</span>
             </span>
           </div>
         </Link>
 
         {/* Center Nav Links */}
-        <nav style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+        <nav className="navbar-s6" >
           <NavLink
             to="/courses"
             style={({ isActive }) => ({
@@ -110,41 +84,22 @@ const Navbar = () => {
         </nav>
 
         {/* Right Session / Auth Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+        <div className="navbar-s7" >
           {isAuthenticated ? (
             <>
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.65rem',
-                  padding: '0.4rem 0.85rem',
-                  background: 'var(--bg-glass-elevated)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: 'var(--radius-full)',
-                }}
+                className="navbar-s8" 
               >
                 <div
-                  style={{
-                    width: '26px',
-                    height: '26px',
-                    borderRadius: '50%',
-                    background: isAdmin ? '#8b5cf6' : '#6366f1',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#fff',
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                  }}
+                  className="navbar-s9" style={{ background: isAdmin ? '#8b5cf6' : '#6366f1' }}
                 >
                   {user?.name ? user.name[0].toUpperCase() : <User size={14} />}
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontSize: '0.82rem', fontWeight: 600, lineHeight: 1.1 }}>
+                <div className="navbar-s10" >
+                  <span className="navbar-s11" >
                     {user?.name || user?.email}
                   </span>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
+                  <div className="navbar-s12" >
                     <Badge variant={isAdmin ? 'warning' : 'primary'}>
                       {isAdmin ? 'Admin' : 'Candidate'}
                     </Badge>
@@ -154,9 +109,9 @@ const Navbar = () => {
 
               <button
                 onClick={handleLogout}
-                className="btn btn-secondary btn-sm"
+                className="btn btn-secondary btn-sm navbar-s13"
                 title="Log Out"
-                style={{ borderRadius: 'var(--radius-md)' }}
+               
               >
                 <LogOut size={16} />
                 <span>Logout</span>

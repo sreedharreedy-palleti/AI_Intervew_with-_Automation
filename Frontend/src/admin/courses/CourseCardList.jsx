@@ -4,6 +4,7 @@ import Card from '../../components/common/Card';
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import { BookOpen, Plus, Users, ArrowRight, Edit2, Trash2 } from 'lucide-react';
+import './CourseCardList.css';
 
 const CourseCardList = ({
   courses = [],
@@ -14,10 +15,10 @@ const CourseCardList = ({
 }) => {
   if (courses.length === 0) {
     return (
-      <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
-        <BookOpen size={48} color="var(--text-muted)" style={{ margin: '0 auto 1rem' }} />
-        <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>No Courses in Database</h3>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+      <div className="course-card-list-s1" >
+        <BookOpen size={48} color="var(--text-muted)" className="course-card-list-s2"  />
+        <h3 className="course-card-list-s3" >No Courses in Database</h3>
+        <p className="course-card-list-s4" >
           Get started by creating your first course track for applicants.
         </p>
         <Button variant="primary" onClick={onOpenCreate}>
@@ -29,68 +30,58 @@ const CourseCardList = ({
   }
 
   return (
-    <div style={{ overflowX: 'auto' }}>
-      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
+    <div className="course-card-list-s5" >
+      <table className="course-card-list-s6" >
         <thead>
-          <tr style={{ borderBottom: '1px solid var(--border-subtle)', textAlign: 'left', color: 'var(--text-muted)' }}>
-            <th style={{ padding: '0.85rem 0.75rem' }}>Course Title</th>
-            <th style={{ padding: '0.85rem 0.75rem' }}>Instructor</th>
-            <th style={{ padding: '0.85rem 0.75rem' }}>Duration</th>
-            <th style={{ padding: '0.85rem 0.75rem' }}>Level</th>
-            <th style={{ padding: '0.85rem 0.75rem' }}>Applicants</th>
-            <th style={{ padding: '0.85rem 0.75rem', textAlign: 'right' }}>Actions</th>
+          <tr className="course-card-list-s7" >
+            <th className="course-card-list-s8" >Course Title</th>
+            <th className="course-card-list-s8" >Instructor</th>
+            <th className="course-card-list-s8" >Duration</th>
+            <th className="course-card-list-s8" >Level</th>
+            <th className="course-card-list-s8" >Applicants</th>
+            <th className="course-card-list-s9" >Actions</th>
           </tr>
         </thead>
         <tbody>
           {courses.map((course) => (
             <tr
               key={course.id}
-              style={{
-                borderBottom: '1px solid var(--border-subtle)',
-                transition: 'background var(--transition-fast)',
-              }}
+              className="course-card-list-s10" 
             >
-              <td style={{ padding: '0.85rem 0.75rem' }}>
-                <div style={{ fontWeight: 700, color: '#f9fafb' }}>{course.title}</div>
+              <td className="course-card-list-s8" >
+                <div className="course-card-list-s11" >{course.title}</div>
                 <div
-                  style={{
-                    fontSize: '0.78rem',
-                    color: 'var(--text-muted)',
-                    maxWidth: '300px',
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                  }}
+                  className="course-card-list-s12" 
                 >
                   {course.description}
                 </div>
               </td>
 
-              <td style={{ padding: '0.85rem 0.75rem', color: 'var(--text-secondary)' }}>
+              <td className="course-card-list-s13" >
                 {course.instructor}
               </td>
 
-              <td style={{ padding: '0.85rem 0.75rem', color: 'var(--text-secondary)' }}>
+              <td className="course-card-list-s13" >
                 {course.duration_weeks} Weeks
               </td>
 
-              <td style={{ padding: '0.85rem 0.75rem' }}>
+              <td className="course-card-list-s8" >
                 <Badge variant="primary">{course.level}</Badge>
               </td>
 
-              <td style={{ padding: '0.85rem 0.75rem' }}>
+              <td className="course-card-list-s8" >
                 <Badge variant="success">
                   <Users size={12} />
                   <span>{course.enrolled_count} Students</span>
                 </Badge>
               </td>
 
-              <td style={{ padding: '0.85rem 0.75rem', textAlign: 'right' }}>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+              <td className="course-card-list-s9" >
+                <div className="course-card-list-s14" >
                   <Link
                     to={`/admin/courses/${course.id}/roster`}
-                    className="btn btn-secondary btn-sm"
-                    style={{ textDecoration: 'none' }}
+                    className="btn btn-secondary btn-sm course-card-list-s15"
+                   
                   >
                     <span>Roster</span>
                     <ArrowRight size={13} />
@@ -98,8 +89,8 @@ const CourseCardList = ({
 
                   <button
                     onClick={() => onOpenEdit(course)}
-                    className="btn btn-secondary btn-sm"
-                    style={{ color: '#818cf8', borderColor: 'rgba(99, 102, 241, 0.4)' }}
+                    className="btn btn-secondary btn-sm course-card-list-s16"
+                   
                     title="Edit Course"
                   >
                     <Edit2 size={13} />

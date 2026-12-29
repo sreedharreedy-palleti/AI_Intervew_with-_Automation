@@ -1,5 +1,6 @@
 import React from 'react';
 import { Terminal, CheckCircle, XCircle, EyeOff } from 'lucide-react';
+import './ConsoleRunner.css';
 
 const ConsoleRunner = ({
   activeConsoleTab,
@@ -20,18 +21,14 @@ const ConsoleRunner = ({
             className={`console-tab-btn ${activeConsoleTab === 'output' ? 'active' : ''}`}
             onClick={() => setActiveConsoleTab('output')}
           >
-            <Terminal size={14} style={{ display: 'inline', marginRight: '4px' }} />
+            <Terminal size={14} className="console-runner-s1"  />
             Console / Stderr
           </button>
         </div>
 
         {currentTestResult && (
           <span
-            style={{
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              color: currentTestResult.all_passed ? '#34d399' : '#f87171',
-            }}
+            className="console-runner-s2" style={{ color: currentTestResult.all_passed ? '#34d399' : '#f87171' }}
           >
             {currentTestResult.all_passed ? 'All Tests Passed' : 'Tests Incomplete'}
           </span>
@@ -41,13 +38,13 @@ const ConsoleRunner = ({
       <div className="console-content">
         {activeConsoleTab === 'tests' ? (
           !currentTestResult ? (
-            <div style={{ textAlign: 'center', padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+            <div className="console-runner-s3" >
               Click <strong>"Run Code & Tests"</strong> below to test your solution against both public and hidden test cases.
             </div>
           ) : (
             <div className="test-results-grid">
               {/* Public Test Cases */}
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '0.3rem' }}>
+              <div className="console-runner-s4" >
                 Public Test Cases:
               </div>
 
@@ -57,11 +54,11 @@ const ConsoleRunner = ({
                   className={`test-result-card ${pub.passed ? 'passed' : 'failed'}`}
                 >
                   <div className="test-result-top">
-                    <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#f3f4f6' }}>
+                    <span className="console-runner-s5" >
                       Case {pub.test_index}
                     </span>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    <div className="console-runner-s6" >
+                      <span className="console-runner-s7" >
                         {pub.execution_time_ms} ms
                       </span>
                       {pub.passed ? (
@@ -76,23 +73,23 @@ const ConsoleRunner = ({
                     </div>
                   </div>
 
-                  <div style={{ fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                  <div className="console-runner-s8" >
                     <div>
-                      <span style={{ color: 'var(--text-muted)' }}>Input: </span>
-                      <code style={{ color: '#93c5fd' }}>{JSON.stringify(pub.input)}</code>
+                      <span className="console-runner-s9" >Input: </span>
+                      <code className="console-runner-s10" >{JSON.stringify(pub.input)}</code>
                     </div>
                     <div>
-                      <span style={{ color: 'var(--text-muted)' }}>Expected: </span>
-                      <code style={{ color: '#86efac' }}>{JSON.stringify(pub.expected_output)}</code>
+                      <span className="console-runner-s9" >Expected: </span>
+                      <code className="console-runner-s11" >{JSON.stringify(pub.expected_output)}</code>
                     </div>
                     <div>
-                      <span style={{ color: 'var(--text-muted)' }}>Output: </span>
+                      <span className="console-runner-s9" >Output: </span>
                       <code style={{ color: pub.passed ? '#86efac' : '#fca5a5' }}>
                         {JSON.stringify(pub.actual_output)}
                       </code>
                     </div>
                     {pub.error && (
-                      <div style={{ color: '#f87171', marginTop: '0.25rem', fontFamily: 'var(--font-mono)' }}>
+                      <div className="console-runner-s12" >
                         Error: {pub.error}
                       </div>
                     )}
@@ -102,13 +99,7 @@ const ConsoleRunner = ({
 
               {/* Hidden Test Cases */}
               <div
-                style={{
-                  fontSize: '0.82rem',
-                  fontWeight: 700,
-                  color: '#e2e8f0',
-                  marginTop: '0.6rem',
-                  marginBottom: '0.3rem',
-                }}
+                className="console-runner-s13" 
               >
                 Hidden Test Cases (Confidential States):
               </div>
@@ -118,15 +109,15 @@ const ConsoleRunner = ({
                   key={hid.test_index}
                   className={`hidden-result-pill ${hid.passed ? 'passed' : 'failed'}`}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <div className="console-runner-s14" >
                     <EyeOff size={15} color="var(--text-muted)" />
-                    <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#f3f4f6' }}>
+                    <span className="console-runner-s15" >
                       Hidden Test Case {hid.test_index}
                     </span>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  <div className="console-runner-s6" >
+                    <span className="console-runner-s7" >
                       {hid.execution_time_ms} ms
                     </span>
                     {hid.passed ? (
@@ -146,17 +137,10 @@ const ConsoleRunner = ({
         ) : (
           <div>
             {currentTestResult?.stdout && (
-              <div style={{ marginBottom: '1rem' }}>
-                <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginBottom: '0.25rem' }}>Stdout:</div>
+              <div className="console-runner-s16" >
+                <div className="console-runner-s17" >Stdout:</div>
                 <pre
-                  style={{
-                    background: '#030712',
-                    padding: '0.75rem',
-                    borderRadius: 'var(--radius-sm)',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.82rem',
-                    color: '#e2e8f0',
-                  }}
+                  className="console-runner-s18" 
                 >
                   {currentTestResult.stdout}
                 </pre>
@@ -165,25 +149,16 @@ const ConsoleRunner = ({
 
             {currentTestResult?.compile_error ? (
               <div>
-                <div style={{ fontSize: '0.8rem', color: '#f87171', marginBottom: '0.25rem' }}>Execution Error:</div>
+                <div className="console-runner-s19" >Execution Error:</div>
                 <pre
-                  style={{
-                    background: 'rgba(239, 68, 68, 0.1)',
-                    border: '1px solid rgba(239, 68, 68, 0.3)',
-                    padding: '0.75rem',
-                    borderRadius: 'var(--radius-sm)',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.82rem',
-                    color: '#fca5a5',
-                    whiteSpace: 'pre-wrap',
-                  }}
+                  className="console-runner-s20" 
                 >
                   {currentTestResult.compile_error}
                 </pre>
               </div>
             ) : (
               !currentTestResult?.stdout && (
-                <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+                <div className="console-runner-s21" >
                   No output generated. Print statements will appear here.
                 </div>
               )

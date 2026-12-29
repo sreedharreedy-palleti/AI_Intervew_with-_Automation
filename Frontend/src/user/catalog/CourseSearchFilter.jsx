@@ -1,5 +1,6 @@
 import React from 'react';
 import { Search, Sparkles } from 'lucide-react';
+import './CourseSearchFilter.css';
 
 const CourseSearchFilter = ({
   searchQuery,
@@ -9,30 +10,18 @@ const CourseSearchFilter = ({
   return (
     <div>
       {/* Hero Section */}
-      <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 1.5rem' }}>
+      <div className="course-search-filter-s1" >
         <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            padding: '0.4rem 1rem',
-            borderRadius: 'var(--radius-full)',
-            background: 'rgba(99, 102, 241, 0.1)',
-            border: '1px solid rgba(99, 102, 241, 0.25)',
-            color: 'var(--primary)',
-            fontSize: '0.85rem',
-            fontWeight: 600,
-            marginBottom: '1rem',
-          }}
+          className="course-search-filter-s2" 
         >
           <Sparkles size={16} />
           <span>AI-Powered Technical Assessment Platform</span>
         </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)', fontWeight: 800, marginBottom: '1rem' }}>
+        <h1 className="course-search-filter-s3" >
           Explore Enterprise Training Programs
         </h1>
-        <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+        <p className="course-search-filter-s4" >
           Select a curriculum, submit your resume, and qualify for AI-proctored technical coding
           simulations generated tailored to your experience.
         </p>
@@ -40,35 +29,22 @@ const CourseSearchFilter = ({
 
       {/* Search and Filters Bar */}
       <div
-        className="glass-panel"
-        style={{
-          maxWidth: '460px',
-          width: '100%',
-          margin: '0 auto 1.5rem',
-          display: 'flex',
-          alignItems: 'center',
-          padding: '0.75rem 1rem',
-        }}
+        className="glass-panel course-search-filter-s5"
+       
       >
-        <div style={{ flex: '1', position: 'relative' }}>
+        <div className="course-search-filter-s6" >
           <Search
             size={18}
-            style={{
-              position: 'absolute',
-              left: '1rem',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              color: 'var(--text-muted)',
-            }}
+            className="course-search-filter-s7" 
           />
           <input
             type="text"
-            className="input-field"
+            className="input-field course-search-filter-s8"
             placeholder="Search curricula by title, instructor, or technology..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={handleSearchKeyDown}
-            style={{ paddingLeft: '2.75rem' }}
+           
           />
         </div>
       </div>

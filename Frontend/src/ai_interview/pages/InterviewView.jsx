@@ -25,6 +25,7 @@ import {
 import InterviewPrecheck from './InterviewPrecheck';
 import InterviewRoom from './InterviewRoom';
 import InterviewReport from './InterviewReport';
+import './InterviewView.css';
 
 const InterviewView = () => {
   const { interviewToken } = useParams();
@@ -182,42 +183,32 @@ const InterviewView = () => {
   // Pending Prerequisite Coding Assessment state
   if (session && session.status === 'pending_qualification') {
     return (
-      <div style={{ maxWidth: '640px', margin: '4rem auto', padding: '0 1rem' }}>
-        <Card elevated style={{ textAlign: 'center', padding: '2.5rem' }}>
+      <div className="interview-view-s1" >
+        <Card elevated className="interview-view-s2" >
           <div
-            style={{
-              width: '64px',
-              height: '64px',
-              borderRadius: '50%',
-              background: 'rgba(245, 158, 11, 0.15)',
-              color: '#f59e0b',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: '0 auto 1.25rem auto',
-            }}
+            className="interview-view-s3" 
           >
             <AlertTriangle size={32} />
           </div>
-          <Badge variant="warning" style={{ marginBottom: '1rem' }}>
+          <Badge variant="warning" className="interview-view-s4" >
             Prerequisite Assessment Required
           </Badge>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '0.5rem', color: '#fff' }}>
+          <h2 className="interview-view-s5" >
             AI Coding Assessment Incomplete
           </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+          <p className="interview-view-s6" >
             Candidate <strong>{session.candidate_name}</strong> has not completed the practical coding simulation assessment yet (minimum 50% score required to qualify for Stage 2).
           </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <div className="interview-view-s7" >
             <Link
               to={`/assignment/${session.assignment_token || activeToken}`}
-              className="btn btn-primary"
-              style={{ textDecoration: 'none' }}
+              className="btn btn-primary interview-view-s8"
+             
             >
               <Sparkles size={16} />
               <span>Launch AI Coding Assessment</span>
             </Link>
-            <Link to="/my-enrollments" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
+            <Link to="/my-enrollments" className="btn btn-secondary interview-view-s8">
               <ArrowLeft size={14} />
               <span>My Applications</span>
             </Link>
@@ -229,42 +220,26 @@ const InterviewView = () => {
 
   if (loadError) {
     return (
-      <div style={{ maxWidth: '640px', margin: '4rem auto', padding: '0 1rem' }}>
-        <Card elevated style={{ textAlign: 'center', padding: '2.5rem' }}>
+      <div className="interview-view-s1" >
+        <Card elevated className="interview-view-s2" >
           <div
-            style={{
-              width: '64px',
-              height: '64px',
-              borderRadius: '50%',
-              background: 'rgba(244, 63, 94, 0.15)',
-              color: '#f43f5e',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: '0 auto 1.25rem auto',
-            }}
+            className="interview-view-s9" 
           >
             <AlertTriangle size={32} />
           </div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '0.5rem', color: '#fff' }}>
+          <h2 className="interview-view-s5" >
             Interview Access Restricted
           </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1.75rem' }}>
+          <p className="interview-view-s10" >
             {loadError}
           </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <div className="interview-view-s7" >
             {isUnlimitedTrial && (
               <button
                 type="button"
                 onClick={handleResetTrial}
-                className="btn btn-primary"
-                style={{
-                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                  fontWeight: 700,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                }}
+                className="btn btn-primary interview-view-s11"
+               
               >
                 <Sparkles size={16} />
                 <span>Start Fresh AI Interview (Unlimited Trial)</span>
@@ -298,154 +273,81 @@ const InterviewView = () => {
   if (!isDetailsVerified) {
     return (
       <div
-        style={{
-          minHeight: '100vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: '#090d16',
-          padding: '2rem 1rem',
-        }}
+        className="interview-view-s12" 
       >
         <Card
           elevated
-          style={{
-            maxWidth: '520px',
-            width: '100%',
-            padding: '2.5rem',
-            textAlign: 'center',
-            position: 'relative',
-            overflow: 'hidden',
-          }}
+          className="interview-view-s13" 
         >
           <div
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              height: '4px',
-              background: 'linear-gradient(90deg, #6366f1, #8b5cf6, #38bdf8)',
-            }}
+            className="interview-view-s14" 
           />
 
           <div
-            style={{
-              width: '64px',
-              height: '64px',
-              borderRadius: '20px',
-              background: 'rgba(99, 102, 241, 0.15)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: '0 auto 1.25rem',
-              color: '#818cf8',
-            }}
+            className="interview-view-s15" 
           >
             <BrainCircuit size={32} />
           </div>
 
-          <Badge variant="primary" style={{ marginBottom: '0.85rem' }}>
+          <Badge variant="primary" className="interview-view-s16" >
             Stage 2: AI Voice Technical Interview
           </Badge>
 
           {isUnlimitedTrial && (
             <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '6px',
-                padding: '4px 12px',
-                background: 'rgba(16, 185, 129, 0.15)',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                borderRadius: '20px',
-                fontSize: '0.78rem',
-                color: '#34d399',
-                fontWeight: 700,
-                marginBottom: '1rem',
-              }}
+              className="interview-view-s17" 
             >
               <Sparkles size={13} color="#10b981" />
               <span>Unlimited VIP Trial (23091a32j4@rgmcet.edu.in)</span>
             </div>
           )}
 
-          <h2 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: '0.4rem', color: '#fff' }}>
+          <h2 className="interview-view-s18" >
             Candidate Identity Verification
           </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.75rem' }}>
+          <p className="interview-view-s19" >
             Review your candidate details and verify your credentials to begin your interview.
           </p>
 
           {/* Initial Candidate Details Box (Resolved from Token) */}
           <div
-            style={{
-              background: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-md)',
-              padding: '1.25rem',
-              marginBottom: '1.5rem',
-              textAlign: 'left',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.65rem',
-              fontSize: '0.85rem',
-            }}
+            className="interview-view-s20" 
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ color: 'var(--text-muted)' }}>Candidate:</span>
-              <strong style={{ color: '#fff' }}>{session?.candidate_name || 'Candidate'}</strong>
+            <div className="interview-view-s21" >
+              <span className="interview-view-s22" >Candidate:</span>
+              <strong className="interview-view-s23" >{session?.candidate_name || 'Candidate'}</strong>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ color: 'var(--text-muted)' }}>Target Track:</span>
-              <span style={{ color: '#38bdf8', fontWeight: 600 }}>{session?.course_title || 'Technical Track'}</span>
+            <div className="interview-view-s21" >
+              <span className="interview-view-s22" >Target Track:</span>
+              <span className="interview-view-s24" >{session?.course_title || 'Technical Track'}</span>
             </div>
             {session?.assignment_score != null && (
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ color: 'var(--text-muted)' }}>Stage 1 Coding Score:</span>
-                <span style={{ color: '#10b981', fontWeight: 700 }}>
+              <div className="interview-view-s21" >
+                <span className="interview-view-s22" >Stage 1 Coding Score:</span>
+                <span className="interview-view-s25" >
                   {Math.round(session.assignment_score)}% (Qualified)
                 </span>
               </div>
             )}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ color: 'var(--text-muted)' }}>Interview Format:</span>
-              <span style={{ color: '#c084fc', fontWeight: 600 }}>Interactive AI Voice & Camera Proctoring</span>
+            <div className="interview-view-s21" >
+              <span className="interview-view-s22" >Interview Format:</span>
+              <span className="interview-view-s26" >Interactive AI Voice & Camera Proctoring</span>
             </div>
           </div>
 
           {detailsError && (
             <div
-              style={{
-                background: 'rgba(239, 68, 68, 0.12)',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
-                borderRadius: '10px',
-                padding: '0.85rem 1rem',
-                marginBottom: '1.25rem',
-                color: '#fca5a5',
-                fontSize: '0.88rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                textAlign: 'left',
-              }}
+              className="interview-view-s27" 
             >
-              <AlertCircle size={18} style={{ flexShrink: 0 }} />
+              <AlertCircle size={18} className="interview-view-s28"  />
               <span>{detailsError}</span>
             </div>
           )}
 
-          <form onSubmit={handleVerifyDetails} style={{ textAlign: 'left' }}>
-            <div style={{ marginBottom: '1.25rem' }}>
+          <form onSubmit={handleVerifyDetails} className="interview-view-s29" >
+            <div className="interview-view-s30" >
               <label
-                style={{
-                  display: 'block',
-                  fontSize: '0.85rem',
-                  fontWeight: 600,
-                  color: '#cbd5e1',
-                  marginBottom: '6px',
-                }}
+                className="interview-view-s31" 
               >
                 Candidate Email Address
               </label>
@@ -455,28 +357,13 @@ const InterviewView = () => {
                 onChange={(e) => setInputEmail(e.target.value)}
                 placeholder="candidate@example.com"
                 required
-                style={{
-                  width: '100%',
-                  padding: '0.8rem 1rem',
-                  borderRadius: '8px',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  color: '#fff',
-                  fontSize: '0.95rem',
-                  boxSizing: 'border-box',
-                }}
+                className="interview-view-s32" 
               />
             </div>
 
-            <div style={{ marginBottom: '1.75rem' }}>
+            <div className="interview-view-s33" >
               <label
-                style={{
-                  display: 'block',
-                  fontSize: '0.85rem',
-                  fontWeight: 600,
-                  color: '#cbd5e1',
-                  marginBottom: '6px',
-                }}
+                className="interview-view-s31" 
               >
                 Unique Exam Code / Passcode
               </label>
@@ -486,21 +373,9 @@ const InterviewView = () => {
                 onChange={(e) => setInputCode(e.target.value.toUpperCase())}
                 placeholder="e.g. 482910"
                 required
-                style={{
-                  width: '100%',
-                  padding: '0.8rem 1rem',
-                  borderRadius: '8px',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  color: '#fff',
-                  fontSize: '0.95rem',
-                  letterSpacing: '1.5px',
-                  textTransform: 'uppercase',
-                  fontWeight: 600,
-                  boxSizing: 'border-box',
-                }}
+                className="interview-view-s34" 
               />
-              <span style={{ display: 'block', marginTop: '6px', fontSize: '0.78rem', color: '#64748b' }}>
+              <span className="interview-view-s35" >
                 Enter the passcode from your invitation or candidate dashboard.
               </span>
             </div>
@@ -509,16 +384,7 @@ const InterviewView = () => {
               type="submit"
               variant="primary"
               disabled={isVerifyingDetails}
-              style={{
-                width: '100%',
-                padding: '0.9rem',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                gap: '8px',
-                fontSize: '1rem',
-                fontWeight: 700,
-              }}
+              className="interview-view-s36" 
             >
               {isVerifyingDetails ? (
                 <span>Verifying Credentials...</span>
@@ -533,22 +399,11 @@ const InterviewView = () => {
 
           {/* Stepper Footer */}
           <div
-            style={{
-              marginTop: '1.75rem',
-              paddingTop: '1.25rem',
-              borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              fontSize: '0.8rem',
-              color: '#64748b',
-              flexWrap: 'wrap',
-              gap: '0.5rem',
-            }}
+            className="interview-view-s37" 
           >
             <span>Flow: 1. Verify Details → 2. Camera & Mic Check → 3. AI Voice Interview</span>
             {session?.is_unlimited_trial && (
-              <span style={{ color: '#10b981', fontWeight: 600 }}>Unlimited Trial Account</span>
+              <span className="interview-view-s38" >Unlimited Trial Account</span>
             )}
           </div>
         </Card>

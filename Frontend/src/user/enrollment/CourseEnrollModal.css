@@ -1,0 +1,261 @@
+.course-enroll-modal-s1 {
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.course-enroll-modal-s2 {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: #111827;
+}
+
+.course-enroll-modal-s3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.course-enroll-modal-s4 {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.course-enroll-modal-s5 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+}
+
+.course-enroll-modal-s6 {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.course-enroll-modal-s7 {
+  margin-bottom: 1.25rem;
+}
+
+.course-enroll-modal-s8 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6ee7b7;
+  margin-bottom: 0.6rem;
+}
+
+.course-enroll-modal-s9 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.course-enroll-modal-s10 {
+  margin-bottom: 1.5rem;
+}
+
+.course-enroll-modal-s11 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fcd34d;
+  margin-bottom: 0.6rem;
+}
+
+.course-enroll-modal-s12 {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.course-enroll-modal-s13 {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.course-enroll-modal-s14 {
+  font-weight: 700;
+  color: #f0f9ff;
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+}
+
+.course-enroll-modal-s15 {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.course-enroll-modal-s16 {
+  margin-top: 1.5rem;
+}
+
+.course-enroll-modal-s17 {
+  width: 100%;
+}
+
+.course-enroll-modal-s18 {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #c7d2fe;
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.course-enroll-modal-s19 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.course-enroll-modal-s20 {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+  font-size: 0.88rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.course-enroll-modal-s21 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.course-enroll-modal-s22 {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+.course-enroll-modal-s23 {
+  align-self: flex-start;
+}
+
+.course-enroll-modal-s24 {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  color: #fda4af;
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.course-enroll-modal-s25 {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid var(--border-accent);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.course-enroll-modal-s26 {
+  font-size: 0.82rem;
+  color: #c7d2fe;
+}
+
+.course-enroll-modal-s27 {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.12) 100%);
+  border: 1px solid rgba(99, 102, 241, 0.45);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #c7d2fe;
+  font-size: 0.84rem;
+}
+
+.course-enroll-modal-s28 {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.course-enroll-modal-s29 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.course-enroll-modal-s30 {
+  color: var(--accent-rose);
+}
+
+.course-enroll-modal-s31 {
+  display: none;
+}
+
+.course-enroll-modal-s32 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.course-enroll-modal-s33 {
+  text-align: left;
+}
+
+.course-enroll-modal-s34 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.course-enroll-modal-s35 {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.course-enroll-modal-s36 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.course-enroll-modal-s37 {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}

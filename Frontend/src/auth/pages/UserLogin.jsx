@@ -6,6 +6,7 @@ import AuthLayout from '../../components/layout/AuthLayout';
 import Input from '../../components/common/Input';
 import Button from '../../components/common/Button';
 import { Mail, Lock, LogIn, UserPlus } from 'lucide-react';
+import './UserLogin.css';
 
 const UserLogin = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -70,15 +71,7 @@ const UserLogin = () => {
       <form onSubmit={handleSubmit}>
         {error && (
           <div
-            style={{
-              padding: '0.75rem 1rem',
-              borderRadius: 'var(--radius-md)',
-              background: 'rgba(244, 63, 94, 0.12)',
-              border: '1px solid rgba(244, 63, 94, 0.3)',
-              color: '#fda4af',
-              fontSize: '0.85rem',
-              marginBottom: '1.25rem',
-            }}
+            className="user-login-s1" 
           >
             {error}
           </div>
@@ -95,7 +88,7 @@ const UserLogin = () => {
           icon={<Mail size={16} />}
         />
 
-        <div style={{ position: 'relative' }}>
+        <div className="user-login-s2" >
           <Input
             id="password"
             label="Password"
@@ -106,14 +99,10 @@ const UserLogin = () => {
             required
             icon={<Lock size={16} />}
           />
-          <div style={{ textAlign: 'right', marginTop: '-0.5rem', marginBottom: '1.25rem' }}>
+          <div className="user-login-s3" >
             <Link
               to="/forgot-password"
-              style={{
-                fontSize: '0.8rem',
-                color: 'var(--text-muted)',
-                transition: 'color var(--transition-fast)',
-              }}
+              className="user-login-s4" 
               onMouseEnter={(e) => (e.target.style.color = 'var(--primary)')}
               onMouseLeave={(e) => (e.target.style.color = 'var(--text-muted)')}
             >
@@ -134,18 +123,11 @@ const UserLogin = () => {
         </Button>
 
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.75rem',
-            margin: '1.25rem 0',
-            color: 'var(--text-muted)',
-            fontSize: '0.8rem',
-          }}
+          className="user-login-s5" 
         >
-          <div style={{ flex: 1, height: '1px', background: 'var(--border-subtle)' }} />
+          <div className="user-login-s6"  />
           <span>or</span>
-          <div style={{ flex: 1, height: '1px', background: 'var(--border-subtle)' }} />
+          <div className="user-login-s6"  />
         </div>
 
         <Button
@@ -155,11 +137,7 @@ const UserLogin = () => {
           size="lg"
           onClick={() => navigate('/register')}
           icon={<UserPlus size={18} />}
-          style={{
-            background: 'rgba(99, 102, 241, 0.12)',
-            border: '1px solid rgba(99, 102, 241, 0.35)',
-            color: '#a5b4fc',
-          }}
+          className="user-login-s7" 
         >
           Register New Account
         </Button>

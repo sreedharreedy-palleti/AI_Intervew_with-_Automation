@@ -1,0 +1,90 @@
+.my-enrollments-s1 {
+  margin-bottom: 1rem;
+}
+
+.my-enrollments-s2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.my-enrollments-s3 {
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.my-enrollments-s4 {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}
+
+.my-enrollments-s5 {
+  margin-bottom: 0.9rem;
+  padding: 0.9rem 1.1rem;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.16) 0%, rgba(139, 92, 246, 0.16) 100%);
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12);
+}
+
+.my-enrollments-s6 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.my-enrollments-s7 {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(99, 102, 241, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a5b4fc;
+}
+
+.my-enrollments-s8 {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.my-enrollments-s9 {
+  font-size: 0.72rem;
+  background: #10b981;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.my-enrollments-s10 {
+  font-size: 0.85rem;
+  color: #c7d2fe;
+  margin-top: 3px;
+}
+
+.my-enrollments-s11 {
+  text-decoration: none;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.45);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.65rem 1.25rem;
+}

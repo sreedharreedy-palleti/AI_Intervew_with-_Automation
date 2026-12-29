@@ -1,0 +1,123 @@
+.chrome-required-card-s1 {
+  max-width: 680px;
+  margin: 3.5rem auto;
+  padding: 0 1rem;
+}
+
+.chrome-required-card-s2 {
+  padding: 2.75rem 2rem;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: rgba(15, 23, 42, 0.95);
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+}
+
+.chrome-required-card-s3 {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1.5rem;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.15);
+}
+
+.chrome-required-card-s4 {
+  margin-bottom: 1rem;
+  padding: 0.4rem 1rem;
+}
+
+.chrome-required-card-s5 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  color: #f8fafc;
+}
+
+.chrome-required-card-s6 {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto 1.75rem;
+}
+
+.chrome-required-card-s7 {
+  color: #fff;
+}
+
+.chrome-required-card-s8 {
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+.chrome-required-card-s9 {
+  background: rgba(30, 41, 59, 0.7);
+  border-radius: 12px;
+  padding: 1.4rem;
+  margin-bottom: 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.chrome-required-card-s10 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #93c5fd;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+.chrome-required-card-s11 {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  line-height: 1.75;
+}
+
+.chrome-required-card-s12 {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.chrome-required-card-s13 {
+  flex: 1 1 260px;
+  padding: 0.75rem 1rem;
+  background: rgba(3, 7, 18, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #93c5fd;
+  font-size: 0.85rem;
+  font-family: monospace;
+  outline: none;
+}
+
+.chrome-required-card-s14 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.chrome-required-card-s15 {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.chrome-required-card-s16 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}

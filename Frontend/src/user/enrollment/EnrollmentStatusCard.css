@@ -1,0 +1,362 @@
+.enrollment-status-card-s1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.enrollment-status-card-s2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.enrollment-status-card-s3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.enrollment-status-card-s4 {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3px;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.enrollment-status-card-s5 {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.enrollment-status-card-s6 {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.enrollment-status-card-s7 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.enrollment-status-card-s8 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.enrollment-status-card-s9 {
+  padding: 0.65rem 0.75rem;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.22) 0%, rgba(139, 92, 246, 0.22) 100%);
+  border: 1px solid rgba(129, 140, 248, 0.55);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.enrollment-status-card-s10 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #c7d2fe;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.enrollment-status-card-s11 {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.enrollment-status-card-s12 {
+  padding: 0.4rem 0.6rem;
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+.enrollment-status-card-s13 {
+  color: #94a3b8;
+}
+
+.enrollment-status-card-s14 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.enrollment-status-card-s15 {
+  color: #38bdf8;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.enrollment-status-card-s16 {
+  border: none;
+  cursor: pointer;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.enrollment-status-card-s17 {
+  text-decoration: none;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.enrollment-status-card-s18 {
+  text-decoration: none;
+  border-color: rgba(99, 102, 241, 0.4);
+  color: #a5b4fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.enrollment-status-card-s19 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.enrollment-status-card-s20 {
+  font-size: 0.74rem;
+  padding: 6px 4px;
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.enrollment-status-card-s21 {
+  font-size: 0.74rem;
+  padding: 6px 4px;
+  color: #818cf8;
+  border-color: rgba(129, 140, 248, 0.4);
+  background: rgba(129, 140, 248, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.enrollment-status-card-s22 {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  text-align: center;
+  margin-top: 2px;
+}
+
+.enrollment-status-card-s23 {
+  color: #34d399;
+}
+
+.enrollment-status-card-s24 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.enrollment-status-card-s25 {
+  padding: 0.55rem 0.75rem;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: 0.82rem;
+  color: #6ee7b7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.enrollment-status-card-s26 {
+  padding: 0.5rem 0.75rem;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: 0.78rem;
+  color: #fbbf24;
+}
+
+.enrollment-status-card-s27 {
+  text-decoration: none;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.enrollment-status-card-s28 {
+  text-decoration: none;
+}
+
+.enrollment-status-card-s29 {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  text-align: center;
+  margin-top: 2px;
+}
+
+.enrollment-status-card-s30 {
+  text-decoration: none;
+  border-color: #ef4444;
+  color: #f87171;
+}
+
+.enrollment-status-card-s31 {
+  padding: 0.55rem 0.75rem;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: 0.78rem;
+  color: #fcd34d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.enrollment-status-card-s32 {
+  text-decoration: none;
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #38bdf8;
+}
+
+.enrollment-status-card-s33 {
+  text-decoration: none;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.enrollment-status-card-s34 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.enrollment-status-card-s35 {
+  text-decoration: none;
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #34d399;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: rgba(52, 211, 153, 0.08);
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 7px 8px;
+}
+
+.enrollment-status-card-s36 {
+  text-decoration: none;
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: rgba(56, 189, 248, 0.08);
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 7px 8px;
+}
+
+.enrollment-status-card-s37 {
+  margin-top: 6px;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #94a3b8;
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  cursor: not-allowed;
+}
+
+.enrollment-status-card-s38 {
+  padding: 9px 11px;
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  margin-top: 4px;
+  margin-bottom: 6px;
+  font-size: 0.73rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.enrollment-status-card-s39 {
+  color: #38bdf8;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.enrollment-status-card-s40 {
+  color: #cbd5e1;
+}
+
+.enrollment-status-card-s41 {
+  color: #cbd5e1;
+  margin-top: 3px;
+}
+
+.enrollment-status-card-s42 {
+  color: #f59e0b;
+}
+
+.enrollment-status-card-s43 {
+  color: #38bdf8;
+}
+
+.enrollment-status-card-s44 {
+  color: #94a3b8;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}

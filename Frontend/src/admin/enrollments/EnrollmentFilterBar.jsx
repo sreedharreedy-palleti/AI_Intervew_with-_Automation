@@ -1,6 +1,7 @@
 import React from 'react';
 import Card from '../../components/common/Card';
 import { Search } from 'lucide-react';
+import './EnrollmentFilterBar.css';
 
 const EnrollmentFilterBar = ({
   searchQuery,
@@ -15,28 +16,13 @@ const EnrollmentFilterBar = ({
   totalRejected,
 }) => {
   return (
-    <Card style={{ marginBottom: '1.5rem', padding: '1rem 1.25rem' }}>
+    <Card className="enrollment-filter-bar-s1" >
       <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '1rem',
-        }}
+        className="enrollment-filter-bar-s2" 
       >
         {/* Search Box */}
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            flex: '1 1 260px',
-            background: 'rgba(0, 0, 0, 0.25)',
-            padding: '0.45rem 0.75rem',
-            borderRadius: 'var(--radius-md)',
-            border: '1px solid var(--border-subtle)',
-          }}
+          className="enrollment-filter-bar-s3" 
         >
           <Search size={16} color="var(--text-muted)" />
           <input
@@ -44,33 +30,17 @@ const EnrollmentFilterBar = ({
             placeholder="Search candidate name, email, college, course..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: '#fff',
-              fontSize: '0.85rem',
-              width: '100%',
-              outline: 'none',
-            }}
+            className="enrollment-filter-bar-s4" 
           />
         </div>
 
         {/* Filter by Course Select */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>Course:</span>
+        <div className="enrollment-filter-bar-s5" >
+          <span className="enrollment-filter-bar-s6" >Course:</span>
           <select
             value={selectedCourseFilter}
             onChange={(e) => setSelectedCourseFilter(e.target.value)}
-            style={{
-              background: '#151d2f',
-              color: '#fff',
-              border: '1px solid var(--border-medium)',
-              borderRadius: 'var(--radius-md)',
-              padding: '0.4rem 0.75rem',
-              fontSize: '0.82rem',
-              outline: 'none',
-              cursor: 'pointer',
-            }}
+            className="enrollment-filter-bar-s7" 
           >
             <option value="ALL">All Courses ({courses.length})</option>
             {courses.map((course) => (
@@ -82,7 +52,7 @@ const EnrollmentFilterBar = ({
         </div>
 
         {/* Status Tabs */}
-        <div style={{ display: 'flex', gap: '0.35rem' }}>
+        <div className="enrollment-filter-bar-s8" >
           {[
             { id: 'ALL', label: `All (${totalEnrollments})` },
             { id: 'SHORTLISTED', label: `Shortlisted (${totalShortlisted})` },
@@ -91,17 +61,7 @@ const EnrollmentFilterBar = ({
             <button
               key={tab.id}
               onClick={() => setStatusFilter(tab.id)}
-              style={{
-                padding: '0.4rem 0.75rem',
-                borderRadius: 'var(--radius-md)',
-                fontSize: '0.8rem',
-                fontWeight: 600,
-                background: statusFilter === tab.id ? 'var(--primary)' : 'rgba(255, 255, 255, 0.05)',
-                color: statusFilter === tab.id ? '#fff' : 'var(--text-secondary)',
-                border: 'none',
-                cursor: 'pointer',
-                transition: 'all var(--transition-fast)',
-              }}
+              className="enrollment-filter-bar-s9" style={{ background: statusFilter === tab.id ? 'var(--primary)' : 'rgba(255, 255, 255, 0.05)', color: statusFilter === tab.id ? '#fff' : 'var(--text-secondary)' }}
             >
               {tab.label}
             </button>

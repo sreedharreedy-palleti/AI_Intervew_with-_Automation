@@ -1,0 +1,133 @@
+.submission-report-modal-s1 {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: #f9fafb;
+}
+
+.submission-report-modal-s2 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.submission-report-modal-s3 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.submission-report-modal-s4 {
+  margin-bottom: 0.75rem;
+  font-size: 0.82rem;
+  padding: 0.35rem 0.8rem;
+}
+
+.submission-report-modal-s5 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.submission-report-modal-s6 {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.submission-report-modal-s7 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.submission-report-modal-s8 {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.submission-report-modal-s9 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #10b981;
+}
+
+.submission-report-modal-s10 {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.submission-report-modal-s11 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.submission-report-modal-s12 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.submission-report-modal-s13 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f3f4f6;
+}
+
+.submission-report-modal-s14 {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #c084fc;
+  background: rgba(168, 85, 247, 0.15);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.submission-report-modal-s15 {
+  font-size: 0.92rem;
+  color: #e2e8f0;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.submission-report-modal-s16 {
+  margin-bottom: 0.75rem;
+}
+
+.submission-report-modal-s17 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #34d399;
+  margin-bottom: 0.35rem;
+}
+
+.submission-report-modal-s18 {
+  padding-left: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.submission-report-modal-s19 {
+  margin-bottom: 0.25rem;
+}
+
+.submission-report-modal-s20 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f59e0b;
+  margin-bottom: 0.35rem;
+}
+
+.submission-report-modal-s21 {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}

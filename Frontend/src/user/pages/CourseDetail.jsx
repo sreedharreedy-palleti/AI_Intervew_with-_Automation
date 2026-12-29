@@ -21,6 +21,7 @@ import {
   Award,
 } from 'lucide-react';
 import { formatDate } from '../../utils/formatters';
+import './CourseDetail.css';
 
 const CourseDetail = () => {
   const { courseId } = useParams();
@@ -54,9 +55,9 @@ const CourseDetail = () => {
 
   if (!course) {
     return (
-      <div className="page-wrapper app-container" style={{ textAlign: 'center', paddingTop: '4rem' }}>
+      <div className="page-wrapper app-container course-detail-s1">
         <h2>Course Not Found</h2>
-        <p style={{ margin: '1rem 0 2rem', color: 'var(--text-secondary)' }}>
+        <p className="course-detail-s2" >
           The requested course could not be located or has been archived.
         </p>
         <Link to="/courses" className="btn btn-primary">
@@ -72,15 +73,7 @@ const CourseDetail = () => {
         {/* Back Navigation */}
         <Link
           to="/courses"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.4rem',
-            color: 'var(--text-muted)',
-            fontSize: '0.9rem',
-            marginBottom: '0.75rem',
-            transition: 'color var(--transition-fast)',
-          }}
+          className="course-detail-s3" 
           onMouseEnter={(e) => (e.target.style.color = '#fff')}
           onMouseLeave={(e) => (e.target.style.color = 'var(--text-muted)')}
         >
@@ -89,9 +82,9 @@ const CourseDetail = () => {
         </Link>
 
         {/* Main Header Card */}
-        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem' }}>
+        <div className="course-detail-s4" >
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
+            <div className="course-detail-s5" >
               <Badge variant="primary">{course.level}</Badge>
               {course.is_enrolled && (
                 <Badge variant="success">
@@ -102,63 +95,52 @@ const CourseDetail = () => {
             </div>
 
             <h1
-              style={{
-                fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)',
-                fontWeight: 800,
-                lineHeight: 1.2,
-                marginBottom: '1.25rem',
-              }}
+              className="course-detail-s6" 
             >
               {course.title}
             </h1>
 
             <p
-              style={{
-                fontSize: '1.05rem',
-                lineHeight: 1.7,
-                color: 'var(--text-secondary)',
-                marginBottom: '0.9rem',
-                whiteSpace: 'pre-line',
-              }}
+              className="course-detail-s7" 
             >
               {course.description}
             </p>
 
             {/* AI Screening Process Card */}
-            <Card elevated style={{ marginBottom: '0.9rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
+            <Card elevated className="course-detail-s8" >
+              <div className="course-detail-s5" >
                 <BrainCircuit size={22} color="#a5b4fc" />
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 700 }}>AI ATS Screening Workflow</h3>
+                <h3 className="course-detail-s9" >AI ATS Screening Workflow</h3>
               </div>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+              <p className="course-detail-s10" >
                 When applying, your uploaded PDF/Word resume is parsed into raw text and analyzed by
                 our Gemini AI ATS matching engine.
               </p>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
-                <div style={{ padding: '0.85rem', background: 'rgba(255, 255, 255, 0.03)', borderRadius: 'var(--radius-md)' }}>
-                  <div style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--primary)', marginBottom: '0.2rem' }}>
+              <div className="course-detail-s11" >
+                <div className="course-detail-s12" >
+                  <div className="course-detail-s13" >
                     70%+
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                  <div className="course-detail-s14" >
                     Minimum ATS match threshold required to qualify
                   </div>
                 </div>
 
-                <div style={{ padding: '0.85rem', background: 'rgba(255, 255, 255, 0.03)', borderRadius: 'var(--radius-md)' }}>
-                  <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#10b981', marginBottom: '0.2rem' }}>
+                <div className="course-detail-s12" >
+                  <div className="course-detail-s15" >
                     Instant
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                  <div className="course-detail-s14" >
                     Real-time skill gaps & strengths feedback
                   </div>
                 </div>
 
-                <div style={{ padding: '0.85rem', background: 'rgba(255, 255, 255, 0.03)', borderRadius: 'var(--radius-md)' }}>
-                  <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#06b6d4', marginBottom: '0.2rem' }}>
+                <div className="course-detail-s12" >
+                  <div className="course-detail-s16" >
                     AI Interview
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                  <div className="course-detail-s14" >
                     Automatic link dispatch for shortlisted candidates
                   </div>
                 </div>
@@ -169,70 +151,53 @@ const CourseDetail = () => {
           {/* Right Action Sidebar Card */}
           <div>
             <Card
-              style={{
-                position: 'sticky',
-                top: '90px',
-                border: '1px solid var(--border-medium)',
-              }}
+              className="course-detail-s17" 
             >
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '1.25rem' }}>
+              <h3 className="course-detail-s18" >
                 Track Overview
               </h3>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.75rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.9rem' }}>
-                  <span style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <div className="course-detail-s19" >
+                <div className="course-detail-s20" >
+                  <span className="course-detail-s21" >
                     <User size={15} /> Instructor
                   </span>
-                  <span style={{ fontWeight: 600 }}>{course.instructor}</span>
+                  <span className="course-detail-s22" >{course.instructor}</span>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.9rem' }}>
-                  <span style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <div className="course-detail-s20" >
+                  <span className="course-detail-s21" >
                     <Clock size={15} /> Duration
                   </span>
-                  <span style={{ fontWeight: 600 }}>{course.duration_weeks} Weeks</span>
+                  <span className="course-detail-s22" >{course.duration_weeks} Weeks</span>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.9rem' }}>
-                  <span style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <div className="course-detail-s20" >
+                  <span className="course-detail-s21" >
                     <Award size={15} /> Proficiency
                   </span>
                   <Badge variant="primary">{course.level}</Badge>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.9rem' }}>
-                  <span style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <div className="course-detail-s20" >
+                  <span className="course-detail-s21" >
                     <Users size={15} /> Enrolled
                   </span>
-                  <span style={{ fontWeight: 600 }}>{course.enrolled_count} Candidates</span>
+                  <span className="course-detail-s22" >{course.enrolled_count} Candidates</span>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.9rem' }}>
-                  <span style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <div className="course-detail-s20" >
+                  <span className="course-detail-s21" >
                     <Calendar size={15} /> Published
                   </span>
-                  <span style={{ fontWeight: 500 }}>{formatDate(course.created_at)}</span>
+                  <span className="course-detail-s23" >{formatDate(course.created_at)}</span>
                 </div>
               </div>
 
               {course.is_enrolled ? (
-                <div style={{ textAlign: 'center' }}>
+                <div className="course-detail-s24" >
                   <div
-                    style={{
-                      padding: '0.85rem',
-                      background: 'rgba(16, 185, 129, 0.1)',
-                      border: '1px solid rgba(16, 185, 129, 0.3)',
-                      borderRadius: 'var(--radius-md)',
-                      color: '#6ee7b7',
-                      fontSize: '0.88rem',
-                      fontWeight: 600,
-                      marginBottom: '1rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '0.4rem',
-                    }}
+                    className="course-detail-s25" 
                   >
                     <CheckCircle size={16} />
                     <span>Application Submitted</span>

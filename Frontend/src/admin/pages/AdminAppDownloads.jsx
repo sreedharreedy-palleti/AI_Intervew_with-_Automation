@@ -19,6 +19,7 @@ import {
   FileDown,
 } from 'lucide-react';
 import { formatDate } from '../../utils/formatters';
+import './AdminAppDownloads.css';
 
 const AdminAppDownloads = () => {
   const [downloads, setDownloads] = useState([]);
@@ -65,80 +66,43 @@ const AdminAppDownloads = () => {
   }
 
   return (
-    <div className="animate-fade-in" style={{ paddingBottom: '3rem' }}>
+    <div className="animate-fade-in admin-app-downloads-s1">
       {/* Page Header */}
       <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '0.75rem',
-          marginBottom: '0.8rem',
-        }}
+        className="admin-app-downloads-s2" 
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+          <div className="admin-app-downloads-s3" >
             <Link
               to="/admin/dashboard"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.25rem',
-                color: 'var(--primary)',
-                fontSize: '0.85rem',
-                textDecoration: 'none',
-                fontWeight: 600,
-              }}
+              className="admin-app-downloads-s4" 
             >
               <ArrowLeft size={14} />
               <span>Dashboard Overview</span>
             </Link>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+          <div className="admin-app-downloads-s5" >
             <div
-              style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '10px',
-                background: 'rgba(2, 132, 199, 0.2)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#38bdf8',
-              }}
+              className="admin-app-downloads-s6" 
             >
               <Download size={22} />
             </div>
             <div>
-              <h1 style={{ fontSize: '1.75rem', fontWeight: 800, margin: 0 }}>
+              <h1 className="admin-app-downloads-s7" >
                 Windows Desktop App Downloads
               </h1>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
+              <p className="admin-app-downloads-s8" >
                 Real-time list of candidates who downloaded the official <code>AIAssignmentSetup.exe</code> installer.
               </p>
             </div>
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div className="admin-app-downloads-s9" >
           <button
             onClick={() => fetchDownloads(true)}
             disabled={isRefreshing}
-            style={{
-              padding: '0.55rem 1rem',
-              background: 'rgba(56, 189, 248, 0.15)',
-              border: '1px solid rgba(56, 189, 248, 0.35)',
-              color: '#38bdf8',
-              borderRadius: 'var(--radius-md)',
-              cursor: 'pointer',
-              fontSize: '0.85rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              fontWeight: 600,
-              transition: 'all var(--transition-fast)',
-            }}
+            className="admin-app-downloads-s10" 
           >
             <RefreshCw size={14} className={isRefreshing ? 'animate-spin' : ''} />
             <span>{isRefreshing ? 'Refreshing...' : 'Refresh Telemetry'}</span>
@@ -148,54 +112,49 @@ const AdminAppDownloads = () => {
 
       {/* KPI Stats Cards */}
       <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '0.65rem',
-          marginBottom: '0.8rem',
-        }}
+        className="admin-app-downloads-s11" 
       >
-        <Card elevated style={{ position: 'relative', overflow: 'hidden', borderLeft: '3px solid #0284c7' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
-            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }}>Total App Downloads</span>
-            <div style={{ padding: '0.45rem', borderRadius: '8px', background: 'rgba(2, 132, 199, 0.15)', color: '#38bdf8' }}>
+        <Card elevated className="admin-app-downloads-s12" >
+          <div className="admin-app-downloads-s13" >
+            <span className="admin-app-downloads-s14" >Total App Downloads</span>
+            <div className="admin-app-downloads-s15" >
               <Download size={18} />
             </div>
           </div>
-          <div style={{ fontSize: '2.2rem', fontWeight: 800, color: '#38bdf8', lineHeight: 1.1 }}>
+          <div className="admin-app-downloads-s16" >
             {totalDownloads}
           </div>
-          <div style={{ marginTop: '0.6rem', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+          <div className="admin-app-downloads-s17" >
             All installer download actions
           </div>
         </Card>
 
-        <Card elevated style={{ position: 'relative', overflow: 'hidden', borderLeft: '3px solid #10b981' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
-            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }}>Unique Candidates</span>
-            <div style={{ padding: '0.45rem', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.15)', color: '#6ee7b7' }}>
+        <Card elevated className="admin-app-downloads-s18" >
+          <div className="admin-app-downloads-s13" >
+            <span className="admin-app-downloads-s14" >Unique Candidates</span>
+            <div className="admin-app-downloads-s19" >
               <Users size={18} />
             </div>
           </div>
-          <div style={{ fontSize: '2.2rem', fontWeight: 800, color: '#10b981', lineHeight: 1.1 }}>
+          <div className="admin-app-downloads-s20" >
             {uniqueUsersCount}
           </div>
-          <div style={{ marginTop: '0.6rem', fontSize: '0.78rem', color: '#6ee7b7' }}>
+          <div className="admin-app-downloads-s21" >
             Distinct shortlisted candidates verified
           </div>
         </Card>
 
-        <Card elevated style={{ position: 'relative', overflow: 'hidden', borderLeft: '3px solid #6366f1' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
-            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }}>Client Target</span>
-            <div style={{ padding: '0.45rem', borderRadius: '8px', background: 'rgba(99, 102, 241, 0.15)', color: '#818cf8' }}>
+        <Card elevated className="admin-app-downloads-s22" >
+          <div className="admin-app-downloads-s13" >
+            <span className="admin-app-downloads-s14" >Client Target</span>
+            <div className="admin-app-downloads-s23" >
               <Laptop size={18} />
             </div>
           </div>
-          <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#fff', lineHeight: 1.3 }}>
+          <div className="admin-app-downloads-s24" >
             Windows 10 / 11
           </div>
-          <div style={{ marginTop: '0.6rem', fontSize: '0.78rem', color: '#818cf8' }}>
+          <div className="admin-app-downloads-s25" >
             AIAssignmentSetup.exe (x64)
           </div>
         </Card>
@@ -204,110 +163,71 @@ const AdminAppDownloads = () => {
       {/* Candidates List Table Card */}
       <Card elevated>
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '1rem',
-            marginBottom: '1.25rem',
-            borderBottom: '1px solid var(--border-subtle)',
-            paddingBottom: '0.85rem',
-          }}
+          className="admin-app-downloads-s26" 
         >
-          <div style={{ position: 'relative', minWidth: '280px', flex: 1, maxWidth: '440px' }}>
+          <div className="admin-app-downloads-s27" >
             <Search
               size={16}
-              style={{
-                position: 'absolute',
-                left: '12px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                color: 'var(--text-muted)',
-              }}
+              className="admin-app-downloads-s28" 
             />
             <input
               type="text"
               placeholder="Search by candidate name, email, course, or IP..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '0.55rem 0.75rem 0.55rem 2.25rem',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--border-subtle)',
-                background: 'rgba(0, 0, 0, 0.25)',
-                color: '#fff',
-                fontSize: '0.85rem',
-              }}
+              className="admin-app-downloads-s29" 
             />
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-              Showing <strong style={{ color: '#fff' }}>{filteredDownloads.length}</strong> of{' '}
-              <strong style={{ color: '#38bdf8' }}>{totalDownloads}</strong> downloads
+          <div className="admin-app-downloads-s30" >
+            <span className="admin-app-downloads-s31" >
+              Showing <strong className="admin-app-downloads-s32" >{filteredDownloads.length}</strong> of{' '}
+              <strong className="admin-app-downloads-s33" >{totalDownloads}</strong> downloads
             </span>
           </div>
         </div>
 
         {filteredDownloads.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '4rem 1rem', color: 'var(--text-muted)' }}>
-            <Download size={48} style={{ margin: '0 auto 1.25rem', opacity: 0.35, color: '#38bdf8' }} />
-            <h3 style={{ fontSize: '1.2rem', color: '#f8fafc', marginBottom: '0.5rem' }}>
+          <div className="admin-app-downloads-s34" >
+            <Download size={48} className="admin-app-downloads-s35"  />
+            <h3 className="admin-app-downloads-s36" >
               No Application Downloads Found
             </h3>
-            <p style={{ fontSize: '0.88rem', maxWidth: '480px', margin: '0 auto', color: '#94a3b8' }}>
+            <p className="admin-app-downloads-s37" >
               When shortlisted candidates click the download link in their assessment invitation email or candidate dashboard, their identity and installation timestamp will appear here automatically.
             </p>
           </div>
         ) : (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
+          <div className="admin-app-downloads-s38" >
+            <table className="admin-app-downloads-s39" >
               <thead>
                 <tr
-                  style={{
-                    borderBottom: '1px solid var(--border-subtle)',
-                    textAlign: 'left',
-                    color: 'var(--text-muted)',
-                  }}
+                  className="admin-app-downloads-s40" 
                 >
-                  <th style={{ padding: '0.75rem 0.6rem' }}>Candidate</th>
-                  <th style={{ padding: '0.75rem 0.6rem' }}>Target Course Track</th>
-                  <th style={{ padding: '0.75rem 0.6rem' }}>Download Date & Time</th>
-                  <th style={{ padding: '0.75rem 0.6rem' }}>IP Address</th>
-                  <th style={{ padding: '0.75rem 0.6rem' }}>Operating Platform</th>
-                  <th style={{ padding: '0.75rem 0.6rem', textAlign: 'right' }}>Application Installer</th>
+                  <th className="admin-app-downloads-s41" >Candidate</th>
+                  <th className="admin-app-downloads-s41" >Target Course Track</th>
+                  <th className="admin-app-downloads-s41" >Download Date & Time</th>
+                  <th className="admin-app-downloads-s41" >IP Address</th>
+                  <th className="admin-app-downloads-s41" >Operating Platform</th>
+                  <th className="admin-app-downloads-s42" >Application Installer</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredDownloads.map((dl) => (
-                  <tr key={dl.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
+                  <tr key={dl.id} className="admin-app-downloads-s43" >
                     {/* Candidate */}
-                    <td style={{ padding: '0.85rem 0.6rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                    <td className="admin-app-downloads-s44" >
+                      <div className="admin-app-downloads-s5" >
                         <div
-                          style={{
-                            width: '34px',
-                            height: '34px',
-                            borderRadius: '50%',
-                            background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            color: '#fff',
-                            fontWeight: 700,
-                            fontSize: '0.82rem',
-                            flexShrink: 0,
-                          }}
+                          className="admin-app-downloads-s45" 
                         >
                           {(dl.name || dl.email || 'U')[0].toUpperCase()}
                         </div>
                         <div>
-                          <div style={{ fontWeight: 600, color: '#f8fafc', fontSize: '0.92rem' }}>
+                          <div className="admin-app-downloads-s46" >
                             {dl.name || 'Anonymous User'}
                           </div>
-                          <div style={{ fontSize: '0.78rem', color: '#94a3b8', fontFamily: 'monospace' }}>
+                          <div className="admin-app-downloads-s47" >
                             {dl.email}
                           </div>
                         </div>
@@ -315,15 +235,15 @@ const AdminAppDownloads = () => {
                     </td>
 
                     {/* Course */}
-                    <td style={{ padding: '0.85rem 0.6rem' }}>
-                      <span style={{ color: '#c7d2fe', fontWeight: 600 }}>
+                    <td className="admin-app-downloads-s44" >
+                      <span className="admin-app-downloads-s48" >
                         {dl.course_title || 'General Assessment'}
                       </span>
                     </td>
 
                     {/* Downloaded At */}
-                    <td style={{ padding: '0.85rem 0.6rem', color: 'var(--text-secondary)', fontSize: '0.84rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <td className="admin-app-downloads-s49" >
+                      <div className="admin-app-downloads-s50" >
                         <Clock size={13} color="#94a3b8" />
                         <span>
                           {new Date(dl.downloaded_at).toLocaleString([], {
@@ -335,16 +255,9 @@ const AdminAppDownloads = () => {
                     </td>
 
                     {/* IP */}
-                    <td style={{ padding: '0.85rem 0.6rem' }}>
+                    <td className="admin-app-downloads-s44" >
                       <span
-                        style={{
-                          fontFamily: 'monospace',
-                          fontSize: '0.78rem',
-                          background: 'rgba(255, 255, 255, 0.06)',
-                          padding: '3px 7px',
-                          borderRadius: '4px',
-                          color: '#cbd5e1',
-                        }}
+                        className="admin-app-downloads-s51" 
                       >
                         {dl.ip_address || 'unknown'}
                       </span>
@@ -352,18 +265,10 @@ const AdminAppDownloads = () => {
 
                     {/* Platform / User Agent */}
                     <td
-                      style={{
-                        padding: '0.85rem 0.6rem',
-                        color: 'var(--text-muted)',
-                        fontSize: '0.8rem',
-                        maxWidth: '220px',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        whiteSpace: 'nowrap',
-                      }}
+                      className="admin-app-downloads-s52" 
                       title={dl.user_agent}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      <div className="admin-app-downloads-s50" >
                         <Laptop size={14} color="#38bdf8" />
                         <span>
                           {dl.user_agent?.includes('Windows')
@@ -376,9 +281,9 @@ const AdminAppDownloads = () => {
                     </td>
 
                     {/* Status Badge */}
-                    <td style={{ padding: '0.85rem 0.6rem', textAlign: 'right' }}>
+                    <td className="admin-app-downloads-s53" >
                       <Badge variant="success">
-                        <CheckCircle size={12} style={{ marginRight: '4px' }} />
+                        <CheckCircle size={12} className="admin-app-downloads-s54"  />
                         AIAssignmentSetup.exe
                       </Badge>
                     </td>

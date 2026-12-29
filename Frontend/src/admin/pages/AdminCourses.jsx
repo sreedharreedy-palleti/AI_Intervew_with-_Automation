@@ -20,6 +20,7 @@ import {
   Edit2,
 } from 'lucide-react';
 import { formatDate } from '../../utils/formatters';
+import './AdminCourses.css';
 
 const AdminCourses = () => {
   const [courses, setCourses] = useState([]);
@@ -157,18 +158,11 @@ const AdminCourses = () => {
     <div className="animate-fade-in">
       {/* Header bar */}
       <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '0.75rem',
-          marginBottom: '0.9rem',
-        }}
+        className="admin-courses-s1" 
       >
         <div>
-          <h2 style={{ fontSize: '1.75rem', fontWeight: 800 }}>Course Tracks Management</h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '0.2rem' }}>
+          <h2 className="admin-courses-s2" >Course Tracks Management</h2>
+          <p className="admin-courses-s3" >
             Publish new technical curricula, view student applicant rosters, and inspect ATS resumes.
           </p>
         </div>
@@ -187,10 +181,10 @@ const AdminCourses = () => {
         {isLoading ? (
           <Loader text="Loading course catalog..." />
         ) : courses.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
-            <BookOpen size={48} color="var(--text-muted)" style={{ margin: '0 auto 1rem' }} />
-            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>No Courses in Database</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+          <div className="admin-courses-s4" >
+            <BookOpen size={48} color="var(--text-muted)" className="admin-courses-s5"  />
+            <h3 className="admin-courses-s6" >No Courses in Database</h3>
+            <p className="admin-courses-s7" >
               Get started by creating your first course track for applicants.
             </p>
             <Button variant="primary" onClick={() => setIsCreateModalOpen(true)}>
@@ -199,68 +193,58 @@ const AdminCourses = () => {
             </Button>
           </div>
         ) : (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
+          <div className="admin-courses-s8" >
+            <table className="admin-courses-s9" >
               <thead>
-                <tr style={{ borderBottom: '1px solid var(--border-subtle)', textAlign: 'left', color: 'var(--text-muted)' }}>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>Course Title</th>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>Instructor</th>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>Duration</th>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>Level</th>
-                  <th style={{ padding: '0.85rem 0.75rem' }}>Applicants</th>
-                  <th style={{ padding: '0.85rem 0.75rem', textAlign: 'right' }}>Actions</th>
+                <tr className="admin-courses-s10" >
+                  <th className="admin-courses-s11" >Course Title</th>
+                  <th className="admin-courses-s11" >Instructor</th>
+                  <th className="admin-courses-s11" >Duration</th>
+                  <th className="admin-courses-s11" >Level</th>
+                  <th className="admin-courses-s11" >Applicants</th>
+                  <th className="admin-courses-s12" >Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {courses.map((course) => (
                   <tr
                     key={course.id}
-                    style={{
-                      borderBottom: '1px solid var(--border-subtle)',
-                      transition: 'background var(--transition-fast)',
-                    }}
+                    className="admin-courses-s13" 
                   >
-                    <td style={{ padding: '0.85rem 0.75rem' }}>
-                      <div style={{ fontWeight: 700, color: '#f9fafb' }}>{course.title}</div>
+                    <td className="admin-courses-s11" >
+                      <div className="admin-courses-s14" >{course.title}</div>
                       <div
-                        style={{
-                          fontSize: '0.78rem',
-                          color: 'var(--text-muted)',
-                          maxWidth: '300px',
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                        }}
+                        className="admin-courses-s15" 
                       >
                         {course.description}
                       </div>
                     </td>
 
-                    <td style={{ padding: '0.85rem 0.75rem', color: 'var(--text-secondary)' }}>
+                    <td className="admin-courses-s16" >
                       {course.instructor}
                     </td>
 
-                    <td style={{ padding: '0.85rem 0.75rem', color: 'var(--text-secondary)' }}>
+                    <td className="admin-courses-s16" >
                       {course.duration_weeks} Weeks
                     </td>
 
-                    <td style={{ padding: '0.85rem 0.75rem' }}>
+                    <td className="admin-courses-s11" >
                       <Badge variant="primary">{course.level}</Badge>
                     </td>
 
-                    <td style={{ padding: '0.85rem 0.75rem' }}>
+                    <td className="admin-courses-s11" >
                       <Badge variant="success">
                         <Users size={12} />
                         <span>{course.enrolled_count} Students</span>
                       </Badge>
                     </td>
 
-                    <td style={{ padding: '0.85rem 0.75rem', textAlign: 'right' }}>
-                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <td className="admin-courses-s12" >
+                      <div className="admin-courses-s17" >
                         <Link
                           to={`/admin/courses/${course.id}/roster`}
-                          className="btn btn-secondary btn-sm"
-                          style={{ textDecoration: 'none' }}
+                          className="btn btn-secondary btn-sm admin-courses-s18"
+                         
                         >
                           <span>Roster</span>
                           <ArrowRight size={13} />
@@ -268,8 +252,8 @@ const AdminCourses = () => {
 
                         <button
                           onClick={() => handleOpenEdit(course)}
-                          className="btn btn-secondary btn-sm"
-                          style={{ color: '#818cf8', borderColor: 'rgba(99, 102, 241, 0.4)' }}
+                          className="btn btn-secondary btn-sm admin-courses-s19"
+                         
                           title="Edit Course"
                         >
                           <Edit2 size={13} />
@@ -303,15 +287,7 @@ const AdminCourses = () => {
         <form onSubmit={handleCreateCourse}>
           {formError && (
             <div
-              style={{
-                padding: '0.75rem 1rem',
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(244, 63, 94, 0.12)',
-                border: '1px solid rgba(244, 63, 94, 0.3)',
-                color: '#fda4af',
-                fontSize: '0.85rem',
-                marginBottom: '1.25rem',
-              }}
+              className="admin-courses-s20" 
             >
               {formError}
             </div>
@@ -330,7 +306,7 @@ const AdminCourses = () => {
           <div className="form-group">
             <label className="form-label">
               <span>
-                Course Description / Syllabus Overview <span style={{ color: 'var(--accent-rose)' }}>*</span>
+                Course Description / Syllabus Overview <span className="admin-courses-s21" >*</span>
               </span>
             </label>
             <textarea
@@ -344,7 +320,7 @@ const AdminCourses = () => {
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div className="admin-courses-s22" >
             <Input
               id="instructor"
               label="Lead Instructor"
@@ -381,7 +357,7 @@ const AdminCourses = () => {
             </select>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1.5rem' }}>
+          <div className="admin-courses-s23" >
             <Button
               variant="secondary"
               onClick={() => setIsCreateModalOpen(false)}
@@ -406,15 +382,7 @@ const AdminCourses = () => {
         <form onSubmit={handleUpdateCourse}>
           {formError && (
             <div
-              style={{
-                padding: '0.75rem 1rem',
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(244, 63, 94, 0.12)',
-                border: '1px solid rgba(244, 63, 94, 0.3)',
-                color: '#fda4af',
-                fontSize: '0.85rem',
-                marginBottom: '1.25rem',
-              }}
+              className="admin-courses-s20" 
             >
               {formError}
             </div>
@@ -445,7 +413,7 @@ const AdminCourses = () => {
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div className="admin-courses-s22" >
             <Input
               id="instructor"
               label="Lead Instructor"
@@ -482,7 +450,7 @@ const AdminCourses = () => {
             </select>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1.5rem' }}>
+          <div className="admin-courses-s23" >
             <Button
               variant="secondary"
               onClick={() => setIsEditModalOpen(false)}
