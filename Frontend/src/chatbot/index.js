@@ -1,3 +1,3 @@
-export { ChatbotWidget, default } from './ChatbotWidget';
+export { ChatbotWidget, default } from "./react/ChatbotWidget";
 export { chatbotApi } from './chatbotApi';
 
