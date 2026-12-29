@@ -743,3 +743,10 @@
 .admin-reports-s44 th {
   white-space: nowrap;
 }
+
+.admin-reports-status-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.4rem;
+}
