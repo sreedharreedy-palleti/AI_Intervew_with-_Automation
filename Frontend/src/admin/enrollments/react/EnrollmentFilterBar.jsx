@@ -14,6 +14,7 @@ const EnrollmentFilterBar = ({
   totalEnrollments,
   totalShortlisted,
   totalRejected,
+  totalRescheduled = 0,
 }) => {
   return (
     <Card className="enrollment-filter-bar-s1" >
@@ -51,21 +52,19 @@ const EnrollmentFilterBar = ({
           </select>
         </div>
 
-        {/* Status Tabs */}
-        <div className="enrollment-filter-bar-s8" >
-          {[
-            { id: 'ALL', label: `All (${totalEnrollments})` },
-            { id: 'SHORTLISTED', label: `Shortlisted (${totalShortlisted})` },
-            { id: 'NOT_SHORTLISTED', label: `Not Shortlisted (${totalRejected})` },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setStatusFilter(tab.id)}
-              className="enrollment-filter-bar-s9" style={{ background: statusFilter === tab.id ? 'var(--primary)' : 'rgba(255, 255, 255, 0.05)', color: statusFilter === tab.id ? '#fff' : 'var(--text-secondary)' }}
-            >
-              {tab.label}
-            </button>
-          ))}
+        {/* Status Dropdown */}
+        <div className="enrollment-filter-bar-s5">
+          <span className="enrollment-filter-bar-s6">Status:</span>
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="enrollment-filter-bar-s7"
+          >
+            <option value="ALL">All ({totalEnrollments})</option>
+            <option value="SHORTLISTED">Shortlisted ({totalShortlisted})</option>
+            <option value="NOT_SHORTLISTED">Not Shortlisted ({totalRejected})</option>
+            <option value="RESCHEDULE">Reschedule Candidate ({totalRescheduled})</option>
+          </select>
         </div>
       </div>
     </Card>

@@ -33,20 +33,17 @@ const ApplicantsTableSection = ({
           />
         </div>
 
-        <div className="applicants-table-section-s4" >
-          {[
-            { id: 'ALL', label: `All (${totalEnrollments})` },
-            { id: 'SHORTLISTED', label: `Shortlisted (${totalShortlisted})` },
-            { id: 'NOT_SHORTLISTED', label: `Not Shortlisted (${totalRejected})` },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setStatusFilter(tab.id)}
-              className="applicants-table-section-s5" style={{ background: statusFilter === tab.id ? 'rgba(99, 102, 241, 0.25)' : 'transparent', color: statusFilter === tab.id ? '#818cf8' : 'var(--text-muted)', border: statusFilter === tab.id ? '1px solid rgba(99, 102, 241, 0.4)' : '1px solid transparent' }}
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div className="applicants-status-wrap">
+          <span className="applicants-status-label">Status:</span>
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="applicants-status-select"
+          >
+            <option value="ALL">All ({totalEnrollments})</option>
+            <option value="SHORTLISTED">Shortlisted ({totalShortlisted})</option>
+            <option value="NOT_SHORTLISTED">Not Shortlisted ({totalRejected})</option>
+          </select>
         </div>
       </div>
 

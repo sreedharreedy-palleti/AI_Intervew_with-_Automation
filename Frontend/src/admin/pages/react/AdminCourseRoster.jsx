@@ -262,8 +262,11 @@ const AdminCourseRoster = () => {
   const isRejected = (student) =>
     student.application_status === 'rejected' || (student.ats_score != null && student.ats_score < 70);
 
+  const isReschedulable = (student) => isShortlisted(student) && Boolean(student.assignment_datetime);
+
   const shortlistedCount = enrolled_users.filter(isShortlisted).length;
   const rejectedCount = enrolled_users.filter(isRejected).length;
+  const rescheduledCount = enrolled_users.filter(isReschedulable).length;
   const pendingCount = Math.max(0, enrolled_users.length - shortlistedCount - rejectedCount);
 
   // Filter logic
@@ -277,6 +280,7 @@ const AdminCourseRoster = () => {
 
     if (statusFilter === 'SHORTLISTED') return isShortlisted(student);
     if (statusFilter === 'NOT_SHORTLISTED') return isRejected(student);
+    if (statusFilter === 'RESCHEDULE') return isReschedulable(student);
     if (statusFilter === 'PENDING') return !isShortlisted(student) && !isRejected(student);
 
     return true;
@@ -394,20 +398,18 @@ const AdminCourseRoster = () => {
           />
         </div>
 
-        <div className="admin-course-roster-s26" >
-          {[
-            { id: 'ALL', label: `All (${total_enrolled_count})` },
-            { id: 'SHORTLISTED', label: `Shortlisted (${shortlistedCount})` },
-            { id: 'NOT_SHORTLISTED', label: `Not Shortlisted (${rejectedCount})` },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setStatusFilter(tab.id)}
-              className="admin-course-roster-s27" style={{ background: statusFilter === tab.id ? 'var(--primary)' : 'rgba(255, 255, 255, 0.05)', color: statusFilter === tab.id ? '#fff' : 'var(--text-secondary)' }}
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div className="admin-course-roster-status-wrap">
+          <span className="admin-course-roster-status-label">Status:</span>
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="admin-course-roster-status-select"
+          >
+            <option value="ALL">All ({total_enrolled_count})</option>
+            <option value="SHORTLISTED">Shortlisted ({shortlistedCount})</option>
+            <option value="NOT_SHORTLISTED">Not Shortlisted ({rejectedCount})</option>
+            <option value="RESCHEDULE">Reschedule Candidate ({rescheduledCount})</option>
+          </select>
         </div>
       </div>
 

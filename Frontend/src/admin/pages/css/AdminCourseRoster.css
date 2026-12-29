@@ -604,3 +604,26 @@
   gap: 0.75rem;
   margin-top: 0.5rem;
 }
+
+.admin-course-roster-status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-course-roster-status-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.admin-course-roster-status-select {
+  background: #151d2f;
+  color: #fff;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.82rem;
+  outline: none;
+  cursor: pointer;
+}

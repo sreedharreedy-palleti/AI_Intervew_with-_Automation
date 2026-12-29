@@ -111,7 +111,7 @@ const AdminEnrollments = () => {
 
   useEffect(() => {
     const qStatus = (searchParams.get('status') || '').toUpperCase();
-    if (['ALL', 'SHORTLISTED', 'NOT_SHORTLISTED'].includes(qStatus)) {
+    if (['ALL', 'SHORTLISTED', 'NOT_SHORTLISTED', 'RESCHEDULE'].includes(qStatus)) {
       setStatusFilter(qStatus);
     }
   }, [searchParams]);
@@ -131,9 +131,12 @@ const AdminEnrollments = () => {
   const isRejected = (s) =>
     s.application_status === 'rejected' || (s.ats_score != null && s.ats_score < 70);
 
+  const isReschedulable = (s) => isShortlisted(s) && Boolean(s.assignment_datetime);
+
   const totalEnrollments = allApplicants.length;
   const totalShortlisted = allApplicants.filter(isShortlisted).length;
   const totalRejected = allApplicants.filter(isRejected).length;
+  const totalRescheduled = allApplicants.filter(isReschedulable).length;
   const totalPending = Math.max(0, totalEnrollments - totalShortlisted - totalRejected);
 
 
@@ -416,6 +419,7 @@ const AdminEnrollments = () => {
 
     if (statusFilter === 'SHORTLISTED') return isShortlisted(student);
     if (statusFilter === 'NOT_SHORTLISTED') return isRejected(student);
+    if (statusFilter === 'RESCHEDULE') return isReschedulable(student);
     if (statusFilter === 'PENDING') return !isShortlisted(student) && !isRejected(student);
 
     return true;
@@ -566,21 +570,19 @@ const AdminEnrollments = () => {
             </select>
           </div>
 
-          {/* Status Tabs */}
-          <div className="admin-enrollments-s27" >
-            {[
-              { id: 'ALL', label: `All (${totalEnrollments})` },
-              { id: 'SHORTLISTED', label: `Shortlisted (${totalShortlisted})` },
-              { id: 'NOT_SHORTLISTED', label: `Not Shortlisted (${totalRejected})` },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setStatusFilter(tab.id)}
-                className="admin-enrollments-s28" style={{ background: statusFilter === tab.id ? 'var(--primary)' : 'rgba(255, 255, 255, 0.05)', color: statusFilter === tab.id ? '#fff' : 'var(--text-secondary)' }}
-              >
-                {tab.label}
-              </button>
-            ))}
+          {/* Status Dropdown */}
+          <div className="admin-enrollments-s24">
+            <span className="admin-enrollments-s25">Status:</span>
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="admin-enrollments-s26"
+            >
+              <option value="ALL">All ({totalEnrollments})</option>
+              <option value="SHORTLISTED">Shortlisted ({totalShortlisted})</option>
+              <option value="NOT_SHORTLISTED">Not Shortlisted ({totalRejected})</option>
+              <option value="RESCHEDULE">Reschedule Candidate ({totalRescheduled})</option>
+            </select>
           </div>
         </div>
       </Card>
