@@ -1,0 +1,51 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; height: 100vh; overflow: hidden; }
+.container { display: flex; height: 100vh; flex-direction: column; }
+header { padding: 14px 24px; background: #1e293b; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
+.title { font-size: 18px; font-weight: 600; color: #38bdf8; }
+.header-right { display: flex; align-items: center; gap: 14px; }
+.proctor-badge { font-size: 11.5px; padding: 4px 10px; border-radius: 99px; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.4); color: #34d399; font-weight: 700; }
+.candidate-display { color: #94a3b8; font-size: 14px; }
+.workspace { display: flex; flex: 1; height: calc(100vh - 60px); }
+.panel-left { width: 45%; border-right: 1px solid #334155; padding: 20px; overflow-y: auto; background: #0f172a; }
+.panel-right { width: 55%; display: flex; flex-direction: column; background: #1e293b; }
+.q-title { margin-bottom: 14px; font-size: 20px; }
+.q-statement { font-size: 14px; line-height: 1.6; color: #cbd5e1; }
+.editor-area { flex: 1; display: flex; flex-direction: column; padding: 12px; }
+textarea { width: 100%; height: 100%; background: #090d16; color: #e2e8f0; font-family: monospace; font-size: 14px; padding: 14px; border: 1px solid #334155; border-radius: 6px; resize: none; }
+.actions { padding: 12px 16px; background: #1e293b; border-top: 1px solid #334155; display: flex; justify-content: flex-end; gap: 10px; }
+.btn { padding: 8px 18px; border-radius: 6px; border: none; font-weight: 600; cursor: pointer; }
+.btn-run { background: #0284c7; color: white; }
+.btn-submit { background: #16a34a; color: white; }
+.btn-full { width: 100%; margin-top: 8px; }
+.btn-allow { background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.45); color: #38bdf8; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.console { height: 180px; background: #090d16; border-top: 1px solid #334155; padding: 12px; font-family: monospace; font-size: 13px; overflow-y: auto; }
+.auth-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+.auth-box { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; width: 420px; max-width: 100%; text-align: center; }
+.auth-box h3 { color: #38bdf8; margin-bottom: 6px; }
+.auth-subtitle { font-size: 12.5px; color: #94a3b8; margin-bottom: 12px; }
+.auth-box input { width: 100%; padding: 10px; margin: 8px 0; background: #0f172a; border: 1px solid #334155; color: white; border-radius: 6px; }
+.auth-error { color: #f87171; font-size: 12.5px; margin-top: 10px; display: none; }
+.precheck-card { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px; margin-bottom: 10px; }
+.precheck-video { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; transform: scaleX(-1); background: #020617; }
+.precheck-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.hw-status { font-size: 11.5px; color: #fbbf24; text-align: left; }
+.badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; background: #0369a1; color: #e0f2fe; margin-bottom: 12px; }
+.proctor-pip { position: fixed; bottom: 16px; left: 16px; width: 190px; background: #0f172a; border: 1px solid #334155; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.6); z-index: 60; display: none; }
+.proctor-pip video { width: 100%; height: 120px; object-fit: cover; transform: scaleX(-1); display: block; background: #020617; }
+.proctor-meta { padding: 6px 8px; font-size: 11px; color: #cbd5e1; display: flex; flex-direction: column; gap: 4px; }
+.proctor-meta-row { display: flex; justify-content: space-between; align-items: center; }
+.proctor-cam-label { color: #34d399; font-weight: 700; }
+.proctor-strike { color: #94a3b8; }
+.proctor-telemetry { display: flex; justify-content: space-between; font-size: 10px; color: #94a3b8; }
+.voice-bar-bg { width: 100%; height: 5px; background: #1e293b; border-radius: 99px; overflow: hidden; margin-top: 5px; }
+.voice-bar-fill { height: 100%; width: 0%; background: #10b981; transition: width 0.1s linear; }
+.proctor-alert { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); background: rgba(220, 38, 38, 0.95); color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; z-index: 90; display: none; box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45); border: 1px solid #fca5a5; }
+.auth-box--terminated { border-color: #ef4444; }
+.auth-box--completed { border-color: #10b981; }
+.status-title--error { color: #f87171; margin-bottom: 10px; }
+.status-title--success { color: #34d399; margin-bottom: 10px; }
+.status-desc { color: #cbd5e1; font-size: 13px; line-height: 1.5; margin-bottom: 12px; }
+.status-note { color: #94a3b8; font-size: 12px; margin-bottom: 16px; }
+.btn-danger { background: #ef4444; color: #fff; }
+.hidden { display: none; }
