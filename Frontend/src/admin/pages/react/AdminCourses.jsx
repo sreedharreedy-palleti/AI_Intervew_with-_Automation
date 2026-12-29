@@ -179,7 +179,7 @@ const AdminCourses = () => {
       {/* Courses Table Card */}
       <Card>
         {isLoading ? (
-          <AdminSkeleton variant="cards" showHeader={false} metricsCount={0} showFilterBar={false} rows={6} />
+          <AdminSkeleton variant="table" showHeader={false} metricsCount={0} showFilterBar={false} rows={3} />
         ) : courses.length === 0 ? (
           <div className="admin-courses-s4" >
             <BookOpen size={48} color="var(--text-muted)" className="admin-courses-s5"  />
