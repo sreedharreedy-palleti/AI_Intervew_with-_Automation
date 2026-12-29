@@ -4,7 +4,7 @@ import { adminApi } from "../../../api/adminApi";
 import { useToast } from "../../../hooks/useToast";
 import Card from "../../../components/common/react/Card";
 import Badge from "../../../components/common/react/Badge";
-import Loader from "../../../components/common/react/Loader";
+import AdminSkeleton from "../../../components/common/react/AdminSkeleton";
 import {
   ArrowLeft,
   User,
@@ -43,7 +43,7 @@ const AdminUserDetail = () => {
   }, [userId]);
 
   if (isLoading) {
-    return <Loader text="Loading candidate profile and enrolled courses..." />;
+    return <AdminSkeleton variant="detail" showHeader={false} metricsCount={0} showFilterBar={false} rows={4} />;
   }
 
   if (!userData) {

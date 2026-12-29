@@ -7,7 +7,7 @@ import Badge from "../../../components/common/react/Badge";
 import Button from "../../../components/common/react/Button";
 import Input from "../../../components/common/react/Input";
 import Modal from "../../../components/common/react/Modal";
-import Loader from "../../../components/common/react/Loader";
+import AdminSkeleton from "../../../components/common/react/AdminSkeleton";
 import {
   BookOpen,
   Plus,
@@ -179,7 +179,7 @@ const AdminCourses = () => {
       {/* Courses Table Card */}
       <Card>
         {isLoading ? (
-          <Loader text="Loading course catalog..." />
+          <AdminSkeleton variant="cards" showHeader={false} metricsCount={0} showFilterBar={false} rows={6} />
         ) : courses.length === 0 ? (
           <div className="admin-courses-s4" >
             <BookOpen size={48} color="var(--text-muted)" className="admin-courses-s5"  />

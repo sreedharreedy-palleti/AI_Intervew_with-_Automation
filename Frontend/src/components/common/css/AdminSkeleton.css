@@ -1,0 +1,226 @@
+@keyframes admin-skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.admin-skel-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.admin-skel-bone {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: admin-skeleton-shimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+.admin-skel-card {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.admin-skel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.admin-skel-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.admin-skel-title {
+  width: 260px;
+  height: 24px;
+}
+
+.admin-skel-subtitle {
+  width: 360px;
+  max-width: 70vw;
+  height: 14px;
+}
+
+.admin-skel-header-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.admin-skel-btn {
+  width: 120px;
+  height: 34px;
+  border-radius: 8px;
+}
+
+.admin-skel-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.85rem;
+}
+
+.admin-skel-metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.admin-skel-metric-label {
+  width: 55%;
+  height: 13px;
+}
+
+.admin-skel-metric-value {
+  width: 35%;
+  height: 28px;
+}
+
+.admin-skel-metric-sub {
+  width: 70%;
+  height: 12px;
+}
+
+.admin-skel-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.admin-skel-search {
+  flex: 1 1 260px;
+  height: 36px;
+}
+
+.admin-skel-selects {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.admin-skel-select {
+  width: 150px;
+  height: 36px;
+}
+
+.admin-skel-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.admin-skel-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+}
+
+.admin-skel-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.admin-skel-row-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.admin-skel-line-lg {
+  width: 58%;
+  height: 14px;
+}
+
+.admin-skel-line-md {
+  width: 42%;
+  height: 12px;
+}
+
+.admin-skel-line-sm {
+  width: 24%;
+  height: 11px;
+}
+
+.admin-skel-row-end {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.admin-skel-pill {
+  width: 96px;
+  height: 26px;
+  border-radius: 999px;
+}
+
+.admin-skel-action {
+  width: 88px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.admin-skel-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.admin-skel-chart-box {
+  height: 210px;
+}
+
+.admin-skel-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1rem;
+}
+
+.admin-skel-course-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.admin-skel-course-top {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.admin-skel-profile {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.admin-skel-avatar-lg {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  flex-shrink: 0;
+}

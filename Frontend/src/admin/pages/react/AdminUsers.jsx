@@ -7,7 +7,7 @@ import Badge from "../../../components/common/react/Badge";
 import Button from "../../../components/common/react/Button";
 import Input from "../../../components/common/react/Input";
 import Modal from "../../../components/common/react/Modal";
-import Loader from "../../../components/common/react/Loader";
+import AdminSkeleton from "../../../components/common/react/AdminSkeleton";
 import {
   Users,
   UserPlus,
@@ -203,7 +203,7 @@ const AdminUsers = () => {
       {/* Users Table */}
       <Card>
         {isLoading ? (
-          <Loader text="Loading candidates and user accounts..." />
+          <AdminSkeleton variant="table" showHeader={false} metricsCount={0} showFilterBar={false} rows={6} />
         ) : filteredUsers.length === 0 ? (
           <div className="admin-users-s6" >
             <Users size={48} color="var(--text-muted)" className="admin-users-s7"  />

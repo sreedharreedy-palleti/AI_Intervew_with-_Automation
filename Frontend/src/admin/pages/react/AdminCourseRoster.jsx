@@ -7,7 +7,7 @@ import Badge from "../../../components/common/react/Badge";
 import Button from "../../../components/common/react/Button";
 import Modal from "../../../components/common/react/Modal";
 import Input from "../../../components/common/react/Input";
-import Loader from "../../../components/common/react/Loader";
+import AdminSkeleton from "../../../components/common/react/AdminSkeleton";
 import {
   ArrowLeft,
   Users,
@@ -240,7 +240,7 @@ const AdminCourseRoster = () => {
   }, [courseId]);
 
   if (isLoading) {
-    return <Loader text="Loading applicant roster and resumes..." />;
+    return <AdminSkeleton variant="table" metricsCount={3} rows={6} />;
   }
 
   if (!rosterData) {

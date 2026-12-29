@@ -24,7 +24,7 @@ import {
 import Card from "../../../components/common/react/Card";
 import Badge from "../../../components/common/react/Badge";
 import Button from "../../../components/common/react/Button";
-import Loader from "../../../components/common/react/Loader";
+import AdminSkeleton from "../../../components/common/react/AdminSkeleton";
 import Modal from "../../../components/common/react/Modal";
 import { useToast } from "../../../hooks/useToast";
 import { adminApi } from "../../../api/adminApi";
@@ -476,7 +476,7 @@ const AdminReports = () => {
           <Card className="admin-reports-s36" >
             {assignmentsLoading ? (
               <div className="admin-reports-s37" >
-                <Loader text="Loading AI assignment candidate reports..." />
+                <AdminSkeleton variant="table" showHeader={false} metricsCount={0} showFilterBar={false} rows={6} />
               </div>
             ) : filteredAssignments.length === 0 ? (
               <div className="admin-reports-s38" >
@@ -713,7 +713,7 @@ const AdminReports = () => {
           <Card className="admin-reports-s36" >
             {interviewsLoading ? (
               <div className="admin-reports-s37" >
-                <Loader text="Loading AI interview candidate reports..." />
+                <AdminSkeleton variant="table" showHeader={false} metricsCount={0} showFilterBar={false} rows={6} />
               </div>
             ) : filteredInterviews.length === 0 ? (
               <div className="admin-reports-s38" >

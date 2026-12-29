@@ -4,7 +4,7 @@ import { adminApi } from "../../../api/adminApi";
 import { useToast } from "../../../hooks/useToast";
 import Card from "../../../components/common/react/Card";
 import Badge from "../../../components/common/react/Badge";
-import Loader from "../../../components/common/react/Loader";
+import AdminSkeleton from "../../../components/common/react/AdminSkeleton";
 import {
   Download,
   Laptop,
@@ -62,7 +62,7 @@ const AdminAppDownloads = () => {
   });
 
   if (isLoading) {
-    return <Loader text="Fetching Windows desktop application download logs from MongoDB..." />;
+    return <AdminSkeleton variant="table" metricsCount={2} rows={6} />;
   }
 
   return (

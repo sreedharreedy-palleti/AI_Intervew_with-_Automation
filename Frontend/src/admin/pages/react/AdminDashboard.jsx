@@ -4,7 +4,7 @@ import { adminApi } from "../../../api/adminApi";
 import { useToast } from "../../../hooks/useToast";
 import Card from "../../../components/common/react/Card";
 import Badge from "../../../components/common/react/Badge";
-import Loader from "../../../components/common/react/Loader";
+import AdminSkeleton from "../../../components/common/react/AdminSkeleton";
 import {
   CourseEnrollmentBarChart,
   AtsHistogramChart,
@@ -100,7 +100,7 @@ const AdminDashboard = () => {
   }, [activeTab, appDownloads.length, fetchAppDownloads]);
 
   if (isLoading) {
-    return <Loader text="Connecting to MongoDB live analytics and calculating visual telemetry..." />;
+    return <AdminSkeleton variant="dashboard" metricsCount={6} rows={5} />;
   }
 
   const summary = data?.summary || {

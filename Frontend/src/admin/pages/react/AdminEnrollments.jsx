@@ -7,7 +7,7 @@ import Badge from "../../../components/common/react/Badge";
 import Button from "../../../components/common/react/Button";
 import Input from "../../../components/common/react/Input";
 import Modal from "../../../components/common/react/Modal";
-import Loader from "../../../components/common/react/Loader";
+import AdminSkeleton from "../../../components/common/react/AdminSkeleton";
 import {
   Users,
   CheckCircle,
@@ -426,7 +426,7 @@ const AdminEnrollments = () => {
   });
 
   if (isLoading) {
-    return <Loader text="Loading all course enrollments and shortlisting data..." />;
+    return <AdminSkeleton variant="table" metricsCount={4} rows={6} />;
   }
 
   return (
