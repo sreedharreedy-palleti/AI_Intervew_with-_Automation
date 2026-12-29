@@ -496,7 +496,8 @@ const AdminReports = () => {
                       <th className="admin-reports-s45" >Candidate</th>
                       <th className="admin-reports-s45" >Course Track</th>
                       <th className="admin-reports-s46" >Final Score</th>
-                      <th className="admin-reports-s46">Qualification &amp; Status</th>
+                      <th className="admin-reports-s46" >Qualifies for Next Round</th>
+                      <th className="admin-reports-s46" >Interview Status</th>
                       <th className="admin-reports-s47" >
                         Shortlist Actions
                       </th>
@@ -543,37 +544,39 @@ const AdminReports = () => {
                             </div>
                           </td>
 
-                          {/* Qualifies & Interview Status (Stacked Up & Down) */}
+                          {/* Qualifies for Next Round */}
                           <td className="admin-reports-s46">
-                            <div className="admin-reports-status-stack">
-                              {isPassed ? (
-                                <span className="admin-reports-s57">
-                                  <CheckCircle size={13} color="#34d399" />
-                                  <span>Qualify</span>
-                                </span>
-                              ) : (
-                                <span className="admin-reports-s58">
-                                  <XCircle size={13} color="#fb7185" />
-                                  <span>Not Qualify</span>
-                                </span>
-                              )}
-                              {report.interview_shortlisted === true ? (
-                                <span className="admin-reports-s59">
-                                  <Sparkles size={12} color="#38bdf8" />
-                                  <span>Shortlisted for Interview</span>
-                                </span>
-                              ) : report.interview_shortlisted === false ? (
-                                <span className="admin-reports-s60">
-                                  <UserX size={12} color="#fb923c" />
-                                  <span>Not Shortlisted</span>
-                                </span>
-                              ) : (
-                                <span className="admin-reports-s61">
-                                  <Clock size={12} color="#fcd34d" />
-                                  <span>Pending Decision</span>
-                                </span>
-                              )}
-                            </div>
+                            {isPassed ? (
+                              <span className="admin-reports-s57">
+                                <CheckCircle size={13} color="#34d399" />
+                                <span>Qualify</span>
+                              </span>
+                            ) : (
+                              <span className="admin-reports-s58">
+                                <XCircle size={13} color="#fb7185" />
+                                <span>Not Qualify</span>
+                              </span>
+                            )}
+                          </td>
+
+                          {/* Current Interview Decision Status */}
+                          <td className="admin-reports-s46">
+                            {report.interview_shortlisted === true ? (
+                              <span className="admin-reports-s59">
+                                <Sparkles size={12} color="#38bdf8" />
+                                <span>Shortlisted for Interview</span>
+                              </span>
+                            ) : report.interview_shortlisted === false ? (
+                              <span className="admin-reports-s60">
+                                <UserX size={12} color="#fb923c" />
+                                <span>Not Shortlisted</span>
+                              </span>
+                            ) : (
+                              <span className="admin-reports-s61">
+                                <Clock size={12} color="#fcd34d" />
+                                <span>Pending Decision</span>
+                              </span>
+                            )}
                           </td>
 
                           {/* The Two Requested Action Buttons: Interview Shortlisted & Not Shortlisted (Stacked) */}
