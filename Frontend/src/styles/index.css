@@ -189,3 +189,14 @@ input, textarea, select {
 .graph-scrollbar-right::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #818cf8 0%, #c084fc 100%);
 }
+
+/* Ensure all select dropdowns and their option lists remain dark & readable on Windows/Chrome */
+select {
+  color-scheme: dark;
+}
+
+select option,
+select optgroup {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
