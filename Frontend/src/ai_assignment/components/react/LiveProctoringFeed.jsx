@@ -36,6 +36,9 @@ const LiveProctoringFeed = ({
   const [strikes, setStrikes] = useState(0);
   const [audioLevel, setAudioLevel] = useState(0);
   const [isVoiceDetected, setIsVoiceDetected] = useState(false);
+  const [pipPos, setPipPos] = useState(null);
+  const pipRef = useRef(null);
+  const dragStateRef = useRef({ dragging: false, offsetX: 0, offsetY: 0 });
 
   // Store recent violation history
   const violationsRef = useRef([]);
@@ -423,9 +426,59 @@ const LiveProctoringFeed = ({
     return () => clearInterval(interval);
   }, [isActive, assignmentToken, audioLevel, isVoiceDetected, isVirtualMode, triggerViolation]);
 
+  const startPipDrag = useCallback((clientX, clientY) => {
+    const el = pipRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    dragStateRef.current = {
+      dragging: true,
+      offsetX: clientX - rect.left,
+      offsetY: clientY - rect.top,
+    };
+  }, []);
+
+  useEffect(() => {
+    const moveTo = (clientX, clientY) => {
+      if (!dragStateRef.current.dragging || !pipRef.current) return;
+      const rect = pipRef.current.getBoundingClientRect();
+      const maxX = Math.max(8, window.innerWidth - rect.width - 8);
+      const maxY = Math.max(8, window.innerHeight - rect.height - 8);
+      const x = Math.min(maxX, Math.max(8, clientX - dragStateRef.current.offsetX));
+      const y = Math.min(maxY, Math.max(8, clientY - dragStateRef.current.offsetY));
+      setPipPos({ left: x, top: y });
+    };
+    const onMouseMove = (e) => moveTo(e.clientX, e.clientY);
+    const onTouchMove = (e) => {
+      if (e.touches && e.touches[0]) moveTo(e.touches[0].clientX, e.touches[0].clientY);
+    };
+    const stopDrag = () => {
+      dragStateRef.current.dragging = false;
+    };
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', stopDrag);
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+    window.addEventListener('touchend', stopDrag);
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', stopDrag);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', stopDrag);
+    };
+  }, []);
+
   return (
     <div
-      className="live-proctoring-feed-s1" style={{ border: `2px solid ${
+      ref={pipRef}
+      title="Drag to move camera anywhere on screen"
+      onMouseDown={(e) => {
+        if (e.target.closest('button')) return;
+        startPipDrag(e.clientX, e.clientY);
+      }}
+      onTouchStart={(e) => {
+        if (e.target.closest('button') || !e.touches[0]) return;
+        startPipDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }}
+      className="live-proctoring-feed-s1" style={{ ...(pipPos ? { left: `${pipPos.left}px`, top: `${pipPos.top}px`, right: 'auto', bottom: 'auto' } : {}), border: `2px solid ${
           proctorStatus === 'violation'
             ? '#ef4444'
             : proctorStatus === 'warning'

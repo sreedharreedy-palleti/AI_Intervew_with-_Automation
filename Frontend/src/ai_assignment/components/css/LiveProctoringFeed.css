@@ -9,6 +9,13 @@
   z-index: 90;
   overflow: hidden;
   transition: border-color 0.3s ease;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.live-proctoring-feed-s1:active {
+  cursor: grabbing;
 }
 
 .live-proctoring-feed-s2 {

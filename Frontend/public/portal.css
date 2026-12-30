@@ -31,7 +31,8 @@ textarea { width: 100%; height: 100%; background: #090d16; color: #e2e8f0; font-
 .precheck-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
 .hw-status { font-size: 11.5px; color: #fbbf24; text-align: left; }
 .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; background: #0369a1; color: #e0f2fe; margin-bottom: 12px; }
-.proctor-pip { position: fixed; bottom: 16px; left: 16px; width: 190px; background: #0f172a; border: 1px solid #334155; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.6); z-index: 60; display: none; }
+.proctor-pip { position: fixed; bottom: 16px; left: 16px; width: 190px; background: #0f172a; border: 1px solid #334155; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.6); z-index: 60; display: none; cursor: grab; user-select: none; touch-action: none; }
+.proctor-pip:active { cursor: grabbing; }
 .proctor-pip video { width: 100%; height: 120px; object-fit: cover; transform: scaleX(-1); display: block; background: #020617; }
 .proctor-meta { padding: 6px 8px; font-size: 11px; color: #cbd5e1; display: flex; flex-direction: column; gap: 4px; }
 .proctor-meta-row { display: flex; justify-content: space-between; align-items: center; }
