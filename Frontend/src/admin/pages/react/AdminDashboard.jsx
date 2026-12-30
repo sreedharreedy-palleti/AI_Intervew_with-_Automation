@@ -100,7 +100,7 @@ const AdminDashboard = () => {
   }, [activeTab, appDownloads.length, fetchAppDownloads]);
 
   if (isLoading) {
-    return <AdminSkeleton variant="dashboard" metricsCount={6} rows={5} />;
+    return <AdminSkeleton variant="dashboard" metricsCount={8} rows={5} />;
   }
 
   const summary = data?.summary || {

@@ -71,8 +71,8 @@
 
 .admin-skel-metrics {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.65rem;
 }
 
 .admin-skel-metric-card {
@@ -196,14 +196,17 @@
 
 .admin-skel-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 1rem;
 }
 
 .admin-skel-course-card {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  justify-content: space-between;
+  gap: 0.9rem;
+  min-height: 270px;
+  padding: 1.5rem;
 }
 
 .admin-skel-course-top {

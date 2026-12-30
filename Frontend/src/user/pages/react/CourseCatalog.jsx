@@ -140,7 +140,7 @@ const CourseCatalog = () => {
 
         {/* Course Catalog Grid */}
         {isLoading ? (
-          <AdminSkeleton variant="cards" showHeader={false} metricsCount={0} showFilterBar={false} rows={6} />
+          <AdminSkeleton variant="cards" showHeader={false} metricsCount={0} showFilterBar={false} rows={3} />
         ) : filteredCourses.length === 0 ? (
           <div
             className="glass-panel course-catalog-s10"
