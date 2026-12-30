@@ -302,41 +302,72 @@ const LiveProctoringFeed = ({
     };
   }, [isActive, triggerViolation]);
 
-  // 3. Audio Stream Monitoring (Detects other person's voice / loud speech)
+  // 3. Audio Stream Monitoring (Decibel Limits: Sound Alert vs Human Voice Exit)
   useEffect(() => {
     if (!isActive) return;
 
     let animationId;
-    let voiceSpikeCount = 0;
+    let humanVoiceFrames = 0;
+    let soundAlertCooldown = 0;
+    const HUMAN_VOICE_DB_LIMIT = 45;
+    const SOUND_ALERT_DB_LIMIT = 55;
 
     const checkAudio = () => {
       if (analyserRef.current) {
-        const dataArray = new Uint8Array(analyserRef.current.frequencyBinCount);
-        analyserRef.current.getByteFrequencyData(dataArray);
+        const analyser = analyserRef.current;
+        const dataArray = new Uint8Array(analyser.frequencyBinCount);
+        const timeArray = new Uint8Array(analyser.fftSize);
+        analyser.getByteFrequencyData(dataArray);
+        analyser.getByteTimeDomainData(timeArray);
 
-        let sum = 0;
-        for (let i = 0; i < dataArray.length; i++) {
-          sum += dataArray[i];
+        // Compute RMS -> decibels (0-100 dB scale)
+        let sqSum = 0;
+        for (let i = 0; i < timeArray.length; i++) {
+          const v = (timeArray[i] - 128) / 128;
+          sqSum += v * v;
         }
-        const avg = sum / dataArray.length;
-        setAudioLevel(Math.round(avg));
+        const rms = Math.sqrt(sqSum / timeArray.length);
+        const dbLevel = Math.max(0, Math.min(100, Math.round(20 * Math.log10(rms + 1e-6) + 95)));
+        setAudioLevel(dbLevel);
 
-        // High vocal energy threshold
-        if (avg > 55) {
-          voiceSpikeCount++;
+        // Speech-band frequency energy (~300Hz-3400Hz -> bins 2..18)
+        let totalFreq = 0;
+        for (let i = 0; i < dataArray.length; i++) totalFreq += dataArray[i];
+        const avgFreq = totalFreq / dataArray.length;
+        let speechSum = 0;
+        const sStart = 2;
+        const sEnd = Math.min(18, dataArray.length - 1);
+        for (let i = sStart; i <= sEnd; i++) speechSum += dataArray[i];
+        const speechAvg = speechSum / Math.max(1, sEnd - sStart + 1);
+        const isHumanVoice = speechAvg >= 20 && speechAvg >= avgFreq * 1.1 && dbLevel >= HUMAN_VOICE_DB_LIMIT;
+
+        if (isHumanVoice) {
+          humanVoiceFrames++;
           setIsVoiceDetected(true);
-          if (voiceSpikeCount > 18) {
+          if (humanVoiceFrames >= 12) {
             triggerViolation(
-              'other_voice',
-              'Secondary voice / external conversation detected in examination room!',
+              'human_voice',
+              `CRITICAL VIOLATION: Human voice detected (${dbLevel} dB)! Exam exited.`,
+              true
+            );
+            humanVoiceFrames = 0;
+          }
+        } else if (dbLevel >= SOUND_ALERT_DB_LIMIT) {
+          humanVoiceFrames = Math.max(0, humanVoiceFrames - 1);
+          setIsVoiceDetected(false);
+          if (soundAlertCooldown <= 0) {
+            triggerViolation(
+              'sound_alert',
+              `SOUND ALERT: Background sound detected (${dbLevel} dB). Please maintain silence.`,
               false
             );
-            voiceSpikeCount = 0;
+            soundAlertCooldown = 180;
           }
         } else {
           setIsVoiceDetected(false);
-          voiceSpikeCount = Math.max(0, voiceSpikeCount - 1);
+          humanVoiceFrames = Math.max(0, humanVoiceFrames - 1);
         }
+        if (soundAlertCooldown > 0) soundAlertCooldown--;
       }
 
       animationId = requestAnimationFrame(checkAudio);
