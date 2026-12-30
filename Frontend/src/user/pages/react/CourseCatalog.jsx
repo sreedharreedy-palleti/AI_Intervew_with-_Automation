@@ -6,7 +6,7 @@ import { useToast } from "../../../hooks/useToast";
 import Card from "../../../components/common/react/Card";
 import Badge from "../../../components/common/react/Badge";
 import Button from "../../../components/common/react/Button";
-import Loader from "../../../components/common/react/Loader";
+import AdminSkeleton from "../../../components/common/react/AdminSkeleton";
 import CourseEnrollModal from "../../enrollment/react/CourseEnrollModal";
 import {
   BookOpen,
@@ -140,7 +140,7 @@ const CourseCatalog = () => {
 
         {/* Course Catalog Grid */}
         {isLoading ? (
-          <Loader text="Loading available courses..." />
+          <AdminSkeleton variant="cards" showHeader={false} metricsCount={0} showFilterBar={false} rows={6} />
         ) : filteredCourses.length === 0 ? (
           <div
             className="glass-panel course-catalog-s10"

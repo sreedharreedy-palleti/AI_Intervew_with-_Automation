@@ -6,7 +6,7 @@ import { useToast } from "../../../hooks/useToast";
 import Card from "../../../components/common/react/Card";
 import Badge from "../../../components/common/react/Badge";
 import Button from "../../../components/common/react/Button";
-import Loader from "../../../components/common/react/Loader";
+import AdminSkeleton from "../../../components/common/react/AdminSkeleton";
 import CourseEnrollModal from "../../enrollment/react/CourseEnrollModal";
 import {
   ArrowLeft,
@@ -50,7 +50,13 @@ const CourseDetail = () => {
   }, [courseId]);
 
   if (isLoading) {
-    return <Loader fullScreen text="Loading course syllabus..." />;
+    return (
+      <div className="page-wrapper">
+        <div className="app-container">
+          <AdminSkeleton variant="detail" showHeader={true} metricsCount={0} showFilterBar={false} rows={4} />
+        </div>
+      </div>
+    );
   }
 
   if (!course) {

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { courseApi } from "../../../api/courseApi";
 import { useAuth } from "../../../hooks/useAuth";
 import { useToast } from "../../../hooks/useToast";
-import Loader from "../../../components/common/react/Loader";
+import AdminSkeleton from "../../../components/common/react/AdminSkeleton";
 import { Sparkles, BrainCircuit } from 'lucide-react';
 import MyEnrollmentsList from "../../enrollment/react/MyEnrollmentsList";
 import "../css/MyEnrollments.css";
@@ -93,7 +93,7 @@ const MyEnrollments = () => {
 
         {/* Content list */}
         {isLoading ? (
-          <Loader text="Loading your applications..." />
+          <AdminSkeleton variant="table" showHeader={false} metricsCount={0} showFilterBar={false} rows={4} />
         ) : (
           <MyEnrollmentsList enrolledCourses={enrolledCourses} />
         )}
