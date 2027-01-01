@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { courseApi } from "../../../api/courseApi";
+import { jobsApi } from "../../../api/jobsApi";
 import { useAuth } from "../../../hooks/useAuth";
 import { useToast } from "../../../hooks/useToast";
 import Card from "../../../components/common/react/Card";
@@ -10,6 +11,10 @@ import AdminSkeleton from "../../../components/common/react/AdminSkeleton";
 import CourseEnrollModal from "../../enrollment/react/CourseEnrollModal";
 import {
   BookOpen,
+  Briefcase,
+  Building2,
+  MapPin,
+  ExternalLink,
   Clock,
   User,
   Users,
@@ -21,8 +26,11 @@ import {
 import "../css/CourseCatalog.css";
 
 const CourseCatalog = () => {
+  const [activeTab, setActiveTab] = useState('courses');
   const [courses, setCourses] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [jobs, setJobs] = useState([]);
+  const [jobsLoading, setJobsLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCourseForEnroll, setSelectedCourseForEnroll] = useState(null);
 
@@ -54,9 +62,29 @@ const CourseCatalog = () => {
     }
   };
 
+  const fetchJobs = useCallback(async (queryText = '') => {
+    setJobsLoading(true);
+    try {
+      const term = (queryText || '').trim() || 'react';
+      const res = await jobsApi.getJobs({ search: term, limit: 24 });
+      setJobs(res?.jobs || []);
+    } catch (err) {
+      toast.error(err.message || 'Failed to load live jobs');
+    } finally {
+      setJobsLoading(false);
+    }
+  }, [toast]);
+
   useEffect(() => {
     fetchCourses();
   }, []);
+
+  const handleSelectTab = (tab) => {
+    setActiveTab(tab);
+    if (tab === 'jobs' && jobs.length === 0) {
+      fetchJobs(searchQuery);
+    }
+  };
 
   const handleEnrollSuccess = () => {
     fetchCourses();
@@ -67,9 +95,22 @@ const CourseCatalog = () => {
       const q = searchQuery.trim().toLowerCase();
       if (q === 'admin' || q === '/admin') {
         navigate('/admin');
+      } else if (activeTab === 'jobs') {
+        fetchJobs(searchQuery);
       }
     }
   };
+
+  const filteredJobs = jobs.filter((job) => {
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    return (
+      (job.title || '').toLowerCase().includes(q) ||
+      (job.company_name || '').toLowerCase().includes(q) ||
+      (job.location || '').toLowerCase().includes(q) ||
+      (job.tags || []).some((t) => String(t).toLowerCase().includes(q))
+    );
+  });
 
   // Filter courses by search
   const filteredCourses = courses.filter((course) => {
@@ -128,7 +169,11 @@ const CourseCatalog = () => {
               <Search size={18} color="var(--text-muted)" className="course-catalog-s8"  />
               <input
                 type="text"
-                placeholder="Search courses, skills, or instructors..."
+                placeholder={
+                  activeTab === 'jobs'
+                    ? 'Search jobs by title, company, location, or skill...'
+                    : 'Search courses, skills, or instructors...'
+                }
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleSearchKeyDown}
@@ -138,8 +183,117 @@ const CourseCatalog = () => {
           </div>
         </section>
 
-        {/* Course Catalog Grid */}
-        {isLoading ? (
+        {/* Two-Box Hub Switcher: Jobs & Courses */}
+        <div className="user-hub-switcher">
+          <button
+            type="button"
+            onClick={() => handleSelectTab('jobs')}
+            className={`user-hub-box ${activeTab === 'jobs' ? 'user-hub-box--active' : ''}`}
+          >
+            <div className="user-hub-icon">
+              <Briefcase size={22} />
+            </div>
+            <div>
+              <div className="user-hub-title">Jobs</div>
+              <div className="user-hub-sub">
+                {jobs.length > 0 ? `${jobs.length} live openings loaded` : 'Explore live tech & remote jobs'}
+              </div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleSelectTab('courses')}
+            className={`user-hub-box ${activeTab === 'courses' ? 'user-hub-box--active' : ''}`}
+          >
+            <div className="user-hub-icon">
+              <BookOpen size={22} />
+            </div>
+            <div>
+              <div className="user-hub-title">Courses</div>
+              <div className="user-hub-sub">
+                {courses.length} AI-evaluated technical tracks
+              </div>
+            </div>
+          </button>
+        </div>
+
+        {/* Active Content: Jobs or Courses */}
+        {activeTab === 'jobs' ? (
+          jobsLoading ? (
+            <AdminSkeleton variant="cards" showHeader={false} metricsCount={0} showFilterBar={false} rows={3} />
+          ) : filteredJobs.length === 0 ? (
+            <div className="glass-panel course-catalog-s10">
+              <Briefcase size={48} color="var(--text-muted)" className="course-catalog-s11" />
+              <h3 className="course-catalog-s12">No Jobs Found</h3>
+              <p className="course-catalog-s13">
+                Try searching a different skill or keyword and press Enter to fetch live jobs.
+              </p>
+            </div>
+          ) : (
+            <div className="grid-cards">
+              {filteredJobs.map((job) => (
+                <Card key={job.slug || job.url} className="course-catalog-s14">
+                  <div>
+                    <div className="course-catalog-s15">
+                      <Badge variant={job.remote ? 'success' : 'primary'}>
+                        {job.remote ? 'Remote' : 'Onsite / Hybrid'}
+                      </Badge>
+                      {job.job_types?.[0] && (
+                        <Badge variant="warning">{job.job_types[0]}</Badge>
+                      )}
+                    </div>
+
+                    <h3 className="course-catalog-s16">{job.title}</h3>
+
+                    <p className="course-catalog-s17">{job.description}</p>
+
+                    {job.tags && job.tags.length > 0 && (
+                      <div className="job-tags-row">
+                        {job.tags.slice(0, 4).map((tag) => (
+                          <span key={tag} className="job-tag-chip">{tag}</span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div>
+                    <div className="course-catalog-s18">
+                      <div className="course-catalog-s19">
+                        <Building2 size={14} />
+                        <span>{job.company_name}</span>
+                      </div>
+                      {job.location && (
+                        <div className="course-catalog-s19">
+                          <MapPin size={14} />
+                          <span>{job.location}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="course-catalog-s20">
+                      <a
+                        href={job.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="course-catalog-s21"
+                      >
+                        <Button
+                          variant="primary"
+                          fullWidth
+                          size="sm"
+                          icon={<ExternalLink size={14} />}
+                        >
+                          Apply / View Job
+                        </Button>
+                      </a>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          )
+        ) : isLoading ? (
           <AdminSkeleton variant="cards" showHeader={false} metricsCount={0} showFilterBar={false} rows={3} />
         ) : filteredCourses.length === 0 ? (
           <div

@@ -26,6 +26,10 @@ export const API_ROUTES = {
   USER_COURSE_DETAIL: (courseId) => `/api/v1/user/courses/${courseId}`,
   USER_COURSE_ENROLL: (courseId) => `/api/v1/user/courses/${courseId}/enroll`,
 
+  // Live Jobs (Arbeitnow via Backend)
+  JOBS_LIST: '/api/v1/jobs',
+  JOB_DETAIL: (slug) => `/api/v1/jobs/${slug}`,
+
   // Admin Courses & Enrollments
   ADMIN_COURSES: '/api/v1/admin/courses',
   ADMIN_COURSE_DETAIL: (courseId) => `/api/v1/admin/courses/${courseId}`,
