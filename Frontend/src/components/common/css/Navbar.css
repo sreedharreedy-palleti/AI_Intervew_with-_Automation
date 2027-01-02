@@ -94,3 +94,57 @@
 .navbar-s13 {
   border-radius: var(--radius-md);
 }
+
+.navbar-avatar-btn {
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.navbar-avatar-btn:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.profile-modal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.profile-modal-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+}
+
+.profile-modal-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.profile-modal-email {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.profile-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 0.65rem;
+}
+
+.profile-modal-actions > * {
+  flex: 1;
+}

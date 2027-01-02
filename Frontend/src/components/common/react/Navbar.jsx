@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from "../../../hooks/useAuth";
 import {
@@ -10,11 +10,22 @@ import {
   User,
 } from 'lucide-react';
 import Badge from './Badge';
+import Modal from './Modal';
+import Button from './Button';
 import "../css/Navbar.css";
 
 const Navbar = () => {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
   const navigate = useNavigate();
+
+  const getInitials = (name) => {
+    const parts = (name || '').trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return '';
+    if (parts.length === 1) return parts[0][0].toUpperCase();
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  };
+  const initials = getInitials(user?.name);
 
   const handleLogout = () => {
     logout();
@@ -87,21 +98,53 @@ const Navbar = () => {
         <div className="navbar-s7" >
           {isAuthenticated ? (
             <>
-              <div
-                className="navbar-s8"
-                title={user?.name || user?.email}
+              <button
+                type="button"
+                className="navbar-s8 navbar-avatar-btn"
+                title={user?.name || user?.email || 'Candidate Profile'}
+                onClick={() => setIsProfileOpen(true)}
               >
                 <div
                   className="navbar-s9" style={{ background: isAdmin ? '#8b5cf6' : '#6366f1' }}
                 >
-                  {user?.name ? (() => {
-                    const parts = user.name.trim().split(/\s+/).filter(Boolean);
-                    if (parts.length === 0) return <User size={14} />;
-                    if (parts.length === 1) return parts[0][0].toUpperCase();
-                    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-                  })() : <User size={14} />}
+                  {initials || <User size={14} />}
                 </div>
-              </div>
+              </button>
+
+              <Modal
+                isOpen={isProfileOpen}
+                onClose={() => setIsProfileOpen(false)}
+                title={isAdmin ? 'Admin Profile' : 'Candidate Profile'}
+                maxWidth="420px"
+              >
+                <div className="profile-modal-card">
+                  <div className="profile-modal-avatar">
+                    {initials || <User size={24} />}
+                  </div>
+                  <div className="profile-modal-name">{user?.name || 'Candidate'}</div>
+                  <div className="profile-modal-email">{user?.email || ''}</div>
+                  <Badge variant={isAdmin ? 'warning' : 'primary'}>
+                    {isAdmin ? 'Admin' : 'Candidate'}
+                  </Badge>
+                  <div className="profile-modal-actions">
+                    <Button
+                      variant="secondary"
+                      onClick={() => {
+                        setIsProfileOpen(false);
+                        navigate(isAdmin ? '/admin' : '/my-enrollments');
+                      }}
+                    >
+                      {isAdmin ? 'Admin Dashboard' : 'My Applications'}
+                    </Button>
+                    <Button
+                      variant="primary"
+                      onClick={() => setIsProfileOpen(false)}
+                    >
+                      Close
+                    </Button>
+                  </div>
+                </div>
+              </Modal>
 
               <button
                 onClick={handleLogout}
