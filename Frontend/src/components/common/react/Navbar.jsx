@@ -102,7 +102,7 @@ const Navbar = () => {
                 type="button"
                 className="navbar-s8 navbar-avatar-btn"
                 title={user?.name || user?.email || 'Candidate Profile'}
-                onClick={() => setIsProfileOpen(true)}
+                onClick={() => navigate(isAdmin ? '/admin' : '/profile')}
               >
                 <div
                   className="navbar-s9" style={{ background: isAdmin ? '#8b5cf6' : '#6366f1' }}
@@ -110,41 +110,6 @@ const Navbar = () => {
                   {initials || <User size={14} />}
                 </div>
               </button>
-
-              <Modal
-                isOpen={isProfileOpen}
-                onClose={() => setIsProfileOpen(false)}
-                title={isAdmin ? 'Admin Profile' : 'Candidate Profile'}
-                maxWidth="420px"
-              >
-                <div className="profile-modal-card">
-                  <div className="profile-modal-avatar">
-                    {initials || <User size={24} />}
-                  </div>
-                  <div className="profile-modal-name">{user?.name || 'Candidate'}</div>
-                  <div className="profile-modal-email">{user?.email || ''}</div>
-                  <Badge variant={isAdmin ? 'warning' : 'primary'}>
-                    {isAdmin ? 'Admin' : 'Candidate'}
-                  </Badge>
-                  <div className="profile-modal-actions">
-                    <Button
-                      variant="secondary"
-                      onClick={() => {
-                        setIsProfileOpen(false);
-                        navigate(isAdmin ? '/admin' : '/my-enrollments');
-                      }}
-                    >
-                      {isAdmin ? 'Admin Dashboard' : 'My Applications'}
-                    </Button>
-                    <Button
-                      variant="primary"
-                      onClick={() => setIsProfileOpen(false)}
-                    >
-                      Close
-                    </Button>
-                  </div>
-                </div>
-              </Modal>
 
               <button
                 onClick={handleLogout}

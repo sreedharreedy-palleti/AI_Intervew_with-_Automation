@@ -21,7 +21,8 @@ export const API_ROUTES = {
   // Admin Auth
   AUTH_ADMIN_LOGIN: '/api/v1/auth/admin/login',
 
-  // Candidate / User Courses
+  // Candidate / User Courses & Profile
+  USER_PROFILE: '/api/v1/user/profile',
   USER_COURSES: '/api/v1/user/courses',
   USER_COURSE_DETAIL: (courseId) => `/api/v1/user/courses/${courseId}`,
   USER_COURSE_ENROLL: (courseId) => `/api/v1/user/courses/${courseId}/enroll`,

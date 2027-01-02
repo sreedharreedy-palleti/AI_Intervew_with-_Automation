@@ -5,6 +5,12 @@ import { API_ROUTES } from '../utils/constants';
  * Candidate Course Catalog and AI Enrollment API Service
  */
 export const courseApi = {
+  // Fetch aggregated candidate profile stats
+  getProfile: async () => {
+    const res = await apiClient.get(API_ROUTES.USER_PROFILE);
+    return res.data;
+  },
+
   // Fetch available courses for user (with enrolled status flag)
   getCourses: async () => {
     const res = await apiClient.get(API_ROUTES.USER_COURSES);

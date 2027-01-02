@@ -1,0 +1,276 @@
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { courseApi } from '../../../api/courseApi';
+import { useToast } from '../../../hooks/useToast';
+import AdminSkeleton from '../../../components/common/react/AdminSkeleton';
+import Button from '../../../components/common/react/Button';
+import {
+  GraduationCap,
+  Mail,
+  BookOpen,
+  Briefcase,
+  Code2,
+  Mic,
+  Award,
+  CheckCircle,
+  Calendar,
+} from 'lucide-react';
+import '../css/UserProfile.css';
+
+const UserProfile = () => {
+  const [profile, setProfile] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const toast = useToast();
+
+  useEffect(() => {
+    const loadProfile = async () => {
+      setIsLoading(true);
+      try {
+        const data = await courseApi.getProfile();
+        setProfile(data);
+      } catch (err) {
+        toast.error(err.message || 'Failed to load candidate profile');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    loadProfile();
+  }, [toast]);
+
+  const getInitials = (name) => {
+    const parts = (name || '').trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return 'U';
+    if (parts.length === 1) return parts[0][0].toUpperCase();
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  };
+
+  if (isLoading) {
+    return (
+      <div className="page-wrapper profile-page">
+        <div className="app-container">
+          <AdminSkeleton variant="detail" showHeader={false} metricsCount={3} showFilterBar={false} rows={4} />
+        </div>
+      </div>
+    );
+  }
+
+  if (!profile) return null;
+
+  // Group 168-day heatmap into 24 columns of 7 days
+  const weeks = [];
+  const hm = profile.heatmap || [];
+  for (let i = 0; i < hm.length; i += 7) {
+    weeks.push(hm.slice(i, i + 7));
+  }
+
+  return (
+    <div className="page-wrapper profile-page">
+      <div className="app-container">
+        <div className="profile-layout">
+          {/* Left Profile Sidebar */}
+          <aside className="profile-sidebar">
+            <div className="profile-card">
+              <div className="profile-identity">
+                <div className="profile-avatar-lg">{getInitials(profile.name)}</div>
+                <div>
+                  <div className="profile-name">{profile.name}</div>
+                  <div className="profile-email">{profile.email}</div>
+                  <div className="profile-rank">
+                    Best ATS: <strong>{profile.best_ats_score}%</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="profile-meta-list">
+                <div className="profile-meta-item">
+                  <GraduationCap size={15} color="#38bdf8" />
+                  <span>{profile.college}{profile.year ? ` (${profile.year})` : ''}</span>
+                </div>
+                <div className="profile-meta-item">
+                  <Mail size={15} color="#a5b4fc" />
+                  <span>{profile.email}</span>
+                </div>
+                {profile.joined_at && (
+                  <div className="profile-meta-item">
+                    <Calendar size={15} color="#34d399" />
+                    <span>Joined {profile.joined_at}</span>
+                  </div>
+                )}
+              </div>
+
+              <div style={{ marginTop: '1rem' }}>
+                <Link to="/my-enrollments">
+                  <Button variant="secondary" fullWidth size="sm">
+                    View My Applications
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            {/* Platform Stats */}
+            <div className="profile-card">
+              <div className="profile-section-title">Platform Stats</div>
+              <div className="profile-stats-list">
+                <div className="profile-stat-row">
+                  <span><BookOpen size={14} color="#38bdf8" /> Courses Applied</span>
+                  <span className="profile-stat-val">{profile.course_applications_count}</span>
+                </div>
+                <div className="profile-stat-row">
+                  <span><Briefcase size={14} color="#a5b4fc" /> Jobs Applied</span>
+                  <span className="profile-stat-val">{profile.job_applications_count}</span>
+                </div>
+                <div className="profile-stat-row">
+                  <span><CheckCircle size={14} color="#34d399" /> ATS Shortlisted</span>
+                  <span className="profile-stat-val">{profile.shortlisted_count}</span>
+                </div>
+                <div className="profile-stat-row">
+                  <span><Code2 size={14} color="#fbbf24" /> Coding Exams Done</span>
+                  <span className="profile-stat-val">{profile.completed_exams}</span>
+                </div>
+                <div className="profile-stat-row">
+                  <span><Mic size={14} color="#c084fc" /> AI Interviews Done</span>
+                  <span className="profile-stat-val">{profile.completed_interviews}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Top Resume Skills */}
+            <div className="profile-card">
+              <div className="profile-section-title">Resume Skills</div>
+              {profile.top_skills && profile.top_skills.length > 0 ? (
+                <div className="profile-skills-list">
+                  {profile.top_skills.map((sk) => (
+                    <div key={sk.name} className="profile-skill-row">
+                      <span className="profile-skill-chip">{sk.name}</span>
+                      <span className="profile-skill-count">{sk.count}× matched</span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="profile-empty-note">Apply with your resume to see detected skills.</p>
+              )}
+            </div>
+          </aside>
+
+          {/* Right Main Analytics Column */}
+          <main className="profile-main">
+            {/* Top ATS & Score Trend Card */}
+            <div className="profile-card">
+              <div className="profile-rating-top">
+                <div className="profile-kpi-group">
+                  <div>
+                    <div className="profile-kpi-label">Avg ATS Rating</div>
+                    <div className="profile-kpi-val profile-kpi-val--accent">{profile.avg_ats_score}%</div>
+                  </div>
+                  <div>
+                    <div className="profile-kpi-label">Best ATS Score</div>
+                    <div className="profile-kpi-val">{profile.best_ats_score}%</div>
+                  </div>
+                  <div>
+                    <div className="profile-kpi-label">Avg Coding Score</div>
+                    <div className="profile-kpi-val">{profile.avg_exam_score}%</div>
+                  </div>
+                  <div>
+                    <div className="profile-kpi-label">Platform Pool</div>
+                    <div className="profile-kpi-val">{profile.total_candidates}</div>
+                  </div>
+                </div>
+              </div>
+
+              {profile.ats_history && profile.ats_history.length > 0 ? (
+                <div className="profile-trend-bars">
+                  {profile.ats_history.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="profile-trend-bar"
+                      style={{ height: `${Math.max(12, item.ats_score || 0)}%` }}
+                      title={`${item.title}: ${item.ats_score}% (${item.status})`}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <p className="profile-empty-note">No ATS applications submitted yet.</p>
+              )}
+            </div>
+
+            {/* Middle Row: Progress Ring + Badges */}
+            <div className="profile-mid-grid">
+              <div className="profile-card">
+                <div className="profile-section-title">Applications &amp; Assessments</div>
+                <div className="profile-ring-wrap">
+                  <div className="profile-ring-circle">
+                    <span className="profile-ring-num">{profile.total_submissions}</span>
+                    <span className="profile-ring-sub">Completed</span>
+                  </div>
+
+                  <div className="profile-tier-list">
+                    <div className="profile-tier-box">
+                      <span className="profile-tier-label--emerald">Shortlisted</span>
+                      <span className="profile-stat-val">{profile.shortlisted_count}</span>
+                    </div>
+                    <div className="profile-tier-box">
+                      <span className="profile-tier-label--cyan">Coding Exams</span>
+                      <span className="profile-stat-val">{profile.completed_exams}/{profile.total_exams}</span>
+                    </div>
+                    <div className="profile-tier-box">
+                      <span className="profile-tier-label--indigo">AI Interviews</span>
+                      <span className="profile-stat-val">{profile.completed_interviews}/{profile.total_interviews}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="profile-card">
+                <div className="profile-section-title">Badges Earned ({profile.badges?.length || 0})</div>
+                {profile.badges && profile.badges.length > 0 ? (
+                  <div className="profile-badges-grid">
+                    {profile.badges.map((b) => (
+                      <div key={b.id} className="profile-badge-item">
+                        <Award size={16} color="#fbbf24" />
+                        <span>{b.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="profile-empty-note">Apply to courses or jobs to unlock badges.</p>
+                )}
+              </div>
+            </div>
+
+            {/* Bottom Activity Heatmap */}
+            <div className="profile-card">
+              <div className="profile-heatmap-header">
+                <div className="profile-section-title" style={{ marginBottom: 0 }}>
+                  {profile.total_submissions} submissions &amp; applications
+                </div>
+                <div className="profile-heatmap-meta">
+                  Active days: <strong>{profile.active_days}</strong>
+                </div>
+              </div>
+
+              <div className="profile-heatmap-grid">
+                {weeks.map((week, wIdx) => (
+                  <div key={wIdx} className="profile-heatmap-col">
+                    {week.map((day) => {
+                      const lvl =
+                        day.count >= 3 ? 'profile-heat-cell--3' : day.count === 2 ? 'profile-heat-cell--2' : day.count === 1 ? 'profile-heat-cell--1' : '';
+                      return (
+                        <div
+                          key={day.date}
+                          className={`profile-heat-cell ${lvl}`}
+                          title={`${day.date}: ${day.count} activity`}
+                        />
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default UserProfile;

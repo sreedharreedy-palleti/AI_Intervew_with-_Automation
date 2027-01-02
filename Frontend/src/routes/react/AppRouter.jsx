@@ -21,6 +21,7 @@ import AdminLogin from "../../auth/pages/react/AdminLogin";
 import CourseCatalog from "../../user/pages/react/CourseCatalog";
 import CourseDetail from "../../user/pages/react/CourseDetail";
 import MyEnrollments from "../../user/pages/react/MyEnrollments";
+import UserProfile from "../../user/pages/react/UserProfile";
 
 // 3. AI Assignment Dedicated Proctored Examination Pages (from root ai_assignment/frontend)
 import AssignmentView from "@assignment/pages/react/AssignmentView";
@@ -91,6 +92,14 @@ const AppRouter = () => {
           element={
             <ProtectedRoute>
               <MyEnrollments />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <UserProfile />
             </ProtectedRoute>
           }
         />

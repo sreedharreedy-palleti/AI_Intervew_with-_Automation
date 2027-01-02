@@ -1,0 +1,330 @@
+.profile-page {
+  padding: 1.75rem 0 3.5rem;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.profile-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.profile-card {
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.profile-avatar-lg {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+}
+
+.profile-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.profile-email {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  word-break: break-all;
+  margin-top: 2px;
+}
+
+.profile-rank {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin-top: 0.45rem;
+}
+
+.profile-rank strong {
+  color: #38bdf8;
+}
+
+.profile-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 0.9rem;
+  font-size: 0.83rem;
+  color: #cbd5e1;
+}
+
+.profile-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.profile-section-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 0.85rem;
+}
+
+.profile-stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.profile-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
+.profile-stat-row span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.profile-stat-val {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.profile-skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.profile-skill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.profile-skill-chip {
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: #c7d2fe;
+  font-weight: 600;
+}
+
+.profile-skill-count {
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
+.profile-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.profile-rating-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.profile-kpi-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+.profile-kpi-label {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.profile-kpi-val {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #fff;
+  margin-top: 2px;
+}
+
+.profile-kpi-val--accent {
+  color: #38bdf8;
+}
+
+.profile-trend-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 76px;
+  padding-top: 0.5rem;
+}
+
+.profile-trend-bar {
+  flex: 1;
+  min-width: 10px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, #f59e0b 0%, rgba(245, 158, 11, 0.35) 100%);
+  transition: opacity 0.15s ease;
+}
+
+.profile-mid-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.15rem;
+}
+
+.profile-ring-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.profile-ring-circle {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #0f172a 56%, transparent 57%),
+    conic-gradient(#10b981 0deg 140deg, #38bdf8 140deg 260deg, #6366f1 260deg 360deg);
+  flex-shrink: 0;
+}
+
+.profile-ring-num {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.profile-ring-sub {
+  font-size: 0.7rem;
+  color: #34d399;
+  font-weight: 600;
+}
+
+.profile-tier-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 160px;
+}
+
+.profile-tier-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.48rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.8rem;
+}
+
+.profile-tier-label--emerald { color: #34d399; font-weight: 700; }
+.profile-tier-label--cyan { color: #38bdf8; font-weight: 700; }
+.profile-tier-label--indigo { color: #a5b4fc; font-weight: 700; }
+
+.profile-badges-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.profile-badge-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #e0e7ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.profile-heatmap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.profile-heatmap-meta {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.profile-heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.profile-heatmap-col {
+  display: grid;
+  grid-template-rows: repeat(7, 12px);
+  gap: 4px;
+}
+
+.profile-heat-cell {
+  width: 100%;
+  height: 12px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.profile-heat-cell--1 { background: #166534; }
+.profile-heat-cell--2 { background: #16a34a; }
+.profile-heat-cell--3 { background: #22c55e; }
+
+.profile-empty-note {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+@media (max-width: 960px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+  .profile-mid-grid {
+    grid-template-columns: 1fr;
+  }
+}
