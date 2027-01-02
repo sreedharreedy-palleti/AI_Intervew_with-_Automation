@@ -320,3 +320,38 @@
   color: #f8fafc;
   font-weight: 700;
 }
+
+.ats-breakdown-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ats-breakdown-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ats-breakdown-pct {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.ats-breakdown-missing {
+  font-size: 0.7rem;
+  color: #fbbf24;
+}
+
+.ats-breakdown-ok {
+  font-size: 0.7rem;
+  color: #34d399;
+}

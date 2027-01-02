@@ -251,40 +251,41 @@ const CourseEnrollModal = ({ isOpen, onClose, course, job = null, onEnrollSucces
 
               {result.score_breakdown && (
                 <div className="ats-breakdown-grid">
-                  <div className="ats-breakdown-item">
-                    <span>Keywords</span>
-                    <span className="ats-breakdown-val">{result.score_breakdown.keyword_matching_25 ?? 0}/25</span>
-                  </div>
-                  <div className="ats-breakdown-item">
-                    <span>Tech Skills</span>
-                    <span className="ats-breakdown-val">{result.score_breakdown.technical_skills_20 ?? 0}/20</span>
-                  </div>
-                  <div className="ats-breakdown-item">
-                    <span>Experience</span>
-                    <span className="ats-breakdown-val">{result.score_breakdown.experience_internships_15 ?? 0}/15</span>
-                  </div>
-                  <div className="ats-breakdown-item">
-                    <span>Projects</span>
-                    <span className="ats-breakdown-val">{result.score_breakdown.projects_practical_15 ?? 0}/15</span>
-                  </div>
-                  <div className="ats-breakdown-item">
-                    <span>Education</span>
-                    <span className="ats-breakdown-val">{result.score_breakdown.education_qualifications_10 ?? 0}/10</span>
-                  </div>
-                  <div className="ats-breakdown-item">
-                    <span>Formatting</span>
-                    <span className="ats-breakdown-val">{result.score_breakdown.resume_formatting_10 ?? 0}/10</span>
-                  </div>
-                  <div className="ats-breakdown-item">
-                    <span>Structure</span>
-                    <span className="ats-breakdown-val">{result.score_breakdown.resume_structure_5 ?? 0}/5</span>
-                  </div>
+                  {[
+                    { label: 'Keywords', val: result.score_breakdown.keyword_matching_25 ?? 0, max: 25, hint: 'Add role/course keywords' },
+                    { label: 'Tech Skills', val: result.score_breakdown.technical_skills_20 ?? 0, max: 20, hint: 'Add required tech stack' },
+                    { label: 'Experience', val: result.score_breakdown.experience_internships_15 ?? 0, max: 15, hint: 'Add internships / duration' },
+                    { label: 'Projects', val: result.score_breakdown.projects_practical_15 ?? 0, max: 15, hint: 'Add projects & metrics' },
+                    { label: 'Education', val: result.score_breakdown.education_qualifications_10 ?? 0, max: 10, hint: 'Add degree / branch / CGPA' },
+                    { label: 'Formatting', val: result.score_breakdown.resume_formatting_10 ?? 0, max: 10, hint: 'Fix margins & layout' },
+                    { label: 'Structure', val: result.score_breakdown.resume_structure_5 ?? 0, max: 5, hint: 'Add missing sections' },
+                  ].map((cat) => {
+                    const numVal = Number(cat.val) || 0;
+                    const pct = Math.round((numVal / cat.max) * 100);
+                    const missingPts = Number((cat.max - numVal).toFixed(1));
+                    return (
+                      <div key={cat.label} className="ats-breakdown-card">
+                        <div className="ats-breakdown-top">
+                          <span>{cat.label}</span>
+                          <span className="ats-breakdown-val">{numVal}/{cat.max} ({pct}%)</span>
+                        </div>
+                        {missingPts > 0 ? (
+                          <span className="ats-breakdown-missing">
+                            Missing {missingPts} pts — {cat.hint}
+                          </span>
+                        ) : (
+                          <span className="ats-breakdown-ok">Complete (100%)</span>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>
           )}
 
-          {/* Interview Scheduling Notice: Admin will assign interview date & time */}
+          {/* Interview Scheduling Notice: Only for shortlisted course enrollments */}
+          {!isJobMode && result.status === 'shortlisted' && (
           <div
             className="course-enroll-modal-s12" 
           >
@@ -298,6 +299,7 @@ const CourseEnrollModal = ({ isOpen, onClose, course, job = null, onEnrollSucces
               </p>
             </div>
           </div>
+          )}
 
           {/* Action Buttons */}
           <div className="course-enroll-modal-s16" >
