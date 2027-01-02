@@ -8,6 +8,7 @@ import Card from "../../../components/common/react/Card";
 import Badge from "../../../components/common/react/Badge";
 import Button from "../../../components/common/react/Button";
 import AdminSkeleton from "../../../components/common/react/AdminSkeleton";
+import Modal from "../../../components/common/react/Modal";
 import CourseEnrollModal from "../../enrollment/react/CourseEnrollModal";
 import {
   BookOpen,
@@ -33,6 +34,7 @@ const CourseCatalog = () => {
   const [jobsLoading, setJobsLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCourseForEnroll, setSelectedCourseForEnroll] = useState(null);
+  const [authPromptCourse, setAuthPromptCourse] = useState(null);
 
   const { isAuthenticated } = useAuth();
   const toast = useToast();
@@ -313,7 +315,12 @@ const CourseCatalog = () => {
             {filteredCourses.map((course) => (
               <Card
                 key={course.id}
-                className="course-catalog-s14" 
+                className="course-catalog-s14 course-card-clickable"
+                onClick={() => {
+                  if (!isAuthenticated) {
+                    setAuthPromptCourse(course);
+                  }
+                }}
               >
                 {/* Course Header */}
                 <div>
@@ -364,20 +371,28 @@ const CourseCatalog = () => {
                   </div>
 
                   {/* Actions */}
-                  <div className="course-catalog-s20" >
-                    <Link
-                      to={`/courses/${course.id}`}
-                      className="btn btn-secondary btn-sm course-catalog-s21"
-                     
-                    >
-                      <span>Details</span>
-                    </Link>
+                  <div className="course-catalog-s20" onClick={(e) => e.stopPropagation()}>
+                    {isAuthenticated ? (
+                      <Link
+                        to={`/courses/${course.id}`}
+                        className="btn btn-secondary btn-sm course-catalog-s21"
+                      >
+                        <span>Details</span>
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setAuthPromptCourse(course)}
+                        className="btn btn-secondary btn-sm course-catalog-s21"
+                      >
+                        <span>Details</span>
+                      </button>
+                    )}
 
                     {course.is_enrolled ? (
                       <Link
                         to="/my-enrollments"
                         className="btn btn-outline btn-sm course-catalog-s22"
-                       
                       >
                         <CheckCircle size={14} />
                         <span>View Status</span>
@@ -386,8 +401,14 @@ const CourseCatalog = () => {
                       <Button
                         variant="primary"
                         size="sm"
-                        className="course-catalog-s23" 
-                        onClick={() => setSelectedCourseForEnroll(course)}
+                        className="course-catalog-s23"
+                        onClick={() => {
+                          if (!isAuthenticated) {
+                            setAuthPromptCourse(course);
+                          } else {
+                            setSelectedCourseForEnroll(course);
+                          }
+                        }}
                         icon={<Sparkles size={14} />}
                       >
                         Apply with Resume
@@ -399,6 +420,41 @@ const CourseCatalog = () => {
             ))}
           </div>
         )}
+
+      {/* Login / Register Prompt Modal for Guests */}
+      <Modal
+        isOpen={Boolean(authPromptCourse)}
+        onClose={() => setAuthPromptCourse(null)}
+        title="Sign In or Register to Continue"
+        maxWidth="440px"
+      >
+        <div className="auth-prompt-body">
+          <p className="auth-prompt-desc">
+            Please login or register an account to access{' '}
+            <strong>{authPromptCourse?.title || 'this course'}</strong> and apply with your resume.
+          </p>
+          <div className="auth-prompt-actions">
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setAuthPromptCourse(null);
+                navigate('/login');
+              }}
+            >
+              Login
+            </Button>
+            <Button
+              variant="primary"
+              onClick={() => {
+                setAuthPromptCourse(null);
+                navigate('/register');
+              }}
+            >
+              Register
+            </Button>
+          </div>
+        </div>
+      </Modal>
 
         {/* Modal for AI ATS Enrollment */}
         {selectedCourseForEnroll && (
