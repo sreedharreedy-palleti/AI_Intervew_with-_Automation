@@ -23,6 +23,8 @@ import {
   Sparkles,
   CheckCircle,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import "../css/CourseCatalog.css";
 
@@ -32,6 +34,7 @@ const CourseCatalog = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [jobs, setJobs] = useState([]);
   const [jobsLoading, setJobsLoading] = useState(false);
+  const [jobsPage, setJobsPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCourseForEnroll, setSelectedCourseForEnroll] = useState(null);
   const [authPromptCourse, setAuthPromptCourse] = useState(null);
@@ -70,7 +73,8 @@ const CourseCatalog = () => {
     setJobsLoading(true);
     try {
       const term = (queryText || '').trim() || 'react';
-      const res = await jobsApi.getJobs({ search: term, limit: 24 });
+      const res = await jobsApi.getJobs({ search: term, limit: 90 });
+      setJobsPage(1);
       setJobs(res?.jobs || []);
     } catch (err) {
       toast.error(err.message || 'Failed to load live jobs');
@@ -105,6 +109,8 @@ const CourseCatalog = () => {
     }
   };
 
+  const JOBS_PER_PAGE = 9;
+
   const filteredJobs = jobs.filter((job) => {
     if (!searchQuery.trim()) return true;
     const q = searchQuery.toLowerCase();
@@ -115,6 +121,27 @@ const CourseCatalog = () => {
       (job.tags || []).some((t) => String(t).toLowerCase().includes(q))
     );
   });
+
+  const totalJobPages = Math.max(1, Math.ceil(filteredJobs.length / JOBS_PER_PAGE));
+  const safeJobsPage = Math.min(jobsPage, totalJobPages);
+  const paginatedJobs = filteredJobs.slice(
+    (safeJobsPage - 1) * JOBS_PER_PAGE,
+    safeJobsPage * JOBS_PER_PAGE
+  );
+
+  const getJobPageNumbers = () => {
+    if (totalJobPages <= 5) {
+      return Array.from({ length: totalJobPages }, (_, i) => i + 1);
+    }
+    const pages = [1];
+    if (safeJobsPage > 3) pages.push('...');
+    const start = Math.max(2, safeJobsPage - 1);
+    const end = Math.min(totalJobPages - 1, safeJobsPage + 1);
+    for (let i = start; i <= end; i++) pages.push(i);
+    if (safeJobsPage < totalJobPages - 2) pages.push('...');
+    pages.push(totalJobPages);
+    return pages;
+  };
 
   // Filter courses by search
   const filteredCourses = courses.filter((course) => {
@@ -235,8 +262,9 @@ const CourseCatalog = () => {
               </p>
             </div>
           ) : (
+          <>
             <div className="grid-cards">
-              {filteredJobs.map((job) => {
+              {paginatedJobs.map((job) => {
                 const basicSummary =
                   job.tags && job.tags.length > 0
                     ? job.tags.slice(0, 5).join(', ')
@@ -318,6 +346,50 @@ const CourseCatalog = () => {
                 );
               })}
             </div>
+
+            {totalJobPages > 1 && (
+              <div className="jobs-pagination-wrap">
+                <div className="jobs-pagination-bar">
+                  <button
+                    type="button"
+                    className="jobs-page-btn"
+                    disabled={safeJobsPage <= 1}
+                    onClick={() => setJobsPage((p) => Math.max(1, p - 1))}
+                    aria-label="Previous jobs page"
+                  >
+                    <ChevronLeft size={16} />
+                  </button>
+
+                  {getJobPageNumbers().map((item, idx) =>
+                    item === '...' ? (
+                      <span key={`el-${idx}`} className="jobs-page-ellipsis">
+                        ...
+                      </span>
+                    ) : (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => setJobsPage(item)}
+                        className={`jobs-page-btn ${safeJobsPage === item ? 'jobs-page-btn--active' : ''}`}
+                      >
+                        {item}
+                      </button>
+                    )
+                  )}
+
+                  <button
+                    type="button"
+                    className="jobs-page-btn"
+                    disabled={safeJobsPage >= totalJobPages}
+                    onClick={() => setJobsPage((p) => Math.min(totalJobPages, p + 1))}
+                    aria-label="Next jobs page"
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
+              </div>
+            )}
+          </>
           )
         ) : isLoading ? (
           <AdminSkeleton variant="cards" showHeader={false} metricsCount={0} showFilterBar={false} rows={3} />
