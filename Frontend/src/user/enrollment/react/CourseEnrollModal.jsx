@@ -318,7 +318,8 @@ const CourseEnrollModal = ({ isOpen, onClose, course, job = null, onEnrollSucces
               <Sparkles size={20} color="#818cf8" />
               <div className="course-enroll-modal-s26" >
                 Your resume will be parsed and evaluated using Gemini AI against{' '}
-                <strong>{course.title}</strong> prerequisites.
+                <strong>{isJobMode ? job?.title : course?.title}</strong>{' '}
+                {isJobMode ? 'requirements' : 'prerequisites'}.
               </div>
             </div>
           )}
