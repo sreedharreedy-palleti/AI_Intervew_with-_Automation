@@ -252,30 +252,27 @@ const CourseEnrollModal = ({ isOpen, onClose, course, job = null, onEnrollSucces
               {result.score_breakdown && (
                 <div className="ats-breakdown-grid">
                   {[
-                    { label: 'Keywords', val: result.score_breakdown.keyword_matching_25 ?? 0, max: 25, hint: 'Add role/course keywords' },
-                    { label: 'Tech Skills', val: result.score_breakdown.technical_skills_20 ?? 0, max: 20, hint: 'Add required tech stack' },
-                    { label: 'Experience', val: result.score_breakdown.experience_internships_15 ?? 0, max: 15, hint: 'Add internships / duration' },
-                    { label: 'Projects', val: result.score_breakdown.projects_practical_15 ?? 0, max: 15, hint: 'Add projects & metrics' },
-                    { label: 'Education', val: result.score_breakdown.education_qualifications_10 ?? 0, max: 10, hint: 'Add degree / branch / CGPA' },
-                    { label: 'Formatting', val: result.score_breakdown.resume_formatting_10 ?? 0, max: 10, hint: 'Fix margins & layout' },
-                    { label: 'Structure', val: result.score_breakdown.resume_structure_5 ?? 0, max: 5, hint: 'Add missing sections' },
+                    { key: 'keywords', label: 'Keywords', val: result.score_breakdown.keyword_matching_25 ?? 0, max: 25, fallback: 'Role/course keywords' },
+                    { key: 'skills', label: 'Tech Skills', val: result.score_breakdown.technical_skills_20 ?? 0, max: 20, fallback: 'Required tech stack' },
+                    { key: 'experience', label: 'Experience', val: result.score_breakdown.experience_internships_15 ?? 0, max: 15, fallback: 'Work / internship details' },
+                    { key: 'projects', label: 'Projects', val: result.score_breakdown.projects_practical_15 ?? 0, max: 15, fallback: 'Project tech & metrics' },
+                    { key: 'education', label: 'Education', val: result.score_breakdown.education_qualifications_10 ?? 0, max: 10, fallback: 'Degree / branch / CGPA' },
+                    { key: 'formatting', label: 'Formatting', val: result.score_breakdown.resume_formatting_10 ?? 0, max: 10, fallback: 'Margins & bullet layout' },
+                    { key: 'structure', label: 'Structure', val: result.score_breakdown.resume_structure_5 ?? 0, max: 5, fallback: 'Core resume sections' },
                   ].map((cat) => {
                     const numVal = Number(cat.val) || 0;
                     const pct = Math.round((numVal / cat.max) * 100);
-                    const missingPts = Number((cat.max - numVal).toFixed(1));
+                    const detailText = result.score_breakdown.category_missing?.[cat.key] || cat.fallback;
+                    const isComplete = pct >= 100;
                     return (
                       <div key={cat.label} className="ats-breakdown-card">
                         <div className="ats-breakdown-top">
                           <span>{cat.label}</span>
                           <span className="ats-breakdown-val">{numVal}/{cat.max} ({pct}%)</span>
                         </div>
-                        {missingPts > 0 ? (
-                          <span className="ats-breakdown-missing">
-                            Missing {missingPts} pts — {cat.hint}
-                          </span>
-                        ) : (
-                          <span className="ats-breakdown-ok">Complete (100%)</span>
-                        )}
+                        <span className={isComplete ? 'ats-breakdown-ok' : 'ats-breakdown-missing'}>
+                          {isComplete ? detailText : `Missing: ${detailText}`}
+                        </span>
                       </div>
                     );
                   })}
