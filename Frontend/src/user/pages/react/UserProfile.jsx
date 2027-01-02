@@ -292,34 +292,51 @@ const UserProfile = () => {
               </div>
             </div>
 
-            {/* Bottom Activity Heatmap */}
+            {/* Bottom Performance Graph from Completed AI Assignments & AI Interviews */}
             <div className="profile-card">
               <div className="profile-heatmap-header">
                 <div className="profile-section-title" style={{ marginBottom: 0 }}>
-                  {profile.total_submissions} submissions &amp; applications
+                  AI Assignment &amp; AI Interview Performance Graph
                 </div>
-                <div className="profile-heatmap-meta">
-                  Active days: <strong>{profile.active_days}</strong>
+                <div className="profile-graph-legend">
+                  <span className="profile-legend-item">
+                    <span className="profile-legend-dot profile-legend-dot--assignment" />
+                    AI Assignment ({profile.completed_exams})
+                  </span>
+                  <span className="profile-legend-item">
+                    <span className="profile-legend-dot profile-legend-dot--interview" />
+                    AI Interview ({profile.completed_interviews})
+                  </span>
                 </div>
               </div>
 
-              <div className="profile-heatmap-grid">
-                {weeks.map((week, wIdx) => (
-                  <div key={wIdx} className="profile-heatmap-col">
-                    {week.map((day) => {
-                      const lvl =
-                        day.count >= 3 ? 'profile-heat-cell--3' : day.count === 2 ? 'profile-heat-cell--2' : day.count === 1 ? 'profile-heat-cell--1' : '';
-                      return (
-                        <div
-                          key={day.date}
-                          className={`profile-heat-cell ${lvl}`}
-                          title={`${day.date}: ${day.count} activity`}
-                        />
-                      );
-                    })}
-                  </div>
-                ))}
-              </div>
+              {profile.assessment_graph && profile.assessment_graph.length > 0 ? (
+                <div className="profile-chart-bars">
+                  {profile.assessment_graph.map((pt, idx) => {
+                    const isInterview = pt.type === 'AI Interview';
+                    const pct = Math.max(8, Math.min(100, Number(pt.score) || 0));
+                    return (
+                      <div key={idx} className="profile-chart-col" title={`${pt.type}: ${pt.title} (${pt.score}%)`}>
+                        <span className="profile-chart-score">{pt.score}%</span>
+                        <div className="profile-chart-track">
+                          <div
+                            className={`profile-chart-fill ${
+                              isInterview ? 'profile-chart-fill--interview' : 'profile-chart-fill--assignment'
+                            }`}
+                            style={{ height: `${pct}%` }}
+                          />
+                        </div>
+                        <span className="profile-chart-label">{pt.title}</span>
+                        <span className="profile-chart-date">{pt.type}{pt.date ? ` • ${pt.date}` : ''}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p className="profile-empty-note">
+                  Complete an AI Assignment or AI Interview to generate your performance graph.
+                </p>
+              )}
             </div>
           </main>
         </div>
