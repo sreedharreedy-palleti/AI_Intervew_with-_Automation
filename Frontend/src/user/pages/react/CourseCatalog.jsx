@@ -274,21 +274,33 @@ const CourseCatalog = () => {
                     </div>
 
                     <div className="course-catalog-s20">
-                      <a
-                        href={job.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="course-catalog-s21"
-                      >
+                      {isAuthenticated ? (
+                        <a
+                          href={job.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="course-catalog-s21"
+                        >
+                          <Button
+                            variant="primary"
+                            fullWidth
+                            size="sm"
+                            icon={<ExternalLink size={14} />}
+                          >
+                            Apply / View Job
+                          </Button>
+                        </a>
+                      ) : (
                         <Button
                           variant="primary"
                           fullWidth
                           size="sm"
                           icon={<ExternalLink size={14} />}
+                          onClick={() => setAuthPromptCourse({ title: job.title })}
                         >
                           Apply / View Job
                         </Button>
-                      </a>
+                      )}
                     </div>
                   </div>
                 </Card>
