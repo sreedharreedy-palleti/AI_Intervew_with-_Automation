@@ -11,13 +11,14 @@ const Button = ({
   disabled = false,
   icon = null,
   block = false,
+  fullWidth = false,
   className = '',
   onClick,
   ...props
 }) => {
   const variantClass = `btn-${variant}`;
   const sizeClass = size === 'sm' ? 'btn-sm' : size === 'lg' ? 'btn-lg' : '';
-  const blockClass = block ? 'btn-block' : '';
+  const blockClass = block || fullWidth ? 'btn-block' : '';
 
   return (
     <button
