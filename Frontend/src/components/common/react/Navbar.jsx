@@ -93,7 +93,12 @@ const Navbar = () => {
                 <div
                   className="navbar-s9" style={{ background: isAdmin ? '#8b5cf6' : '#6366f1' }}
                 >
-                  {user?.name ? user.name[0].toUpperCase() : <User size={14} />}
+                  {user?.name ? (() => {
+                    const parts = user.name.trim().split(/\s+/).filter(Boolean);
+                    if (parts.length === 0) return <User size={14} />;
+                    if (parts.length === 1) return parts[0][0].toUpperCase();
+                    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+                  })() : <User size={14} />}
                 </div>
                 <div className="navbar-s10" >
                   <span className="navbar-s11" >
