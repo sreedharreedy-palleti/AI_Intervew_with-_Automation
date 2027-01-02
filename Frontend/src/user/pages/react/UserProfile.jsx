@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { courseApi } from '../../../api/courseApi';
+import { useAuth } from '../../../hooks/useAuth';
 import { useToast } from '../../../hooks/useToast';
 import AdminSkeleton from '../../../components/common/react/AdminSkeleton';
 import Button from '../../../components/common/react/Button';
@@ -20,22 +21,76 @@ import '../css/UserProfile.css';
 const UserProfile = () => {
   const [profile, setProfile] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const { user } = useAuth();
   const toast = useToast();
 
   useEffect(() => {
+    let cancelled = false;
     const loadProfile = async () => {
       setIsLoading(true);
       try {
         const data = await courseApi.getProfile();
-        setProfile(data);
+        if (!cancelled) setProfile(data);
       } catch (err) {
-        toast.error(err.message || 'Failed to load candidate profile');
+        // Fallback: build profile from courses + current auth user if /profile is not yet deployed
+        try {
+          const courses = await courseApi.getCourses();
+          const enrolled = (courses || []).filter((c) => c.is_enrolled);
+          const scores = enrolled
+            .map((c) => c.ats_score)
+            .filter((s) => typeof s === 'number');
+          const avgAts = scores.length
+            ? Number((scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1))
+            : 0;
+          const bestAts = scores.length ? Math.max(...scores) : 0;
+          const shortlisted = enrolled.filter((c) => c.application_status === 'shortlisted').length;
+          const completedExams = enrolled.filter((c) => c.assignment_status === 'submitted').length;
+          const completedInterviews = enrolled.filter((c) => c.interview_status === 'completed').length;
+
+          if (!cancelled) {
+            setProfile({
+              name: user?.name || user?.email?.split('@')[0] || 'Candidate',
+              email: user?.email || '',
+              role: user?.role || 'user',
+              college: 'Candidate Profile',
+              year: '',
+              joined_at: '',
+              total_candidates: 1,
+              avg_ats_score: avgAts,
+              best_ats_score: bestAts,
+              shortlisted_count: shortlisted,
+              course_applications_count: enrolled.length,
+              job_applications_count: 0,
+              completed_exams: completedExams,
+              total_exams: shortlisted,
+              avg_exam_score: 0,
+              completed_interviews: completedInterviews,
+              total_interviews: 0,
+              total_submissions: enrolled.length + completedExams + completedInterviews,
+              active_days: enrolled.length > 0 ? 1 : 0,
+              badges: shortlisted > 0 ? [{ id: 'shortlisted', label: 'ATS Shortlisted', tier: 'success' }] : [],
+              top_skills: [],
+              ats_history: enrolled.map((c) => ({
+                title: c.title,
+                ats_score: c.ats_score || 0,
+                status: c.application_status || 'pending',
+              })),
+              heatmap: [],
+            });
+          }
+        } catch (fallbackErr) {
+          if (!cancelled) toast.error(err.message || 'Failed to load candidate profile');
+        }
       } finally {
-        setIsLoading(false);
+        if (!cancelled) setIsLoading(false);
       }
     };
     loadProfile();
-  }, [toast]);
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const getInitials = (name) => {
     const parts = (name || '').trim().split(/\s+/).filter(Boolean);
