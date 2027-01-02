@@ -19,4 +19,35 @@ export const jobsApi = {
     });
     return res.data;
   },
+
+  applyWithResume: async ({
+    slug,
+    jobTitle,
+    companyName,
+    jobDescription,
+    jobTags,
+    fullName,
+    dob,
+    college,
+    year,
+    resumeFile,
+  }) => {
+    const formData = new FormData();
+    formData.append('slug', slug || '');
+    formData.append('job_title', jobTitle || '');
+    formData.append('company_name', companyName || '');
+    formData.append('job_description', jobDescription || '');
+    formData.append('job_tags', Array.isArray(jobTags) ? jobTags.join(', ') : (jobTags || ''));
+    formData.append('full_name', fullName);
+    formData.append('dob', dob);
+    formData.append('college', college);
+    formData.append('year', year);
+    formData.append('resume', resumeFile);
+
+    const res = await apiClient.post(API_ROUTES.JOBS_APPLY, formData, {
+      headers: { 'Content-Type': undefined },
+      timeout: 180000,
+    });
+    return res.data;
+  },
 };

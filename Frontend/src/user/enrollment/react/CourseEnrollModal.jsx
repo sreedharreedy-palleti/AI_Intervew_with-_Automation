@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { courseApi } from "../../services/courseApi";
+import { jobsApi } from "../../../api/jobsApi";
 import { useAuth } from "../../../hooks/useAuth";
 import { useToast } from "../../../hooks/useToast";
 import Modal from "../../../components/common/react/Modal";
@@ -24,7 +25,8 @@ import {
 } from 'lucide-react';
 import "../css/CourseEnrollModal.css";
 
-const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
+const CourseEnrollModal = ({ isOpen, onClose, course, job = null, onEnrollSuccess }) => {
+  const isJobMode = Boolean(job);
   const { user, isAuthenticated } = useAuth();
   const [formData, setFormData] = useState({
     fullName: '',
@@ -73,7 +75,7 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
       return;
     }
 
-    if (course.is_enrolled || isAlreadyEnrolled) {
+    if (!isJobMode && (course?.is_enrolled || isAlreadyEnrolled)) {
       setError('You are already enrolled in this course track. Re-enrollment is not allowed.');
       return;
     }
@@ -87,13 +89,26 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
     setError('');
 
     try {
-      const res = await courseApi.enrollWithResume(course.id, {
-        fullName: formData.fullName,
-        dob: formData.dob,
-        college: formData.college,
-        year: formData.year,
-        resumeFile,
-      });
+      const res = isJobMode
+        ? await jobsApi.applyWithResume({
+            slug: job.slug,
+            jobTitle: job.title,
+            companyName: job.company_name,
+            jobDescription: job.description,
+            jobTags: job.tags,
+            fullName: formData.fullName,
+            dob: formData.dob,
+            college: formData.college,
+            year: formData.year,
+            resumeFile,
+          })
+        : await courseApi.enrollWithResume(course.id, {
+            fullName: formData.fullName,
+            dob: formData.dob,
+            college: formData.college,
+            year: formData.year,
+            resumeFile,
+          });
 
       setResult(res);
       if (res.status === 'shortlisted') {
@@ -122,10 +137,10 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
     onClose();
   };
 
-  if (!course) return null;
+  if (!course && !job) return null;
 
   const isAlreadyEnrolled =
-    Boolean(course.is_enrolled) ||
+    Boolean(course?.is_enrolled) ||
     error.toLowerCase().includes('already enrolled') ||
     error.toLowerCase().includes('already submitted') ||
     error.toLowerCase().includes('already being processed') ||
@@ -135,7 +150,7 @@ const CourseEnrollModal = ({ isOpen, onClose, course, onEnrollSuccess }) => {
     <Modal
       isOpen={isOpen}
       onClose={handleReset}
-      title={result ? 'AI ATS Evaluation Report' : `Enroll in ${course.title}`}
+      title={result ? 'AI ATS Evaluation Report' : isJobMode ? `Apply for ${job.title}` : `Enroll in ${course.title}`}
       maxWidth={result ? '640px' : '560px'}
     >
       {/* If evaluation result received, display AI ATS Screen */}

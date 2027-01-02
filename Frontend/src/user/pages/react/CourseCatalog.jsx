@@ -36,6 +36,7 @@ const CourseCatalog = () => {
   const [selectedCourseForEnroll, setSelectedCourseForEnroll] = useState(null);
   const [authPromptCourse, setAuthPromptCourse] = useState(null);
   const [selectedJobDetail, setSelectedJobDetail] = useState(null);
+  const [selectedJobForApply, setSelectedJobForApply] = useState(null);
 
   const { isAuthenticated } = useAuth();
   const toast = useToast();
@@ -296,33 +297,21 @@ const CourseCatalog = () => {
                           <span>Details</span>
                         </button>
 
-                        {isAuthenticated ? (
-                          <a
-                            href={job.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="course-catalog-s22"
-                          >
-                            <Button
-                              variant="primary"
-                              fullWidth
-                              size="sm"
-                              icon={<ExternalLink size={14} />}
-                            >
-                              Apply / View Job
-                            </Button>
-                          </a>
-                        ) : (
-                          <Button
-                            variant="primary"
-                            size="sm"
-                            className="course-catalog-s23"
-                            icon={<ExternalLink size={14} />}
-                            onClick={() => setAuthPromptCourse({ title: job.title })}
-                          >
-                            Apply / View Job
-                          </Button>
-                        )}
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          className="course-catalog-s23"
+                          icon={<Sparkles size={14} />}
+                          onClick={() => {
+                            if (!isAuthenticated) {
+                              setAuthPromptCourse({ title: job.title });
+                            } else {
+                              setSelectedJobForApply(job);
+                            }
+                          }}
+                        >
+                          Apply with Resume
+                        </Button>
                       </div>
                     </div>
                   </Card>
@@ -561,15 +550,17 @@ const CourseCatalog = () => {
               <Button variant="secondary" onClick={() => setSelectedJobDetail(null)}>
                 Close
               </Button>
-              <a
-                href={selectedJobDetail.url}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Button
+                variant="primary"
+                icon={<Sparkles size={14} />}
+                onClick={() => {
+                  const targetJob = selectedJobDetail;
+                  setSelectedJobDetail(null);
+                  setSelectedJobForApply(targetJob);
+                }}
               >
-                <Button variant="primary" icon={<ExternalLink size={14} />}>
-                  Apply Now
-                </Button>
-              </a>
+                Apply with Resume
+              </Button>
             </div>
           </div>
         )}
@@ -609,6 +600,15 @@ const CourseCatalog = () => {
           </div>
         </div>
       </Modal>
+
+        {/* Modal for AI ATS Job Application */}
+        {selectedJobForApply && (
+          <CourseEnrollModal
+            isOpen={!!selectedJobForApply}
+            onClose={() => setSelectedJobForApply(null)}
+            job={selectedJobForApply}
+          />
+        )}
 
         {/* Modal for AI ATS Enrollment */}
         {selectedCourseForEnroll && (

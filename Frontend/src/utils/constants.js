@@ -28,6 +28,7 @@ export const API_ROUTES = {
 
   // Live Jobs (Arbeitnow via Backend)
   JOBS_LIST: '/api/v1/jobs',
+  JOBS_APPLY: '/api/v1/jobs/apply',
   JOB_DETAIL: (slug) => `/api/v1/jobs/${slug}`,
 
   // Admin Courses & Enrollments
