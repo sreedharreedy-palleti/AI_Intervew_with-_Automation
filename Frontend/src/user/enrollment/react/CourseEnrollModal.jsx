@@ -229,6 +229,61 @@ const CourseEnrollModal = ({ isOpen, onClose, course, job = null, onEnrollSucces
             </div>
           )}
 
+          {/* Resume Explanation, Missing Items List & 100-Point Breakdown */}
+          {(result.recommendation || (result.missing_resume_items && result.missing_resume_items.length > 0) || result.score_breakdown) && (
+            <div className="ats-explanation-box">
+              <div className="ats-explanation-title">
+                <FileText size={16} />
+                <span>Resume Evaluation Explanation &amp; Missing Checklist</span>
+              </div>
+
+              {result.recommendation && (
+                <p className="ats-explanation-text">{result.recommendation}</p>
+              )}
+
+              {result.missing_resume_items && result.missing_resume_items.length > 0 && (
+                <ul className="ats-missing-list">
+                  {result.missing_resume_items.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              )}
+
+              {result.score_breakdown && (
+                <div className="ats-breakdown-grid">
+                  <div className="ats-breakdown-item">
+                    <span>Keywords</span>
+                    <span className="ats-breakdown-val">{result.score_breakdown.keyword_matching_25 ?? 0}/25</span>
+                  </div>
+                  <div className="ats-breakdown-item">
+                    <span>Tech Skills</span>
+                    <span className="ats-breakdown-val">{result.score_breakdown.technical_skills_20 ?? 0}/20</span>
+                  </div>
+                  <div className="ats-breakdown-item">
+                    <span>Experience</span>
+                    <span className="ats-breakdown-val">{result.score_breakdown.experience_internships_15 ?? 0}/15</span>
+                  </div>
+                  <div className="ats-breakdown-item">
+                    <span>Projects</span>
+                    <span className="ats-breakdown-val">{result.score_breakdown.projects_practical_15 ?? 0}/15</span>
+                  </div>
+                  <div className="ats-breakdown-item">
+                    <span>Education</span>
+                    <span className="ats-breakdown-val">{result.score_breakdown.education_qualifications_10 ?? 0}/10</span>
+                  </div>
+                  <div className="ats-breakdown-item">
+                    <span>Formatting</span>
+                    <span className="ats-breakdown-val">{result.score_breakdown.resume_formatting_10 ?? 0}/10</span>
+                  </div>
+                  <div className="ats-breakdown-item">
+                    <span>Structure</span>
+                    <span className="ats-breakdown-val">{result.score_breakdown.resume_structure_5 ?? 0}/5</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Interview Scheduling Notice: Admin will assign interview date & time */}
           <div
             className="course-enroll-modal-s12" 
