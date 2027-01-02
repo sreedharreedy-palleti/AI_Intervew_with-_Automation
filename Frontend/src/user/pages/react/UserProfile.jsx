@@ -75,6 +75,24 @@ const UserProfile = () => {
                 ats_score: c.ats_score || 0,
                 status: c.application_status || 'pending',
               })),
+              assessment_graph: [
+                ...enrolled
+                  .filter((c) => c.assignment_status === 'submitted' || c.assignment_score != null)
+                  .map((c) => ({
+                    type: 'AI Assignment',
+                    title: c.title,
+                    score: c.assignment_score ?? 0,
+                    date: '',
+                  })),
+                ...enrolled
+                  .filter((c) => c.interview_status === 'completed' || c.interview_score != null)
+                  .map((c) => ({
+                    type: 'AI Interview',
+                    title: c.title,
+                    score: c.interview_score ?? 0,
+                    date: '',
+                  })),
+              ],
               heatmap: [],
             });
           }
