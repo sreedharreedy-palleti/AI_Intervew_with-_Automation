@@ -35,6 +35,7 @@ const CourseCatalog = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCourseForEnroll, setSelectedCourseForEnroll] = useState(null);
   const [authPromptCourse, setAuthPromptCourse] = useState(null);
+  const [selectedJobDetail, setSelectedJobDetail] = useState(null);
 
   const { isAuthenticated } = useAuth();
   const toast = useToast();
@@ -234,77 +235,99 @@ const CourseCatalog = () => {
             </div>
           ) : (
             <div className="grid-cards">
-              {filteredJobs.map((job) => (
-                <Card key={job.slug || job.url} className="course-catalog-s14">
-                  <div>
-                    <div className="course-catalog-s15">
-                      <Badge variant={job.remote ? 'success' : 'primary'}>
-                        {job.remote ? 'Remote' : 'Onsite / Hybrid'}
-                      </Badge>
-                      {job.job_types?.[0] && (
-                        <Badge variant="warning">{job.job_types[0]}</Badge>
-                      )}
+              {filteredJobs.map((job) => {
+                const basicSummary =
+                  job.tags && job.tags.length > 0
+                    ? job.tags.slice(0, 5).join(', ')
+                    : (job.description || '').slice(0, 110) + ((job.description || '').length > 110 ? '...' : '');
+                return (
+                  <Card
+                    key={job.slug || job.url}
+                    className="course-catalog-s14 course-card-clickable"
+                    onClick={() => {
+                      if (!isAuthenticated) {
+                        setAuthPromptCourse({ title: job.title });
+                      } else {
+                        setSelectedJobDetail(job);
+                      }
+                    }}
+                  >
+                    <div>
+                      <div className="course-catalog-s15">
+                        <Badge variant={job.remote ? 'success' : 'primary'}>
+                          {job.remote ? 'Remote' : 'Onsite'}
+                        </Badge>
+                        {job.job_types?.[0] && (
+                          <Badge variant="warning">{job.job_types[0]}</Badge>
+                        )}
+                      </div>
+
+                      <h3 className="course-catalog-s16">{job.title}</h3>
+
+                      <p className="course-catalog-s17">{basicSummary}</p>
                     </div>
 
-                    <h3 className="course-catalog-s16">{job.title}</h3>
-
-                    <p className="course-catalog-s17">{job.description}</p>
-
-                    {job.tags && job.tags.length > 0 && (
-                      <div className="job-tags-row">
-                        {job.tags.slice(0, 4).map((tag) => (
-                          <span key={tag} className="job-tag-chip">{tag}</span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div>
-                    <div className="course-catalog-s18">
-                      <div className="course-catalog-s19">
-                        <Building2 size={14} />
-                        <span>{job.company_name}</span>
-                      </div>
-                      {job.location && (
+                    <div>
+                      <div className="course-catalog-s18">
                         <div className="course-catalog-s19">
-                          <MapPin size={14} />
-                          <span>{job.location}</span>
+                          <Building2 size={14} color="var(--primary)" />
+                          <span>{job.company_name}</span>
                         </div>
-                      )}
-                    </div>
+                        {job.location && (
+                          <div className="course-catalog-s19">
+                            <MapPin size={14} color="#06b6d4" />
+                            <span>{job.location}</span>
+                          </div>
+                        )}
+                      </div>
 
-                    <div className="course-catalog-s20">
-                      {isAuthenticated ? (
-                        <a
-                          href={job.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="course-catalog-s21"
+                      <div className="course-catalog-s20" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!isAuthenticated) {
+                              setAuthPromptCourse({ title: job.title });
+                            } else {
+                              setSelectedJobDetail(job);
+                            }
+                          }}
+                          className="btn btn-secondary btn-sm course-catalog-s21"
                         >
+                          <span>Details</span>
+                        </button>
+
+                        {isAuthenticated ? (
+                          <a
+                            href={job.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="course-catalog-s22"
+                          >
+                            <Button
+                              variant="primary"
+                              fullWidth
+                              size="sm"
+                              icon={<ExternalLink size={14} />}
+                            >
+                              Apply / View Job
+                            </Button>
+                          </a>
+                        ) : (
                           <Button
                             variant="primary"
-                            fullWidth
                             size="sm"
+                            className="course-catalog-s23"
                             icon={<ExternalLink size={14} />}
+                            onClick={() => setAuthPromptCourse({ title: job.title })}
                           >
                             Apply / View Job
                           </Button>
-                        </a>
-                      ) : (
-                        <Button
-                          variant="primary"
-                          fullWidth
-                          size="sm"
-                          icon={<ExternalLink size={14} />}
-                          onClick={() => setAuthPromptCourse({ title: job.title })}
-                        >
-                          Apply / View Job
-                        </Button>
-                      )}
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </Card>
-              ))}
+                  </Card>
+                );
+              })}
             </div>
           )
         ) : isLoading ? (
@@ -432,6 +455,58 @@ const CourseCatalog = () => {
             ))}
           </div>
         )}
+
+      {/* Job Details Modal (Authenticated Users) */}
+      <Modal
+        isOpen={Boolean(selectedJobDetail)}
+        onClose={() => setSelectedJobDetail(null)}
+        title={selectedJobDetail?.title || 'Job Details'}
+        maxWidth="620px"
+      >
+        {selectedJobDetail && (
+          <div className="job-detail-modal-body">
+            <div className="job-detail-modal-meta">
+              <span className="course-catalog-s19">
+                <Building2 size={14} color="var(--primary)" />
+                <span>{selectedJobDetail.company_name}</span>
+              </span>
+              {selectedJobDetail.location && (
+                <span className="course-catalog-s19">
+                  <MapPin size={14} color="#06b6d4" />
+                  <span>{selectedJobDetail.location}</span>
+                </span>
+              )}
+              <Badge variant={selectedJobDetail.remote ? 'success' : 'primary'}>
+                {selectedJobDetail.remote ? 'Remote' : 'Onsite'}
+              </Badge>
+            </div>
+            {selectedJobDetail.tags && selectedJobDetail.tags.length > 0 && (
+              <div className="job-tags-row">
+                {selectedJobDetail.tags.map((tag) => (
+                  <span key={tag} className="job-tag-chip">{tag}</span>
+                ))}
+              </div>
+            )}
+            <div className="job-detail-modal-desc">
+              {selectedJobDetail.description}
+            </div>
+            <div className="auth-prompt-actions">
+              <Button variant="secondary" onClick={() => setSelectedJobDetail(null)}>
+                Close
+              </Button>
+              <a
+                href={selectedJobDetail.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button variant="primary" icon={<ExternalLink size={14} />}>
+                  Apply Now
+                </Button>
+              </a>
+            </div>
+          </div>
+        )}
+      </Modal>
 
       {/* Login / Register Prompt Modal for Guests */}
       <Modal
