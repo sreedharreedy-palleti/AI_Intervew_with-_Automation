@@ -487,8 +487,75 @@ const CourseCatalog = () => {
                 ))}
               </div>
             )}
-            <div className="job-detail-modal-desc">
-              {selectedJobDetail.description}
+            <div className="job-sections-container">
+              {selectedJobDetail.sections ? (
+                <>
+                  {selectedJobDetail.sections.about?.length > 0 && (
+                    <div className="job-section-card">
+                      <div className="job-section-heading">About</div>
+                      <div className="job-section-list">
+                        {selectedJobDetail.sections.about.map((line, i) => (
+                          <p key={i}>{line}</p>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {selectedJobDetail.sections.skills?.length > 0 && (
+                    <div className="job-section-card">
+                      <div className="job-section-heading">Skills</div>
+                      <div className="job-tags-row">
+                        {selectedJobDetail.sections.skills.map((sk, i) => (
+                          <span key={i} className="job-tag-chip">{sk}</span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {selectedJobDetail.sections.experience?.length > 0 && (
+                    <div className="job-section-card">
+                      <div className="job-section-heading">Experience &amp; Qualifications</div>
+                      <div className="job-section-list">
+                        {selectedJobDetail.sections.experience.map((line, i) => (
+                          <p key={i}>{line}</p>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {selectedJobDetail.sections.responsibilities?.length > 0 && (
+                    <div className="job-section-card">
+                      <div className="job-section-heading">Responsibilities</div>
+                      <div className="job-section-list">
+                        {selectedJobDetail.sections.responsibilities.map((line, i) => (
+                          <p key={i}>{line}</p>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {selectedJobDetail.sections.benefits?.length > 0 && (
+                    <div className="job-section-card">
+                      <div className="job-section-heading">Benefits &amp; Perks</div>
+                      <div className="job-section-list">
+                        {selectedJobDetail.sections.benefits.map((line, i) => (
+                          <p key={i}>{line}</p>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {selectedJobDetail.sections.other?.length > 0 && (
+                    <div className="job-section-card">
+                      <div className="job-section-heading">Additional Details</div>
+                      <div className="job-section-list">
+                        {selectedJobDetail.sections.other.map((line, i) => (
+                          <p key={i}>{line}</p>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="job-detail-modal-desc">
+                  {selectedJobDetail.description}
+                </div>
+              )}
             </div>
             <div className="auth-prompt-actions">
               <Button variant="secondary" onClick={() => setSelectedJobDetail(null)}>
