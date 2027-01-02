@@ -88,7 +88,8 @@ const Navbar = () => {
           {isAuthenticated ? (
             <>
               <div
-                className="navbar-s8" 
+                className="navbar-s8"
+                title={user?.name || user?.email}
               >
                 <div
                   className="navbar-s9" style={{ background: isAdmin ? '#8b5cf6' : '#6366f1' }}
@@ -99,16 +100,6 @@ const Navbar = () => {
                     if (parts.length === 1) return parts[0][0].toUpperCase();
                     return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
                   })() : <User size={14} />}
-                </div>
-                <div className="navbar-s10" >
-                  <span className="navbar-s11" >
-                    {user?.name || user?.email}
-                  </span>
-                  <div className="navbar-s12" >
-                    <Badge variant={isAdmin ? 'warning' : 'primary'}>
-                      {isAdmin ? 'Admin' : 'Candidate'}
-                    </Badge>
-                  </div>
                 </div>
               </div>
 
